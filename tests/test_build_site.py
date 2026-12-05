@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.build_site import build, validate, WALKTHROUGH_PAGES
+from scripts.build_site import build, validate, image_size, WALKTHROUGH_PAGES
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -104,6 +104,12 @@ class BuildSiteTests(unittest.TestCase):
             self.assertIn('href="/walkthroughs/melanoma-features.html" class="button"', project)
             self.assertIn('href="/projects/melanoma-features.html"', walkthrough)
             self.assertNotIn('/walkthroughs/', (out / 'projects/grin.html').read_text())
+
+    def test_image_size_reads_an_svg_thumbnail(self):
+        """A vector thumbnail must still get width and height on the tile, or
+        the grid reflows as it loads."""
+        svg = ROOT / 'assets/images/project-icons/iat-independence-profiles.svg'
+        self.assertEqual(image_size(svg), (720, 432))
 
     def test_tiles_link_to_a_walkthrough_only_where_one_exists(self):
         """Every tile offers its summary. Only a project with a walkthrough

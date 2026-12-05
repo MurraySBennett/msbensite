@@ -1,11 +1,11 @@
 {
   "id": "implicit-attitudes",
-  "title": "IAT Processing Independence",
+  "title": "Are age and valence judged independently in the IAT?",
   "category": "Cognitive modelling and decision science",
-  "status": "in-progress",
-  "thumbnail": "",
-  "thumbnail_alt": "IAT processing independence project placeholder",
-  "summary": "Empirically testing the assumption of processing independence in the Implicit Attitudes Task (IAT) using cognitive modelling techniques, contributing to the ongoing debate about the IAT's validity and the nature of automatic cognitive processes.",
+  "status": "under-review",
+  "thumbnail": "/assets/images/project-icons/iat-independence-profiles.svg",
+  "thumbnail_alt": "Alluvial diagram: 97 participants flowing through three independence tests, most independent at the first two stages and violated at the third",
+  "summary": "The Implicit Association Test reads bias from the fact that some pairings are answered faster than others, which assumes judging a face's age and a word's valence are separable. Testing that assumption with General Recognition Theory, workload capacity and mean-RT invariance shows independence is hardest to maintain at the architectural stage.",
   "tags": ["IAT", "implicit attitudes", "cognitive modelling", "social psychology", "processing independence"],
   "links": {
     "osf": "",

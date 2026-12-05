@@ -112,7 +112,15 @@ def insert_metadata(page, title, description, path):
 
 
 def image_size(path):
-    """Return (width, height) for a PNG or WebP file, or None if unknown."""
+    """Return (width, height) for a PNG, WebP or SVG file, or None if unknown."""
+    if Path(path).suffix.lower() == '.svg':
+        head = Path(path).read_bytes()[:2048].decode('utf-8', 'replace')
+        width = re.search(r'\bwidth="(\d+(?:\.\d+)?)"', head)
+        height = re.search(r'\bheight="(\d+(?:\.\d+)?)"', head)
+        if width and height:
+            return round(float(width.group(1))), round(float(height.group(1)))
+        viewbox = re.search(r'\bviewBox="[\d.-]+\s+[\d.-]+\s+([\d.]+)\s+([\d.]+)"', head)
+        return (round(float(viewbox.group(1))), round(float(viewbox.group(2)))) if viewbox else None
     data = Path(path).read_bytes()[:40]
     if data[:8] == b'\x89PNG\r\n\x1a\n':
         return int.from_bytes(data[16:20], 'big'), int.from_bytes(data[20:24], 'big')

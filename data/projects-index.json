@@ -25,6 +25,11 @@
     "status": "available"
   },
   {
+    "id": "implicit-attitudes",
+    "category": "Cognitive modelling and decision science",
+    "status": "under-review"
+  },
+  {
     "id": "melanoma-features",
     "category": "Perception and applied vision",
     "status": "under-review"
