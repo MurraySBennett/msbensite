@@ -93,22 +93,27 @@ class BuildSiteTests(unittest.TestCase):
                 self.assertIn(allowed[isic_id], ('CC-0', 'CC-BY'),
                               f'{isic_id} is {allowed[isic_id]}')
 
-    def test_custom_project_page_replaces_the_templated_one(self):
-        """melanoma-features ships a hand-written walkthrough rather than its
-        content.md. The project must keep one URL, the Markdown must not leak
-        into it, and the shared furniture must still be there."""
+    def test_walkthrough_publishes_beside_its_project_summary(self):
+        """melanoma-features has both a templated summary at its project URL
+        and a hand-written walkthrough at its own. Each is published once, the
+        walkthrough keeps the shared furniture, and neither leaks into the
+        other."""
         with tempfile.TemporaryDirectory() as temp:
             out = Path(temp) / 'site'
             build(ROOT, out)
-            page = (out / 'projects/melanoma-features.html').read_text()
-            self.assertIn('id="btl-scale-mount"', page)
-            self.assertIn('rel="canonical" href="https://murraysbennett.com/projects/melanoma-features.html"', page)
-            self.assertIn('nav-links', page)
+            project = (out / 'projects/melanoma-features.html').read_text()
+            walkthrough = (out / 'walkthroughs/melanoma-features.html').read_text()
+            self.assertIn('Measuring what an image looks like', project)
+            self.assertNotIn('id="btl-scale-mount"', project)
+            self.assertIn('id="btl-scale-mount"', walkthrough)
+            self.assertIn('rel="canonical" href="https://murraysbennett.com/walkthroughs/melanoma-features.html"',
+                          walkthrough)
+            self.assertIn('nav-links', walkthrough)
             self.assertFalse((out / 'melanoma-perception.html').exists(),
-                             'the walkthrough must not also exist at its own URL')
-            self.assertNotIn('This file is not rendered', page)
+                             'the walkthrough must not also exist at its source filename')
             sitemap = (out / 'sitemap.xml').read_text()
-            self.assertEqual(sitemap.count('melanoma'), 1, 'one URL per project')
+            self.assertEqual(sitemap.count('/projects/melanoma-features.html'), 1)
+            self.assertEqual(sitemap.count('/walkthroughs/melanoma-features.html'), 1)
 
     def test_favicon_is_published_and_linked_on_every_page(self):
         with tempfile.TemporaryDirectory() as temp:
