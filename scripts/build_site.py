@@ -144,11 +144,14 @@ def render_tile(meta, size=None):
     # project for a screen reader, because "Summary" alone is the same text on
     # every tile.
     title = esc(meta['title'])
-    actions = [f'<a href="/projects/{project_id}.html" class="tile-action">Summary'
-               f'<span class="visually-hidden"> of {title}</span></a>']
+    actions = []
+    # The walkthrough leads in the DOM, not by CSS order, so tab order and
+    # reading order match what a sighted reader sees.
     if meta['id'] in WALKTHROUGH_PAGES:
         actions.append(f'<a href="/walkthroughs/{project_id}.html" class="tile-action tile-action-lead">'
                        f'Walkthrough<span class="visually-hidden"> of {title}</span></a>')
+    actions.append(f'<a href="/projects/{project_id}.html" class="tile-action">Summary'
+                   f'<span class="visually-hidden"> of {title}</span></a>')
     return (f'<article class="research-tile">{image}'
             f'<div class="tile-body"><div class="tile-header"><h3>{title}</h3>'
             f'<span class="status-badge {STATUS_CLASSES[status]}">{STATUS_LABELS[status]}</span></div>'

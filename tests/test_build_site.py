@@ -118,6 +118,17 @@ class BuildSiteTests(unittest.TestCase):
             self.assertEqual(research.count('>Walkthrough<span class="visually-hidden">'), 1,
                              'only melanoma-features has a walkthrough')
             self.assertNotIn('<a href="/projects/grin.html" class="research-tile"', research)
+            self.assertEqual(research.count('<article class="research-tile">'), 7,
+                             'a tile is a card, never a wrapping link')
+            self.assertEqual(research.count('<div class="tile-actions">'), 7,
+                             'one actions container per tile')
+            # The walkthrough is painted first, so it must come first in the
+            # DOM too or tab order contradicts reading order.
+            melanoma = research[research.index('melanoma-features-demo.png'):]
+            melanoma = melanoma[:melanoma.index('</article>')]
+            self.assertLess(melanoma.index('/walkthroughs/melanoma-features.html'),
+                            melanoma.index('/projects/melanoma-features.html'),
+                            'the walkthrough action leads in the DOM')
 
     def test_walkthrough_publishes_beside_its_project_summary(self):
         """melanoma-features has both a templated summary at its project URL

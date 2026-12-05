@@ -61,15 +61,18 @@ test('Research cards and project narratives remain readable without JavaScript',
 test('all published project routes fit desktop and mobile screens', async t => {
   const page = await pageFor(t);
   const ids = ['team-spirit-hh', 'confidnet', 'discrete-choice-rating', 'dutch-auction', 'grin', 'melanoma-features', 'wheel-of-fortune'];
+  // A walkthrough is a separate URL now, so it needs its own entry here. It is
+  // the page most likely to throw: ten ES modules and nine canvas widgets.
+  const routes = ids.map(id => `/projects/${id}.html`).concat(['/walkthroughs/melanoma-features.html']);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 844 });
-    for (const id of ids) {
-      const response = await page.goto(`${base}/projects/${id}.html`);
-      assert.equal(response.status(), 200, id);
-      assert.equal(await page.locator('h1').count(), 1, id);
-      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${id} at ${width}px`);
+    for (const route of routes) {
+      const response = await page.goto(`${base}${route}`);
+      assert.equal(response.status(), 200, route);
+      assert.equal(await page.locator('h1').count(), 1, route);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${route} at ${width}px`);
     }
   }
   assert.deepEqual(errors, []);

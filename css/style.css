@@ -354,7 +354,9 @@ section h3 {
   padding: 1.25rem 0; /* Converted from 20px */
 }
 
-/* A card, not a link: its destinations are the actions inside it. */
+/* On research.html a tile is an <article> whose destinations are the actions
+   inside it. On tools.html and experiments.html the same class is still worn
+   by an <a>, so the link resets and the hover lift stay scoped to those. */
 .research-tile {
   display: block;
   background-color: #fff;
@@ -366,7 +368,12 @@ section h3 {
     box-shadow 0.2s ease;
 }
 
-.research-tile:hover {
+a.research-tile {
+  text-decoration: none;
+  color: inherit;
+}
+
+a.research-tile:hover {
   transform: translateY(-0.12rem);
   box-shadow: 0 0.5rem 0.9375rem rgba(0, 0, 0, 0.2);
 }
@@ -1691,9 +1698,9 @@ html:not(.game-running) #game-area {
   outline-offset: 0.125rem;
 }
 
-/* The walkthrough is the fuller page, so it leads and it is the filled one. */
+/* The walkthrough is the fuller page, so it is the filled one. It leads in
+   the DOM, so no `order` is needed and tab order follows the eye. */
 .tile-action-lead {
-  order: -1;
   background-color: #5a4fcc;
   border-color: #4a3eb0;
   color: #fff;
@@ -2243,7 +2250,7 @@ summary:hover {
     box-shadow: 0 0.25rem 0.62rem rgba(0, 0, 0, 0.3);
     color: #d4cef8;
   }
-  body:not(.light-mode) .research-tile:hover {
+  body:not(.light-mode) a.research-tile:hover {
     box-shadow: 0 0.5rem 0.9375rem rgba(0, 0, 0, 0.5);
   }
   body:not(.light-mode) .research-tile img,
@@ -2560,7 +2567,7 @@ body.dark-mode .research-tile {
   box-shadow: 0 0.25rem 0.62rem rgba(0, 0, 0, 0.3);
   color: #d4cef8;
 }
-body.dark-mode .research-tile:hover {
+body.dark-mode a.research-tile:hover {
   box-shadow: 0 0.5rem 0.9375rem rgba(0, 0, 0, 0.5);
 }
 body.dark-mode .research-tile img,
