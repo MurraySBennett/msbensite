@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.build_site import build, validate
+from scripts.build_site import build, validate, WALKTHROUGH_PAGES
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -112,15 +112,19 @@ class BuildSiteTests(unittest.TestCase):
             out = Path(temp) / 'site'
             build(ROOT, out)
             research = (out / 'research.html').read_text()
+            # Counted from the publish index, so adding a project does not mean
+            # editing three magic numbers in here.
+            published = len(IDS)
+            walkthroughs = sum(1 for pid in WALKTHROUGH_PAGES if pid in IDS)
             self.assertIn('href="/walkthroughs/melanoma-features.html" class="tile-action', research)
-            self.assertEqual(research.count('>Summary<span class="visually-hidden">'), 7,
+            self.assertEqual(research.count('>Summary<span class="visually-hidden">'), published,
                              'every project offers its summary')
-            self.assertEqual(research.count('>Walkthrough<span class="visually-hidden">'), 1,
-                             'only melanoma-features has a walkthrough')
+            self.assertEqual(research.count('>Walkthrough<span class="visually-hidden">'), walkthroughs,
+                             'a walkthrough action only where a walkthrough exists')
             self.assertNotIn('<a href="/projects/grin.html" class="research-tile"', research)
-            self.assertEqual(research.count('<article class="research-tile">'), 7,
+            self.assertEqual(research.count('<article class="research-tile">'), published,
                              'a tile is a card, never a wrapping link')
-            self.assertEqual(research.count('<div class="tile-actions">'), 7,
+            self.assertEqual(research.count('<div class="tile-actions">'), published,
                              'one actions container per tile')
             # The walkthrough is painted first, so it must come first in the
             # DOM too or tab order contradicts reading order.

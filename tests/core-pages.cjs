@@ -5,6 +5,7 @@ const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const base = process.env.BASE_URL || 'http://127.0.0.1:8765';
+const publishedIds = require('../data/projects-index.json').map(entry => entry.id);
 let browser;
 before(async () => {
   browser = await chromium.launch({ headless: true,
@@ -48,7 +49,9 @@ test('Research cards and project narratives remain readable without JavaScript',
   t.after(() => page.close());
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${base}/research.html`);
-  assert.equal(await page.locator('.research-tile').count(), 7);
+  // Counted from the publish index, so adding a project does not mean editing
+  // a magic number in here.
+  assert.equal(await page.locator('.research-tile').count(), publishedIds.length);
   assert.equal(await page.locator('nav a').count(), 5);
   // The tile is a card now, so its destinations are links inside it. Both must
   // still be reachable and separately named with JavaScript off.
@@ -60,10 +63,9 @@ test('Research cards and project narratives remain readable without JavaScript',
 });
 test('all published project routes fit desktop and mobile screens', async t => {
   const page = await pageFor(t);
-  const ids = ['team-spirit-hh', 'confidnet', 'discrete-choice-rating', 'dutch-auction', 'grin', 'melanoma-features', 'wheel-of-fortune'];
   // A walkthrough is a separate URL now, so it needs its own entry here. It is
   // the page most likely to throw: ten ES modules and nine canvas widgets.
-  const routes = ids.map(id => `/projects/${id}.html`).concat(['/walkthroughs/melanoma-features.html']);
+  const routes = publishedIds.map(id => `/projects/${id}.html`).concat(['/walkthroughs/melanoma-features.html']);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   for (const width of [1280, 390]) {
