@@ -1,4 +1,4 @@
-# Background
+## Background
 
 The Implicit Association Test asks people to sort faces by age and words by
 valence, and it reads bias from the fact that some pairings are answered
@@ -8,7 +8,7 @@ feels congruent. The assumption is rarely stated and almost never tested,
 which matters because the test is often used to say something about an
 individual.
 
-# Analyses and methodology
+## Analyses and methodology
 
 I ran a perceptual version of the task and analysed it with three tools that
 ask different questions of the same trials. General Recognition Theory asks
@@ -18,7 +18,7 @@ processing them separately. Mean-RT invariance asks whether one dimension
 shifts when the other changes. The standard IAT *D*-score is computed
 alongside them as a comparison rather than as the measure.
 
-# Outcomes and conclusions
+## Outcomes and conclusions
 
 Ninety-seven people completed all three tests. Perceptual independence held
 for 69 of them, selective attention for 81, and architectural independence for

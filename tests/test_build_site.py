@@ -105,6 +105,22 @@ class BuildSiteTests(unittest.TestCase):
             self.assertIn('href="/projects/melanoma-features.html"', walkthrough)
             self.assertNotIn('/walkthroughs/', (out / 'projects/grin.html').read_text())
 
+    def test_every_published_page_has_exactly_one_h1(self):
+        """A project's content.md uses ## for its sections; a # would render a
+        second <h1> under the project title. Caught in CI before, which is one
+        push too late."""
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / 'site'
+            build(ROOT, out)
+            for page in sorted(out.rglob('*.html')):
+                count = page.read_text().count('<h1')
+                where = page.relative_to(out)
+                if page.parent.name in ('projects', 'walkthroughs'):
+                    self.assertEqual(count, 1, f'{where} has {count} h1 elements')
+                else:
+                    # experiment-demo-viewer.html sets its heading at runtime.
+                    self.assertLessEqual(count, 1, f'{where} has {count} h1 elements')
+
     def test_image_size_reads_an_svg_thumbnail(self):
         """A vector thumbnail must still get width and height on the tile, or
         the grid reflows as it loads."""
