@@ -21,7 +21,7 @@
         <li><a href="#ways-in">Three ways</a></li>
         <li><a href="#findings">Findings</a></li>
         <li><a href="#method">Method</a></li>
-        <li><a href="#next">What's next</a></li>
+        <li><a href="#next">Next steps</a></li>
         <li><a href="#close">Paper and code</a></li>
       </ol>
     </nav>
@@ -31,18 +31,18 @@
         <h1>Human and computer measures of skin lesion features</h1>
         <p class="mel-lede">
           Melanoma is caught by eye. Clinicians and the public alike are taught
-          to watch for a handful of warning signs, and three of them are purely
-          visual: a shape that does not match itself, a ragged border, and
-          colour that varies across the lesion. The words are easy. Putting a
-          number on them is not.
+          to watch for a handful of warning signs, and three of them are about
+          appearance rather than size or change: a shape that does not match
+          itself, a ragged border, and colour that varies across the lesion.
+          The words are easy. Putting a number on them is not.
         </p>
 
         <div id="hook-mount" class="hook-figure"></div>
 
         <p class="hook-close">
           Catching more melanomas early means training people to see better or
-          handing part of the job to an algorithm. Both run into the same gap.
-          Nobody has a measurement of how people actually see these features on
+          handing part of the job to an algorithm. Both run into the same gap:
+          there is no measurement of how people actually see these features on
           a scale where the numbers carry meaning. This project builds one, for
           10,000 lesion photographs, out of nothing but forced choices between
           pairs.
@@ -89,10 +89,10 @@
             </p>
             <p>
               The Bradley&ndash;Terry&ndash;Luce model turns those answers into a
-              scale. It starts from one assumption. Give every image a hidden
-              <em>strength</em> on the feature being judged, and say the chance
-              of picking image <em>i</em> over image <em>j</em> is image
-              <em>i</em>'s share of the two strengths put together.
+              scale, and it rests on one assumption. Every image has a hidden
+              <em>strength</em> on the feature being judged, and the chance of
+              picking image <em>i</em> over image <em>j</em> is <em>i</em>'s
+              share of the two strengths together.
             </p>
 
             <p class="btl-formula">
@@ -114,14 +114,15 @@
               almost always the same answer. Close together means close to
               chance. That curve is the assumption itself, so it never changes
               while the model is being fitted, no matter how much data arrives.
-              What the data move is each image along the horizontal axis, and
-              with it the point on the curve each pair lands on.
+              The data move the images along the horizontal axis, and with them
+              the point on the curve each pair lands on.
             </p>
             <p>
               Fitting is then ordinary logistic regression: search for the set of
               strengths that makes the choices people actually made as likely as
-              possible. What comes out is a ratio scale, so an image scoring 3.0
-              is read as twice as asymmetrical as one scoring 1.5.
+              possible. Under that assumption the strengths form a ratio scale,
+              so an image scoring 3.0 is read as twice as asymmetrical as one
+              scoring 1.5.
             </p>
 
             <div id="btl-scale-mount" class="mel-figure"></div>
@@ -134,8 +135,8 @@
             <p class="mel-column-sub">Deterministic measures on the same images</p>
 
             <p>
-              The same three features, read straight off the pixels. No people,
-              and the same answer every time.
+              The same three features, read straight off the pixels. No people
+              are involved, and the same image always gets the same answer.
             </p>
             <p>
               It starts by finding the lesion. The algorithm paints over the
@@ -153,7 +154,7 @@
               <li>
                 <strong>Border.</strong> Compare the outline with a circle of the
                 same perimeter. A circle is as compact as a shape can be, so
-                irregularity is whatever falls short of one.
+                irregularity is whatever falls short of a circle.
               </li>
               <li>
                 <strong>Colour.</strong> Keep the lesion pixels, convert them to
@@ -164,8 +165,9 @@
             <div id="cv-mount" class="mel-figure"></div>
 
             <p class="mel-source">
-              Figures from the pipeline in <code>pwc/cv</code> as it now stands.
-              Finding the lesion is the hard part of this, and it does not always
+              Figures from the pipeline in <code>pwc/cv</code> as it now stands,
+              a later revision than the one behind the preprint's estimates.
+              Finding the lesion is the hard part, and it does not always
               succeed.
             </p>
           </article>
@@ -192,11 +194,12 @@
             </p>
             <p>
               The three directions are not equally useful. On its own the first
-              separates melanoma from benign at 0.59, the second at 0.60 and the
-              third at 0.73. The direction holding the most variation is not the
-              one holding the diagnosis, which is a useful reminder that a
-              network spends most of its capacity on things that are not the
-              answer.
+              separates melanoma from benign at an ROC area of 0.59, the second
+              at 0.60 and the third at 0.73. The direction holding the most
+              variation is not the
+              one holding the diagnosis, which is a useful reminder that what
+              varies most in a network's description of an image need not be
+              what answers the question.
             </p>
 
             <div id="cd-mount" class="mel-figure"></div>
@@ -218,18 +221,19 @@
 
         <div class="fd-split">
           <div class="fd-prose">
-            <h3>Agreement across the three features</h3>
+            <h3>Human and computer agreement</h3>
             <p>
-              Both sources were asked for the same three numbers on the same
-              10,000 photographs, so they can be laid against each other
-              directly. If they were measuring the same thing, the cloud would
-              sit on the diagonal.
+              People and the algorithm were asked for the same three numbers on
+              the same 10,000 photographs, so the two can be laid against each
+              other directly. If they were measuring the same thing, the cloud
+              would sit on the diagonal.
             </p>
             <p>
               For asymmetry and border irregularity the relationship is
               moderate. The two orderings pull in the same direction without
-              being interchangeable. Colour is the odd one out and the two
-              barely relate at all. The algorithm measures how widely the pixel
+              being interchangeable. Colour is the odd one out: there the human
+              and computer measures barely relate at all. The algorithm
+              measures how widely the pixel
               values spread, which is not what a person seems to mean by a
               lesion having more than one colour.
             </p>
@@ -250,7 +254,7 @@
               melanoma from benign using three numbers per image, and compare
               three versions: human estimates alone, computer-vision estimates
               alone, and all six together. Performance is the area under the ROC
-              curve from five-fold cross validation, where 0.50 is a coin toss.
+              curve from five-fold cross-validation, where 0.50 is a coin toss.
             </p>
             <div id="fd-scores-mount" class="fd-figure"></div>
             <p>
@@ -258,8 +262,9 @@
               alone. The result that matters is the third bar. Six numbers did
               better than either set of three, by more than the permutation
               tests could put down to luck. The human judgements carry
-              diagnostic information the pixels do not, which is the argument
-              for measuring them properly in the first place.
+              diagnostic information the three computer-vision measures do not,
+              which is the argument for measuring them properly in the first
+              place.
             </p>
           </div>
         </div>
@@ -268,9 +273,10 @@
           <h3>Boundaries in higher dimensions</h3>
           <p class="fd-lift-lede">
             A support vector machine draws a flat boundary. That sounds like a
-            weak thing to do until you notice it is allowed to draw it in a
-            space with more dimensions than you started with, where a boundary
-            can exist that was impossible before. Drag the slider.
+            weak thing to do until you see where it is allowed to draw: a space
+            with more dimensions than the data started in, where a flat
+            boundary can separate points that nothing flat could separate
+            before. Drag the slider.
           </p>
           <div id="fd-lift-mount" class="fd-figure"></div>
           <p class="mel-source">
@@ -323,8 +329,8 @@
               own simulation output. It ran at one hundredth scale, so a cell
               labelled 10,000 images and 45,000 trials was simulated as 100
               images and 450 trials. The grid was simulated out to 75,000
-              images and is drawn to 45,000, past which nothing leaves the
-              floor.
+              images and is drawn to 45,000 images, past which no pool size
+              leaves the floor at any trial count in the grid.
             </p>
           </div>
           <div id="ps-mount" class="deep-figure"></div>
@@ -338,8 +344,8 @@
               actually sat on. Rank recovery keeps climbing well past the
               point where the graph reliably connects, so connectivity is a
               floor to clear rather than the thing being maximised. Buying
-              more trials past 40,500 keeps improving the ordering, at roughly
-              400 trials per extra participant.
+              more trials past 40,500 keeps improving the ordering. Each
+              extra participant supplies roughly 400 trials.
             </p>
             <p class="mel-source">
               The same simulation, read along one row of the grid.
@@ -350,10 +356,11 @@
 
         <div class="deep-block">
           <div class="deep-prose">
-            <h3>Does every image meet every other?</h3>
+            <h3>Connectivity instead of every pair</h3>
             <p>
-              No, and it could not. Ten thousand images make just under fifty
-              million possible pairs. What the model needs is far weaker: the
+              No image meets every other, and none could. Ten thousand images
+              make just under fifty million possible pairs. What the model
+              needs is far weaker: the
               comparisons have to form one connected network. Evidence then
               travels along the links, so two images that never appeared
               together are still placed against each other through whatever
@@ -369,7 +376,7 @@
 
         <div class="deep-block">
           <div class="deep-prose">
-            <h3>Where the network's three numbers come from</h3>
+            <h3>From 1,280 numbers to three</h3>
             <p>
               The network describes each image with 1,280 numbers before it
               decides anything. Getting from there to a picture takes two
@@ -383,7 +390,7 @@
 
         <div class="deep-block deep-block-wide">
           <div class="deep-prose">
-            <h3>What the network's dimensions look like</h3>
+            <h3>Images at both ends of each dimension</h3>
             <p>
               What do the three directions actually pick up? A decomposition
               returns directions of variation and not reasons, so the only way
@@ -391,26 +398,28 @@
               at both ends.
             </p>
             <p>
-              Two of them already had names. A 2024 conference talk on the
+              Two of the three already had names. A 2024 conference talk on the
               companion work reduced the same activation layer to two
               dimensions and called them distinctiveness and texture. Those
               names were not derived from the components shown here, and they
-              still land: one of these sorts almost perfectly on hair and
-              skin surface, another on how strongly the lesion reads against
+              still land: the second sorts almost perfectly on hair and skin
+              surface, and the third on how strongly the lesion reads against
               its background.
             </p>
             <p>
-              The first is not a perceptual feature at all. It sorts on
-              stickers, pen marks and lens vignettes, which is a warning and a
-              tool at once. The same talk worried that this approach might
+              The first component is not a perceptual feature at all. It sorts
+              on stickers, pen marks and lens vignettes, which is a warning and
+              a tool at once. The same talk worried that this approach might
               teach a model the features of the dataset rather than the
               features of melanoma, and this is what that looks like when you
               can see it. A score for artefact load is also a way to clean the
-              set before training anyone on it.
+              set before anything is trained on it, model or person.
             </p>
             <p class="mel-source">
-              Images sorted by their own component values. The names are
-              guesses from looking at these strips and are not findings.
+              Images sorted by their own component values. The names for the
+              second and third come from the 2024 talk; matching them to these
+              components, and reading the first as artefact load, are
+              judgements from looking at these strips rather than findings.
             </p>
           </div>
           <div id="dm-mount" class="deep-figure"></div>
@@ -425,14 +434,13 @@
           than a result, and this is what it was built to make possible.
         </p>
 
-        <h3>Training at the right difficulty</h3>
+        <h3>Difficulty matched to the learner</h3>
         <p class="next-prose">
-          There is a reason to want this. A companion set of experiments on the
-          same images asks whether novice observers separate these three
-          features at all, or judge a lesion on one overall impression of how
-          bad it looks. Which of those turns out to be true decides whether
-          teaching people to pull the features apart is worth building, and that
-          work is still being written up.
+          A companion set of experiments on the same images asks whether novice
+          observers separate these three features at all, or judge a lesion on
+          one overall impression of how bad it looks. Which of those turns out
+          to be true decides whether teaching people to pull the features apart
+          is worth doing, and that work is still being written up.
         </p>
         <p class="next-prose">
           Perceptual training works best when the task sits just past what the
@@ -460,11 +468,12 @@
           the one people already make.
         </p>
         <p class="next-prose">
-          That is a more direct route to understanding an AI recommendation than
-          being handed a heat map after the decision, and it asks something
-          harder: whether a person can learn a direction that was never built
-          out of human judgements. The two orderings really are different.
-          Across all 9,995 scored images the network's third component sits at
+          That would be a more direct route to understanding an AI
+          recommendation than being handed a heat map after the decision, and it
+          asks something harder: whether a person can learn a direction that was
+          never built out of human judgements. The human scale and the network's
+          component really do order the images differently. Across the 9,995
+          images that carry scores, the network's third component correlates
           0.06 with the human asymmetry scale, 0.20 with border and 0.28 with
           colour, so it is close to none of them.
         </p>
@@ -473,8 +482,8 @@
 
         <p class="mel-source">
           Both orderings are real and so are the images. What a learner would do
-          with the right-hand sequence is unknown, which is the point of running
-          it.
+          with the right-hand sequence is unknown, and that is what the
+          experiment would settle.
         </p>
 
         <h3>Human estimates as training signal</h3>
@@ -485,14 +494,15 @@
           images and their scores are public for exactly that purpose.
         </p>
 
-        <h3>What makes an image hard</h3>
+        <h3>Image difficulty</h3>
         <p class="next-prose">
           A later experiment on this same image set raises a question none of
           this answers. Some lesions are reliably harder to judge than others,
           and it is not obvious what makes them so. Whether the network's
-          dimensions can predict that, when the measures on this page cannot, is
-          the next thing worth testing. That analysis belongs to the companion
-          work rather than to this paper, and the numbers go up when it does.
+          dimensions predict that is the next thing worth testing. That
+          analysis belongs to the companion
+          work rather than to this paper, so no numbers for it are reported
+          here.
         </p>
       </section>
 
