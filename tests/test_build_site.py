@@ -93,22 +93,64 @@ class BuildSiteTests(unittest.TestCase):
                 self.assertIn(allowed[isic_id], ('CC-0', 'CC-BY'),
                               f'{isic_id} is {allowed[isic_id]}')
 
-    def test_custom_project_page_replaces_the_templated_one(self):
-        """melanoma-features ships a hand-written walkthrough rather than its
-        content.md. The project must keep one URL, the Markdown must not leak
-        into it, and the shared furniture must still be there."""
+    def test_summary_offers_the_walkthrough_and_the_walkthrough_returns(self):
+        """A reader who lands on either page can reach the other, and a
+        project without a walkthrough mentions none."""
         with tempfile.TemporaryDirectory() as temp:
             out = Path(temp) / 'site'
             build(ROOT, out)
-            page = (out / 'projects/melanoma-features.html').read_text()
-            self.assertIn('id="btl-scale-mount"', page)
-            self.assertIn('rel="canonical" href="https://murraysbennett.com/projects/melanoma-features.html"', page)
-            self.assertIn('nav-links', page)
+            project = (out / 'projects/melanoma-features.html').read_text()
+            walkthrough = (out / 'walkthroughs/melanoma-features.html').read_text()
+            self.assertIn('href="/walkthroughs/melanoma-features.html" class="button"', project)
+            self.assertIn('href="/projects/melanoma-features.html"', walkthrough)
+            self.assertNotIn('/walkthroughs/', (out / 'projects/grin.html').read_text())
+
+    def test_tiles_link_to_a_walkthrough_only_where_one_exists(self):
+        """Every tile offers its summary. Only a project with a walkthrough
+        offers a second action, and the tile is no longer one wrapping link."""
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / 'site'
+            build(ROOT, out)
+            research = (out / 'research.html').read_text()
+            self.assertIn('href="/walkthroughs/melanoma-features.html" class="tile-action', research)
+            self.assertEqual(research.count('>Summary<span class="visually-hidden">'), 7,
+                             'every project offers its summary')
+            self.assertEqual(research.count('>Walkthrough<span class="visually-hidden">'), 1,
+                             'only melanoma-features has a walkthrough')
+            self.assertNotIn('<a href="/projects/grin.html" class="research-tile"', research)
+            self.assertEqual(research.count('<article class="research-tile">'), 7,
+                             'a tile is a card, never a wrapping link')
+            self.assertEqual(research.count('<div class="tile-actions">'), 7,
+                             'one actions container per tile')
+            # The walkthrough is painted first, so it must come first in the
+            # DOM too or tab order contradicts reading order.
+            melanoma = research[research.index('melanoma-features-demo.png'):]
+            melanoma = melanoma[:melanoma.index('</article>')]
+            self.assertLess(melanoma.index('/walkthroughs/melanoma-features.html'),
+                            melanoma.index('/projects/melanoma-features.html'),
+                            'the walkthrough action leads in the DOM')
+
+    def test_walkthrough_publishes_beside_its_project_summary(self):
+        """melanoma-features has both a templated summary at its project URL
+        and a hand-written walkthrough at its own. Each is published once, the
+        walkthrough keeps the shared furniture, and neither leaks into the
+        other."""
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / 'site'
+            build(ROOT, out)
+            project = (out / 'projects/melanoma-features.html').read_text()
+            walkthrough = (out / 'walkthroughs/melanoma-features.html').read_text()
+            self.assertIn('Measuring what an image looks like', project)
+            self.assertNotIn('id="btl-scale-mount"', project)
+            self.assertIn('id="btl-scale-mount"', walkthrough)
+            self.assertIn('rel="canonical" href="https://murraysbennett.com/walkthroughs/melanoma-features.html"',
+                          walkthrough)
+            self.assertIn('nav-links', walkthrough)
             self.assertFalse((out / 'melanoma-perception.html').exists(),
-                             'the walkthrough must not also exist at its own URL')
-            self.assertNotIn('This file is not rendered', page)
+                             'the walkthrough must not also exist at its source filename')
             sitemap = (out / 'sitemap.xml').read_text()
-            self.assertEqual(sitemap.count('melanoma'), 1, 'one URL per project')
+            self.assertEqual(sitemap.count('/projects/melanoma-features.html'), 1)
+            self.assertEqual(sitemap.count('/walkthroughs/melanoma-features.html'), 1)
 
     def test_favicon_is_published_and_linked_on_every_page(self):
         with tempfile.TemporaryDirectory() as temp:

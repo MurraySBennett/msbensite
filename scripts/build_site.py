@@ -22,12 +22,14 @@ SCRIPTS = ('components.js', 'dark-mode-toggle.js', 'cv.js', 'orcid-sync.js',
            'activate-burdle.js', 'steal-the-doi.js')
 # The melanoma walkthrough's widgets. Each is a module loaded by name from
 # melanoma-perception.html, so validate() does catch a missing one.
-# Projects published from a hand-written page instead of from their content.md.
-# The template renders Markdown with raw HTML disabled, so a page that runs
-# models in the browser cannot come through it. The page still gets the same
-# metadata, nav and footer, and still lives at /projects/<id>.html so a project
-# keeps exactly one URL. The matching content.md is not rendered and says so.
-CUSTOM_PROJECT_PAGES = {'melanoma-features': 'melanoma-perception.html'}
+# Projects that also ship a hand-written walkthrough. The template renders
+# Markdown with raw HTML disabled, so a page that runs models in the browser
+# cannot come through it. A walkthrough is a second page for a project, not a
+# replacement for its summary: the project keeps /projects/<id>.html rendered
+# from its content.md, and the walkthrough gets /walkthroughs/<id>.html with
+# the same metadata, nav and footer. This dict is the only place a
+# walkthrough's source file and URL are decided; nothing in data/ repeats it.
+WALKTHROUGH_PAGES = {'melanoma-features': 'melanoma-perception.html'}
 WALKTHROUGH_SCRIPTS = ('melanoma/rail.js', 'melanoma/hook.js', 'melanoma/btl-scale.js',
                        'melanoma/btl-graph.js', 'melanoma/power-surface.js',
                        'melanoma/cv-measures.js',
@@ -137,10 +139,24 @@ def render_tile(meta, size=None):
     size_attrs = f'width="{size[0]}" height="{size[1]}" ' if size else ''
     image = (f'<img src="{esc(thumbnail)}" alt="{esc(meta.get("thumbnail_alt") or meta["title"])}" '
              f'{size_attrs}class="tile-thumbnail" loading="lazy" />') if thumbnail else '<div class="tile-thumbnail-placeholder"></div>'
-    return (f'<a href="/projects/{project_id}.html" class="research-tile">{image}'
-            f'<div class="tile-body"><div class="tile-header"><h3>{esc(meta["title"])}</h3>'
+    # Two destinations where a walkthrough exists, so the tile is a card with
+    # links inside it rather than one wrapping anchor. Each action names its
+    # project for a screen reader, because "Summary" alone is the same text on
+    # every tile.
+    title = esc(meta['title'])
+    actions = []
+    # The walkthrough leads in the DOM, not by CSS order, so tab order and
+    # reading order match what a sighted reader sees.
+    if meta['id'] in WALKTHROUGH_PAGES:
+        actions.append(f'<a href="/walkthroughs/{project_id}.html" class="tile-action tile-action-lead">'
+                       f'Walkthrough<span class="visually-hidden"> of {title}</span></a>')
+    actions.append(f'<a href="/projects/{project_id}.html" class="tile-action">Summary'
+                   f'<span class="visually-hidden"> of {title}</span></a>')
+    return (f'<article class="research-tile">{image}'
+            f'<div class="tile-body"><div class="tile-header"><h3>{title}</h3>'
             f'<span class="status-badge {STATUS_CLASSES[status]}">{STATUS_LABELS[status]}</span></div>'
-            f'<p>{esc(meta["summary"])}</p></div></a>')
+            f'<p>{esc(meta["summary"])}</p>'
+            f'<div class="tile-actions">{"".join(actions)}</div></div></article>')
 
 
 def render_publications(meta, publications):
@@ -178,6 +194,11 @@ def render_project(template, meta, content, publications):
     image = (f'<img src="{esc(meta["thumbnail"])}" alt="{esc(meta.get("thumbnail_alt") or meta["title"])}" '
              'class="project-thumbnail" />') if meta.get('thumbnail') else ''
     links = []
+    # The walkthrough is the fuller treatment of the same project, so it leads
+    # the row. Its href comes from WALKTHROUGH_PAGES, never from meta['links'],
+    # so there is one place the URL is decided.
+    if meta['id'] in WALKTHROUGH_PAGES:
+        links.append(f'<a href="/walkthroughs/{project_id}.html" class="button">Read the walkthrough</a>')
     for key in LINK_ORDER:
         label = esc(link_label(key, meta))
         href = (meta.get('links') or {}).get(key)
@@ -247,6 +268,7 @@ def inline_components(output, source):
                             f'<span class="current-year">{datetime.now(timezone.utc).year}</span>')
     pages = [output / name for name in CORE_PAGES if name not in ('404.html', 'project-detail.html')]
     pages += sorted((output / 'projects').glob('*.html'))
+    pages += sorted((output / 'walkthroughs').glob('*.html'))
     for path in pages:
         page = path.read_text(encoding='utf-8')
         match = re.search(r'<body data-page="([a-z-]+)"', page)
@@ -356,29 +378,32 @@ def build(source: Path, output: Path):
     for meta, content in projects:
         path = output / 'projects' / f'{meta["id"]}.html'
         path.parent.mkdir(exist_ok=True)
-        custom = CUSTOM_PROJECT_PAGES.get(meta['id'])
-        if custom:
-            source_page = source / custom
-            if not source_page.is_file():
-                raise FileNotFoundError(f'missing custom project page: {custom}')
-            for marker in ('<!-- site-metadata -->', '<div id="nav-placeholder"></div>',
-                           '<div id="footer-placeholder"></div>'):
-                if marker not in source_page.read_text(encoding='utf-8'):
-                    raise ValueError(f'{custom} is missing {marker}')
-            # A hand-written page stands in for the templated one. It still
-            # gets the same metadata and the same nav and footer, so the only
-            # difference is the body.
-            page = (source / custom).read_text(encoding='utf-8')
-            path.write_text(insert_metadata(page, f'{meta["title"]} — Murray S. Bennett',
-                                            meta['summary'], f'/projects/{meta["id"]}.html'),
-                            encoding='utf-8')
-        else:
-            path.write_text(render_project(template, meta, content, publications), encoding='utf-8')
+        path.write_text(render_project(template, meta, content, publications), encoding='utf-8')
+
+    by_id = {meta['id']: meta for meta, _ in projects}
+    for project_id, filename in WALKTHROUGH_PAGES.items():
+        meta = by_id[project_id]
+        source_page = source / filename
+        if not source_page.is_file():
+            raise FileNotFoundError(f'missing walkthrough page: {filename}')
+        page = source_page.read_text(encoding='utf-8')
+        for marker in ('<!-- site-metadata -->', '<div id="nav-placeholder"></div>',
+                       '<div id="footer-placeholder"></div>'):
+            if marker not in page:
+                raise ValueError(f'{filename} is missing {marker}')
+        # The walkthrough gets the same metadata, nav and footer as a templated
+        # page, so the only difference from its project summary is the body.
+        path = output / 'walkthroughs' / f'{project_id}.html'
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(insert_metadata(page, f'{meta["title"]} — Murray S. Bennett',
+                                        meta['summary'], f'/walkthroughs/{project_id}.html'),
+                        encoding='utf-8')
     (output / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         ''.join(f'  <url><loc>{DOMAIN}{path}</loc></url>\n' for path in
                 ['/', '/research.html', '/cv.html', '/teaching.html', '/tools.html',
                  '/experiments.html'] +
-                [f'/projects/{item["id"]}.html' for item in index]) + '</urlset>\n', encoding='utf-8')
+                [f'/projects/{item["id"]}.html' for item in index] +
+                [f'/walkthroughs/{pid}.html' for pid in WALKTHROUGH_PAGES]) + '</urlset>\n', encoding='utf-8')
     (output / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: ' + DOMAIN + '/sitemap.xml\n', encoding='utf-8')
     inline_components(output, source)
     add_favicons(output)
