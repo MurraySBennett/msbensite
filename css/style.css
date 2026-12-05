@@ -2733,3 +2733,2575 @@ body.dark-mode footer a {
     transition: none;
   }
 }
+
+/* ============================================================
+   MELANOMA PERCEPTION WALKTHROUGH — melanoma-perception.html
+   Scoped to .mel-* and .btl-* so nothing here reaches other pages.
+   Colours come from two custom properties per mode, set below, so
+   the widgets follow the site's light/dark toggle.
+   ============================================================ */
+
+body {
+  --mel-ink: #2b2b3a;
+  --mel-ink-soft: #5c5c70;
+  --mel-rule: #d8d4ee;
+  --mel-panel: #f7f6fd;
+  --mel-accent: #6a5acd;
+  --mel-accent-soft: #b9b0ec;
+  --mel-truth: #8a8698;
+  --mel-conn: #1f7a6e;
+  --mel-rho: #c05621;
+  --mel-on-accent: #fff;
+}
+
+body.dark-mode {
+  --mel-ink: #e6e1ff;
+  --mel-ink-soft: #b3abdc;
+  --mel-rule: #3d3470;
+  --mel-panel: #211a3d;
+  --mel-accent: #b9aaff;
+  --mel-accent-soft: #6a5acd;
+  --mel-truth: #8d86b8;
+  --mel-conn: #5ecfbf;
+  --mel-rho: #f0a265;
+  --mel-on-accent: #16112b;
+}
+
+/* The site fires dark from the OS preference too, via
+   @media (prefers-color-scheme: dark) and body:not(.light-mode). Without the
+   same pair here the widgets keep their light palette on a dark page. */
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) {
+    --mel-ink: #e6e1ff;
+    --mel-ink-soft: #b3abdc;
+    --mel-rule: #3d3470;
+    --mel-panel: #211a3d;
+    --mel-accent: #b9aaff;
+    --mel-accent-soft: #6a5acd;
+    --mel-truth: #8d86b8;
+    --mel-conn: #5ecfbf;
+    --mel-rho: #f0a265;
+    --mel-on-accent: #16112b;
+  }
+}
+
+/* ─── Page furniture ──────────────────────────────────────────────────────── */
+
+/*
+ * The three-column section breaks out of the 75rem container. Prose wants a
+ * narrow measure, but these columns are mostly figures and 376px each was
+ * squeezing every one of them.
+ *
+ * Gated behind a width where the breakout is certainly safe. 100vw counts the
+ * scrollbar and the container does not, so doing this arithmetic at every
+ * width pushed the section a few pixels past the viewport and produced a
+ * horizontal scrollbar on phones.
+ */
+.mel-wide {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+@media (min-width: 80rem) {
+  .mel-wide {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    /* This page is not border-box by default, so without this the horizontal
+       padding lands on top of the width and pushes past the viewport. */
+    box-sizing: border-box;
+    width: min(96rem, calc(100vw - 3rem));
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+
+.mel-lede {
+  max-width: 44rem;
+  margin: 0 auto 2rem;
+  text-align: center;
+  color: var(--mel-ink-soft);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.mel-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.mel-column {
+  background-color: var(--mel-panel);
+  border: 1px solid var(--mel-rule);
+  border-radius: 0.5rem;
+  padding: 1.1rem 1rem 1.25rem;
+  min-width: 0;
+}
+
+.mel-column h3 {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0 0 0.35rem;
+  color: var(--mel-accent);
+  text-align: left;
+}
+
+.mel-column-sub {
+  margin: 0 0 0.9rem;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--mel-ink-soft);
+  font-style: italic;
+}
+
+.mel-column p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--mel-ink);
+  margin: 0 0 0.75rem;
+}
+
+.mel-list {
+  margin: 0 0 0.75rem;
+  padding-left: 1.1rem;
+  font-family: "Inter", sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--mel-ink);
+}
+
+.mel-list li {
+  margin-bottom: 0.4rem;
+}
+
+.mel-figure {
+  margin: 1.1rem 0 0.6rem;
+}
+
+.mel-source {
+  font-size: 0.72rem !important;
+  line-height: 1.5;
+  color: var(--mel-ink-soft) !important;
+  margin: 0.5rem 0 0 !important;
+}
+
+.mel-stub-note {
+  font-size: 0.78rem !important;
+  color: var(--mel-ink-soft) !important;
+  border: 1px dashed var(--mel-rule);
+  border-radius: 0.3rem;
+  padding: 1.4rem 0.75rem;
+  text-align: center;
+}
+
+/* ─── The collapsible power-analysis aside ────────────────────────────────── */
+
+.mel-aside {
+  margin-top: 1rem;
+  border-top: 1px solid var(--mel-rule);
+  padding-top: 0.75rem;
+}
+
+.mel-aside summary {
+  cursor: pointer;
+  font-family: "Inter", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--mel-accent);
+  padding: 0.2rem 0;
+}
+
+.mel-aside summary:focus-visible {
+  outline: 2px solid var(--mel-accent);
+  outline-offset: 2px;
+  border-radius: 0.2rem;
+}
+
+.mel-aside p {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  margin: 0.6rem 0;
+}
+
+/* ─── Widget 1: comparisons arriving ─────────────────────────────────────── */
+
+.btl-widget {
+  border: 1px solid var(--mel-rule);
+  border-radius: 0.4rem;
+  padding: 0.8rem 0.75rem;
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+body.dark-mode .btl-widget {
+  background-color: rgba(0, 0, 0, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .btl-widget {
+    background-color: rgba(0, 0, 0, 0.22);
+  }
+}
+
+.btl-pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 4.2rem;
+}
+
+.btl-pair-img {
+  width: 5.2rem;
+  height: 3.9rem;
+  object-fit: contain;
+  background-color: #000;
+  border: 2px solid var(--mel-rule);
+  border-radius: 0.2rem;
+}
+
+.btl-vs {
+  font-family: "Inter", sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--mel-ink-soft);
+  min-width: 4.1rem;
+  text-align: center;
+}
+
+.btl-vs-left,
+.btl-vs-right {
+  color: var(--mel-accent);
+}
+
+.btl-model {
+  font-size: 0.78rem !important;
+  line-height: 1.55;
+  text-align: center;
+  min-height: 2.5rem;
+  margin: 0.5rem 0 0.2rem !important;
+}
+
+/* The logistic choice curve */
+
+.btl-curve {
+  display: block;
+  width: 100%;
+  max-width: 15rem;
+  margin: 0 auto;
+  height: auto;
+  overflow: visible;
+}
+
+.btl-axis {
+  stroke: var(--mel-rule);
+  stroke-width: 1;
+}
+
+.btl-axis-faint {
+  stroke-dasharray: 2 2;
+}
+
+.btl-curve-path {
+  fill: none;
+  stroke: var(--mel-accent);
+  stroke-width: 1.8;
+}
+
+.btl-curve-dot {
+  fill: var(--mel-rho);
+  transition:
+    cx 0.1s linear,
+    cy 0.1s linear;
+}
+
+.btl-curve-label {
+  font-family: "Inter", sans-serif;
+  font-size: 6.5px;
+  fill: var(--mel-ink-soft);
+}
+
+.btl-curve-caption {
+  font-size: 0.68rem !important;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--mel-ink-soft) !important;
+  margin: 0.15rem 0 0.9rem !important;
+}
+
+/* The scale itself: one row per image, dot sliding along a shared track */
+
+.btl-scale {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  border-top: 1px solid var(--mel-rule);
+  padding-top: 0.6rem;
+}
+
+.btl-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.btl-thumb {
+  width: 2.3rem;
+  height: 1.75rem;
+  object-fit: contain;
+  background-color: #000;
+  border-radius: 0.15rem;
+  flex: 0 0 auto;
+}
+
+.btl-track {
+  position: relative;
+  flex: 1 1 auto;
+  height: 1.75rem;
+  min-width: 0;
+  border-bottom: 1px solid var(--mel-rule);
+}
+
+.btl-truth {
+  position: absolute;
+  top: 0.1rem;
+  bottom: 0.1rem;
+  width: 2px;
+  border-radius: 1px;
+  background-color: var(--mel-truth);
+  opacity: 0.75;
+  transform: translateX(-1px);
+}
+
+.btl-bar {
+  position: absolute;
+  top: 50%;
+  height: 0.3rem;
+  border-radius: 0.15rem;
+  background-color: var(--mel-accent-soft);
+  transform: translateY(-50%);
+  transition:
+    left 0.12s linear,
+    width 0.12s linear;
+}
+
+.btl-dot {
+  position: absolute;
+  top: 50%;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background-color: var(--mel-accent);
+  transform: translate(-50%, -50%);
+  transition: left 0.12s linear;
+}
+
+.btl-row-unplaced .btl-bar {
+  background-color: var(--mel-rule);
+}
+
+.btl-row-unplaced .btl-dot {
+  background-color: var(--mel-rule);
+}
+
+.btl-row-unplaced .btl-thumb {
+  opacity: 0.45;
+}
+
+.btl-axis-caption {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem !important;
+  color: var(--mel-ink-soft) !important;
+  margin: 0.25rem 0 0 2.75rem !important;
+}
+
+/* Controls and small print */
+
+.btl-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+}
+
+.btl-btn {
+  font-family: "Press Start 2P", cursive;
+  font-size: 0.55rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  padding: 0.5rem 0.6rem;
+  border: none;
+  border-radius: 0.25rem;
+  background-color: var(--mel-accent);
+  color: var(--mel-on-accent);
+  cursor: pointer;
+}
+
+.btl-btn:hover {
+  background-color: #7b68ee;
+  color: #fff;
+}
+
+.btl-btn:focus-visible {
+  outline: 2px solid var(--mel-rho);
+  outline-offset: 2px;
+}
+
+.btl-btn-quiet {
+  background-color: transparent;
+  color: var(--mel-ink-soft);
+  border: 1px solid var(--mel-rule);
+}
+
+.btl-btn-quiet:hover {
+  background-color: transparent;
+  color: var(--mel-accent);
+  border-color: var(--mel-accent);
+}
+
+.btl-count {
+  font-family: "Inter", sans-serif;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--mel-ink-soft);
+  margin-left: auto;
+}
+
+.btl-legend {
+  font-size: 0.68rem !important;
+  line-height: 1.5;
+  color: var(--mel-ink-soft) !important;
+  margin: 0.7rem 0 0 !important;
+}
+
+/* ─── Widget 2: the power-analysis slider ────────────────────────────────── */
+
+.btl-power {
+  border: 1px solid var(--mel-rule);
+  border-radius: 0.4rem;
+  padding: 0.7rem 0.75rem 0.85rem;
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+body.dark-mode .btl-power {
+  background-color: rgba(0, 0, 0, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .btl-power {
+    background-color: rgba(0, 0, 0, 0.22);
+  }
+}
+
+.btl-power-plot {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.btl-power-line {
+  fill: none;
+  stroke-width: 1.8;
+}
+
+.btl-power-conn {
+  stroke: var(--mel-conn);
+}
+
+.btl-power-rho {
+  stroke: var(--mel-rho);
+  stroke-dasharray: 4 2.5;
+}
+
+.btl-power-rule {
+  stroke: var(--mel-accent);
+  stroke-width: 1.2;
+}
+
+.btl-power-conn-dot {
+  fill: var(--mel-conn);
+}
+
+.btl-power-rho-dot {
+  fill: var(--mel-rho);
+}
+
+.btl-power-label {
+  display: block;
+  font-family: "Inter", sans-serif;
+  font-size: 0.72rem;
+  color: var(--mel-ink-soft);
+  margin: 0.4rem 0 0.15rem;
+}
+
+.btl-power-slider {
+  width: 100%;
+  accent-color: var(--mel-accent);
+  margin: 0 0 0.6rem;
+}
+
+.btl-power-slider:focus-visible {
+  outline: 2px solid var(--mel-accent);
+  outline-offset: 3px;
+}
+
+.btl-power-readout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3rem 0.6rem;
+  margin: 0;
+}
+
+.btl-power-readout dt {
+  font-family: "Inter", sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--mel-ink-soft);
+}
+
+.btl-power-readout dd {
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--mel-ink);
+  margin: 0;
+}
+
+/* Colour the two readouts to match their curves */
+.btl-power-readout div:nth-child(3) dt,
+.btl-power-readout div:nth-child(3) dd {
+  color: var(--mel-conn);
+}
+
+.btl-power-readout div:nth-child(4) dt,
+.btl-power-readout div:nth-child(4) dd {
+  color: var(--mel-rho);
+}
+
+/* Key for the two curves, matching their stroke style as well as colour */
+.btl-power-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  font-size: 0.68rem !important;
+  margin: 0.15rem 0 0 !important;
+}
+
+.btl-key-conn,
+.btl-key-rho {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.btl-key-conn {
+  color: var(--mel-conn);
+}
+
+.btl-key-rho {
+  color: var(--mel-rho);
+}
+
+.btl-key-conn::before,
+.btl-key-rho::before {
+  content: "";
+  width: 1.1rem;
+  height: 0;
+  border-top-width: 2px;
+}
+
+.btl-key-conn::before {
+  border-top-style: solid;
+  border-top-color: var(--mel-conn);
+}
+
+.btl-key-rho::before {
+  border-top-style: dashed;
+  border-top-color: var(--mel-rho);
+}
+
+.btl-power-note {
+  font-size: 0.72rem !important;
+  line-height: 1.5;
+  color: var(--mel-ink-soft) !important;
+  min-height: 3.2rem;
+  margin: 0.6rem 0 0 !important;
+}
+
+/* ─── Narrower viewports ─────────────────────────────────────────────────── */
+
+@media (max-width: 1000px) {
+  .mel-columns {
+    grid-template-columns: 1fr;
+    max-width: 34rem;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .mel-wide {
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+  }
+
+  .mel-column {
+    padding: 0.9rem 0.7rem 1rem;
+  }
+
+  .btl-widget,
+  .btl-power {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+  }
+
+  .btl-pair-img {
+    width: 4.4rem;
+    height: 3.3rem;
+  }
+
+  .btl-thumb {
+    width: 1.9rem;
+    height: 1.45rem;
+  }
+
+  .btl-axis-caption {
+    margin-left: 2.35rem !important;
+  }
+
+  .btl-power-readout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btl-dot,
+  .btl-bar,
+  .btl-curve-dot {
+    transition: none;
+  }
+}
+
+/* ─── Section 2b: the computer-vision measures ───────────────────────────── */
+
+.cv-widget {
+  border: 1px solid var(--mel-rule);
+  border-radius: 0.4rem;
+  padding: 0.75rem;
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+body.dark-mode .cv-widget {
+  background-color: rgba(0, 0, 0, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .cv-widget {
+    background-color: rgba(0, 0, 0, 0.22);
+  }
+}
+
+.cv-pick-label {
+  font-size: 0.65rem !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mel-ink-soft) !important;
+  margin: 0 0 0.35rem !important;
+}
+
+.cv-thumbs {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.25rem;
+}
+
+.cv-thumb {
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 0.2rem;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.cv-thumb img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0.1rem;
+  display: block;
+}
+
+.cv-thumb[aria-pressed="true"] {
+  border-color: var(--mel-accent);
+}
+
+.cv-thumb:focus-visible {
+  outline: 2px solid var(--mel-rho);
+  outline-offset: 2px;
+}
+
+.cv-tabs {
+  display: flex;
+  gap: 0.3rem;
+  margin: 0.7rem 0 0.5rem;
+}
+
+.cv-tab {
+  flex: 1 1 0;
+  font-family: "Inter", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.35rem 0.3rem;
+  border: 1px solid var(--mel-rule);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--mel-ink-soft);
+  cursor: pointer;
+}
+
+.cv-tab[aria-pressed="true"] {
+  background-color: var(--mel-accent);
+  border-color: var(--mel-accent);
+  color: var(--mel-on-accent);
+}
+
+.cv-tab:focus-visible {
+  outline: 2px solid var(--mel-rho);
+  outline-offset: 2px;
+}
+
+/* Chequerboard shows through wherever the lesion mask drops pixels */
+.cv-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.25rem;
+  background-color: #efedf7;
+  background-image:
+    linear-gradient(45deg, rgba(0, 0, 0, 0.022) 25%, transparent 25%, transparent 75%, rgba(0, 0, 0, 0.022) 75%),
+    linear-gradient(45deg, rgba(0, 0, 0, 0.022) 25%, transparent 25%, transparent 75%, rgba(0, 0, 0, 0.022) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+
+body.dark-mode .cv-canvas {
+  background-color: #15131f;
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.045) 75%),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.045) 75%);
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .cv-canvas {
+    background-color: #15131f;
+    background-image:
+      linear-gradient(45deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.045) 75%),
+      linear-gradient(45deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.045) 75%);
+  }
+}
+
+.cv-readout {
+  font-size: 0.85rem !important;
+  text-align: center;
+  margin: 0.55rem 0 0.3rem !important;
+}
+
+.cv-working {
+  font-size: 0.72rem !important;
+  line-height: 1.55;
+  color: var(--mel-ink-soft) !important;
+  margin: 0 !important;
+}
+
+.cv-failed {
+  font-size: 0.8rem !important;
+  color: var(--mel-rho) !important;
+}
+
+/* Lab channel spreads, shown only in the colour view */
+
+.cv-bars {
+  display: block;
+  margin: 0.5rem 0;
+}
+
+.cv-bar {
+  display: grid;
+  grid-template-columns: 5.6rem 1fr 2rem;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.25rem;
+}
+
+.cv-bar-label {
+  font-size: 0.68rem;
+}
+
+.cv-bar-track {
+  height: 0.45rem;
+  border-radius: 0.25rem;
+  background-color: var(--mel-rule);
+  overflow: hidden;
+}
+
+.cv-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 0.25rem;
+  background-color: var(--mel-accent);
+}
+
+.cv-bar-value {
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+@media (max-width: 480px) {
+  .cv-widget {
+    padding: 0.5rem;
+  }
+
+  .cv-bar {
+    grid-template-columns: 4.6rem 1fr 1.9rem;
+  }
+}
+
+/* ─── Section 1: the hook ────────────────────────────────────────────────── */
+
+#hook h1 {
+  font-size: 1.35rem;
+  line-height: 1.7;
+  color: #6a5acd;
+  text-align: center;
+  margin-bottom: 1.1rem;
+  text-shadow: 0.12rem 0.12rem 0 rgba(0, 0, 0, 0.8);
+}
+
+body.dark-mode #hook h1 {
+  color: #c4b8ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) #hook h1 {
+    color: #c4b8ff;
+  }
+}
+
+.hook-figure {
+  max-width: 34rem;
+  margin: 1.5rem auto;
+}
+
+.hook-close {
+  max-width: 44rem;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--mel-ink);
+}
+
+.hook-widget {
+  border: 1px solid var(--mel-rule);
+  border-radius: 0.5rem;
+  padding: 1rem 0.9rem 1.1rem;
+  background-color: var(--mel-panel);
+}
+
+.hook-ask {
+  font-size: 0.95rem !important;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--mel-ink) !important;
+  margin: 0 0 0.8rem !important;
+  min-height: 2.8rem;
+}
+
+.hook-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.hook-choice {
+  padding: 0;
+  border: 3px solid var(--mel-rule);
+  border-radius: 0.3rem;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  line-height: 0;
+}
+
+.hook-choice img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0.15rem;
+  display: block;
+}
+
+.hook-choice:hover:not(.hook-settled) {
+  border-color: var(--mel-accent);
+}
+
+.hook-choice:focus-visible {
+  outline: 2px solid var(--mel-rho);
+  outline-offset: 2px;
+}
+
+.hook-choice.hook-picked {
+  border-color: var(--mel-accent);
+}
+
+.hook-choice.hook-settled {
+  cursor: default;
+}
+
+.hook-tag {
+  font-family: "Inter", sans-serif;
+  font-size: 0.7rem;
+  line-height: 1.6;
+  color: var(--mel-ink-soft);
+  padding-bottom: 0.2rem;
+  min-height: 1.3rem;
+}
+
+/* Step two: the magnitude */
+
+.hook-step-two {
+  margin-top: 1rem;
+  border-top: 1px solid var(--mel-rule);
+  padding-top: 0.9rem;
+}
+
+.hook-guess-label {
+  display: block;
+  font-family: "Inter", sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--mel-ink);
+  margin-bottom: 0.5rem;
+}
+
+.hook-guess {
+  width: 100%;
+  accent-color: var(--mel-accent);
+}
+
+.hook-guess:focus-visible {
+  outline: 2px solid var(--mel-accent);
+  outline-offset: 3px;
+}
+
+.hook-guess-value {
+  font-size: 0.85rem !important;
+  text-align: center;
+  color: var(--mel-ink) !important;
+  margin: 0.35rem 0 0.6rem !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.hook-reveal,
+.hook-next {
+  display: block;
+  margin: 0 auto;
+  font-family: "Press Start 2P", cursive;
+  font-size: 0.6rem;
+  line-height: 1.5;
+  padding: 0.6rem 0.9rem;
+  border: none;
+  border-radius: 0.25rem;
+  background-color: var(--mel-accent);
+  color: var(--mel-on-accent);
+  cursor: pointer;
+}
+
+.hook-next {
+  background-color: transparent;
+  color: var(--mel-ink-soft);
+  border: 1px solid var(--mel-rule);
+}
+
+.hook-reveal:focus-visible,
+.hook-next:focus-visible {
+  outline: 2px solid var(--mel-rho);
+  outline-offset: 2px;
+}
+
+/* The answer: your guess against the measurement */
+
+.hook-answer {
+  margin-top: 1rem;
+  border-top: 1px solid var(--mel-rule);
+  padding-top: 0.9rem;
+}
+
+.hook-scale {
+  position: relative;
+  height: 1.6rem;
+  border-radius: 0.2rem;
+  background: linear-gradient(90deg, var(--mel-rule), var(--mel-accent-soft));
+}
+
+.hook-scale-mark {
+  position: absolute;
+  top: -0.25rem;
+  bottom: -0.25rem;
+  width: 3px;
+  border-radius: 2px;
+  transform: translateX(-1.5px);
+}
+
+.hook-scale-you {
+  background-color: var(--mel-rho);
+}
+
+.hook-scale-them {
+  background-color: var(--mel-conn);
+}
+
+.hook-scale-ends {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem !important;
+  color: var(--mel-ink-soft) !important;
+  margin: 0.3rem 0 0.5rem !important;
+}
+
+.hook-verdict {
+  font-size: 0.85rem !important;
+  line-height: 1.6;
+  color: var(--mel-ink) !important;
+  margin: 0 0 0.8rem !important;
+}
+
+.hook-verdict strong {
+  color: var(--mel-conn);
+}
+
+@media (max-width: 480px) {
+  #hook h1 {
+    font-size: 1.05rem;
+  }
+
+  .hook-widget {
+    padding: 0.8rem 0.6rem 0.9rem;
+  }
+}
+
+.hook-key {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.7rem !important;
+  margin: 0 0 0.5rem !important;
+}
+
+.hook-key-you,
+.hook-key-them {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.hook-key-you {
+  color: var(--mel-rho) !important;
+}
+
+.hook-key-them {
+  color: var(--mel-conn) !important;
+}
+
+.hook-key-you::before,
+.hook-key-them::before {
+  content: "";
+  width: 3px;
+  height: 0.8rem;
+  border-radius: 2px;
+}
+
+.hook-key-you::before {
+  background-color: var(--mel-rho);
+}
+
+.hook-key-them::before {
+  background-color: var(--mel-conn);
+}
+
+.hook-verdict em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--mel-rho);
+}
+
+/* ─── Section 3: agreement and diagnostic value ──────────────────────────── */
+
+.fd-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6rem;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.fd-split-reverse {
+  grid-template-columns: 1fr;
+  max-width: 44rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.fd-prose h3 {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: left;
+  color: var(--mel-accent);
+  margin: 0 0 0.6rem;
+}
+
+.fd-prose p {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--mel-ink);
+  margin: 0 0 0.8rem;
+}
+
+.fd-figure {
+  margin: 0;
+  min-width: 0;
+}
+
+/* The scatter */
+
+.fd-scatter-widget {
+  border: 1px solid var(--mel-rule);
+  border-radius: 0.4rem;
+  padding: 0.75rem;
+  background-color: var(--mel-panel);
+}
+
+.fd-tabs {
+  display: flex;
+  gap: 0.3rem;
+  margin-bottom: 0.6rem;
+}
+
+.fd-tab {
+  flex: 1 1 0;
+  font-family: "Inter", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.35rem 0.3rem;
+  border: 1px solid var(--mel-rule);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--mel-ink-soft);
+  cursor: pointer;
+}
+
+.fd-tab[aria-pressed="true"] {
+  background-color: var(--mel-accent);
+  border-color: var(--mel-accent);
+  color: var(--mel-on-accent);
+}
+
+.fd-tab:focus-visible {
+  outline: 2px solid var(--mel-rho);
+  outline-offset: 2px;
+}
+
+/* Axis labels sit outside the square so the plot stays square */
+.fd-plot-frame {
+  display: grid;
+  grid-template-columns: 1.1rem 1fr;
+  grid-template-rows: 1fr 1.1rem;
+  gap: 0.2rem;
+}
+
+.fd-canvas {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.fd-axis-y {
+  grid-column: 1;
+  grid-row: 1;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  place-self: center;
+  font-family: "Inter", sans-serif;
+  font-size: 0.68rem;
+  color: var(--mel-ink-soft);
+}
+
+.fd-axis-x {
+  grid-column: 2;
+  grid-row: 2;
+  text-align: center;
+  font-family: "Inter", sans-serif;
+  font-size: 0.68rem;
+  color: var(--mel-ink-soft);
+}
+
+.fd-key {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.7rem !important;
+  margin: 0.5rem 0 0.4rem !important;
+}
+
+.fd-key-benign,
+.fd-key-malignant {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--mel-ink-soft) !important;
+}
+
+.fd-key-benign::before,
+.fd-key-malignant::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+}
+
+.fd-key-benign::before {
+  background-color: rgba(106, 90, 205, 0.75);
+}
+
+.fd-key-malignant::before {
+  background-color: rgba(192, 57, 43, 0.9);
+}
+
+.fd-verdict {
+  font-size: 0.78rem !important;
+  line-height: 1.6;
+  color: var(--mel-ink-soft) !important;
+  margin: 0 !important;
+  min-height: 4.2rem;
+}
+
+/* The three scores */
+
+.fd-scores {
+  border: 1px solid var(--mel-rule);
+  border-radius: 0.4rem;
+  padding: 0.9rem;
+  background-color: var(--mel-panel);
+  margin: 1rem 0;
+}
+
+.fd-score {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr 2.4rem;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.fd-score-label {
+  font-family: "Inter", sans-serif;
+  font-size: 0.8rem;
+  color: var(--mel-ink);
+}
+
+.fd-score-track {
+  height: 0.85rem;
+  border-radius: 0.45rem;
+  background-color: var(--mel-rule);
+  overflow: hidden;
+}
+
+.fd-score-fill {
+  display: block;
+  height: 100%;
+  border-radius: 0.45rem;
+  background-color: var(--mel-accent-soft);
+  transition: width 0.6s ease;
+}
+
+.fd-score-both .fd-score-fill {
+  background-color: var(--mel-conn);
+}
+
+.fd-score-value {
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--mel-ink);
+}
+
+.fd-score-both .fd-score-value {
+  color: var(--mel-conn);
+}
+
+.fd-score-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem !important;
+  color: var(--mel-ink-soft) !important;
+  margin: 0.2rem 0 0 10.1rem !important;
+}
+
+/* The lift */
+
+.fd-lift-block {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.fd-lift-block h3 {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--mel-accent);
+  margin: 0 0 0.6rem;
+}
+
+.fd-lift-lede {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--mel-ink);
+  margin: 0 0 1rem;
+}
+
+.fd-lift {
+  border: 1px solid var(--mel-rule);
+  border-radius: 0.4rem;
+  padding: 0.75rem;
+  background-color: var(--mel-panel);
+}
+
+.fd-lift-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 560 / 350;
+}
+
+.fd-lift-caption {
+  font-size: 0.82rem !important;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--mel-ink) !important;
+  margin: 0.3rem 0 0.7rem !important;
+  min-height: 2.6rem;
+}
+
+.fd-lift-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.fd-lift-btn {
+  font-family: "Press Start 2P", cursive;
+  font-size: 0.6rem;
+  line-height: 1.5;
+  padding: 0.6rem 0.8rem;
+  border: none;
+  border-radius: 0.25rem;
+  background-color: var(--mel-accent);
+  color: var(--mel-on-accent);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.fd-lift-btn:focus-visible {
+  outline: 2px solid var(--mel-rho);
+  outline-offset: 2px;
+}
+
+.fd-lift-scrub {
+  flex: 1 1 auto;
+  accent-color: var(--mel-accent);
+}
+
+.fd-lift-scrub:focus-visible {
+  outline: 2px solid var(--mel-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+  .fd-split {
+    grid-template-columns: 1fr;
+    max-width: 34rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .fd-score {
+    grid-template-columns: 7rem 1fr 2.2rem;
+    gap: 0.4rem;
+  }
+
+  .fd-score-label {
+    font-size: 0.72rem;
+  }
+
+  .fd-score-scale {
+    margin-left: 7.4rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fd-score-fill {
+    transition: none;
+  }
+}
+
+.fd-key-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--mel-conn) !important;
+}
+
+.fd-key-trend::before {
+  content: "";
+  width: 1.1rem;
+  height: 0;
+  border-top: 2.5px solid var(--mel-conn);
+}
+
+/* ─── Section 2c: the network's space ────────────────────────────────────── */
+
+.cd-widget {
+  border: 1px solid var(--mel-rule);
+  border-radius: 0.4rem;
+  padding: 0.75rem;
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+body.dark-mode .cd-widget {
+  background-color: rgba(0, 0, 0, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .cd-widget {
+    background-color: rgba(0, 0, 0, 0.22);
+  }
+}
+
+.cd-control-label {
+  font-size: 0.65rem !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mel-ink-soft) !important;
+  margin: 0 0 0.25rem !important;
+}
+
+.cd-chips {
+  display: flex;
+  gap: 0.3rem;
+  margin-bottom: 0.6rem;
+}
+
+.cd-chip {
+  flex: 1 1 0;
+  font-family: "Inter", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.3rem 0.25rem;
+  border: 1px solid var(--mel-rule);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--mel-ink-soft);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.cd-chip[aria-pressed="true"] {
+  background-color: var(--mel-accent);
+  border-color: var(--mel-accent);
+  color: var(--mel-on-accent);
+}
+
+.cd-chip:focus-visible {
+  outline: 2px solid var(--mel-rho);
+  outline-offset: 2px;
+}
+
+.cd-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  cursor: pointer;
+  border-radius: 0.25rem;
+}
+
+.cd-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.8rem;
+  font-size: 0.68rem !important;
+  color: var(--mel-ink-soft) !important;
+  margin: 0.45rem 0 0.6rem !important;
+}
+
+.cd-key-benign,
+.cd-key-mal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.cd-key-benign::before,
+.cd-key-mal::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+}
+
+.cd-key-benign::before {
+  background-color: rgb(106, 90, 205);
+}
+
+.cd-key-mal::before {
+  background-color: rgb(192, 57, 43);
+}
+
+.cd-key-ramp {
+  width: 3.4rem;
+  height: 0.55rem;
+  border-radius: 0.3rem;
+  background: linear-gradient(90deg, rgb(106, 90, 205), rgb(192, 57, 43));
+}
+
+.cd-key-note {
+  flex: 1 1 100%;
+}
+
+/* The selected lesion */
+
+.cd-detail {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  border-top: 1px solid var(--mel-rule);
+  padding-top: 0.7rem;
+  min-height: 5.2rem;
+}
+
+.cd-detail-hint {
+  font-size: 0.75rem !important;
+  color: var(--mel-ink-soft) !important;
+  margin: 0 !important;
+}
+
+.cd-detail-img {
+  width: 5.6rem;
+  height: 4.2rem;
+  object-fit: cover;
+  border-radius: 0.2rem;
+  flex: 0 0 auto;
+  border: 2px solid var(--mel-rule);
+}
+
+.cd-detail-body {
+  min-width: 0;
+}
+
+.cd-detail-id {
+  font-family: ui-monospace, monospace;
+  font-size: 0.68rem !important;
+  color: var(--mel-ink-soft) !important;
+  margin: 0 0 0.2rem !important;
+}
+
+.cd-detail-line {
+  font-size: 0.75rem !important;
+  line-height: 1.5;
+  color: var(--mel-ink) !important;
+  margin: 0 !important;
+}
+
+.cd-detail-verdict {
+  font-size: 0.72rem !important;
+  line-height: 1.5;
+  margin: 0.25rem 0 0 !important;
+}
+
+.cd-agrees {
+  color: var(--mel-conn) !important;
+}
+
+.cd-differs {
+  color: var(--mel-rho) !important;
+}
+
+@media (max-width: 480px) {
+  .cd-widget {
+    padding: 0.5rem;
+  }
+
+  .cd-chip {
+    font-size: 0.66rem;
+  }
+}
+
+/* ─── Section 5: future directions ───────────────────────────────────────── */
+
+#next h3,
+#close h3 {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--mel-accent);
+  text-align: left;
+  max-width: 44rem;
+  margin: 1.6rem auto 0.5rem;
+}
+
+.next-prose {
+  max-width: 44rem;
+  margin: 0 auto 0.9rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--mel-ink);
+}
+
+#next .mel-figure,
+#next .mel-source {
+  max-width: 44rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.tr-widget {
+  border: 1px solid var(--mel-rule);
+  border-radius: 0.4rem;
+  padding: 0.8rem;
+  background-color: var(--mel-panel);
+}
+
+.tr-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 620 / 240;
+}
+
+.tr-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem !important;
+  color: var(--mel-ink-soft) !important;
+  margin: 0.15rem 1.5rem 0.7rem !important;
+}
+
+.tr-pair-row {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  border-top: 1px solid var(--mel-rule);
+  padding-top: 0.7rem;
+}
+
+.tr-pair {
+  display: flex;
+  gap: 0.4rem;
+  flex: 0 0 auto;
+}
+
+.tr-pair-img {
+  width: 4.8rem;
+  height: 3.6rem;
+  object-fit: cover;
+  border-radius: 0.2rem;
+  border: 2px solid var(--mel-rule);
+}
+
+.tr-readout {
+  font-size: 0.8rem !important;
+  line-height: 1.6;
+  color: var(--mel-ink) !important;
+  margin: 0 !important;
+}
+
+.tr-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+}
+
+.tr-btn {
+  font-family: "Press Start 2P", cursive;
+  font-size: 0.6rem;
+  line-height: 1.5;
+  padding: 0.6rem 0.8rem;
+  border: none;
+  border-radius: 0.25rem;
+  background-color: var(--mel-accent);
+  color: var(--mel-on-accent);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tr-btn:focus-visible {
+  outline: 2px solid var(--mel-rho);
+  outline-offset: 2px;
+}
+
+.tr-scrub {
+  flex: 1 1 auto;
+  accent-color: var(--mel-accent);
+}
+
+.tr-scrub:focus-visible {
+  outline: 2px solid var(--mel-accent);
+  outline-offset: 3px;
+}
+
+/* ─── Section 6: paper, code and data ────────────────────────────────────── */
+
+.close-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+  margin-bottom: 1.2rem;
+}
+
+.close-links .button {
+  font-size: 0.7rem;
+}
+
+.close-cite {
+  max-width: 44rem;
+  margin: 0 auto 1.8rem;
+  font-size: 0.85rem;
+  line-height: 1.65;
+  text-align: center;
+  color: var(--mel-ink-soft);
+}
+
+.close-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.close-card {
+  background-color: var(--mel-panel);
+  border: 1px solid var(--mel-rule);
+  border-radius: 0.4rem;
+  padding: 0.9rem;
+}
+
+.close-card h3 {
+  margin: 0 0 0.45rem;
+  max-width: none;
+  font-size: 0.85rem;
+}
+
+.close-card p {
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--mel-ink);
+  margin: 0;
+}
+
+.close-warn {
+  max-width: 44rem;
+  margin: 0 auto 1rem;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--mel-ink-soft);
+  border: 1px solid var(--mel-rho);
+  border-radius: 0.3rem;
+  padding: 0.7rem 0.9rem;
+}
+
+.close-credits {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.close-credit-list {
+  font-family: "Inter", sans-serif;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--mel-ink-soft);
+  padding-left: 1.2rem;
+  margin: 0.3rem 0 0;
+}
+
+.close-back {
+  text-align: center;
+  margin: 1.4rem 0 0;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 860px) {
+  .close-grid {
+    grid-template-columns: 1fr;
+    max-width: 34rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .tr-pair-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ─── 2a: the model's own rule, written out ──────────────────────────────── */
+
+.btl-formula {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem !important;
+  color: var(--mel-ink) !important;
+  margin: 0.2rem 0 0.9rem !important;
+}
+
+.btl-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.35;
+}
+
+.btl-frac > span:first-child {
+  border-bottom: 1.5px solid var(--mel-ink);
+  padding: 0 0.3rem 0.1rem;
+}
+
+.btl-frac > span:last-child {
+  padding: 0.1rem 0.3rem 0;
+}
+
+/* ─── 2a: the comparison graph ───────────────────────────────────────────── */
+
+.gr-widget {
+  border: 1px solid var(--mel-rule);
+  border-radius: 0.4rem;
+  padding: 0.6rem;
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+body.dark-mode .gr-widget {
+  background-color: rgba(0, 0, 0, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .gr-widget {
+    background-color: rgba(0, 0, 0, 0.22);
+  }
+}
+
+/* Square, so unconstrained width makes it as tall as the band is wide. */
+.gr-svg {
+  display: block;
+  width: 100%;
+  max-width: 23rem;
+  height: auto;
+  margin: 0 auto;
+}
+
+.gr-edge {
+  stroke: var(--mel-accent-soft);
+  stroke-width: 2.5;
+  opacity: 0.75;
+}
+
+.gr-edge-lit {
+  stroke: var(--mel-rho);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+/*
+ * Each unconnected island gets its own hue, so the separate groups are
+ * obvious before they merge. Once everything is joined they all go purple.
+ * The step is the golden angle, which keeps consecutive hues far apart for
+ * any number of islands rather than wrapping round into near-collisions.
+ */
+.gr-ring {
+  fill: none;
+  stroke-width: 4;
+  stroke: hsl(calc(var(--island, 0) * 137.5deg + 10deg) 58% 47%);
+  transition: stroke 0.35s ease;
+}
+
+.gr-ring-joined {
+  stroke: var(--mel-accent);
+}
+
+.gr-ring-lit {
+  stroke: var(--mel-rho);
+  stroke-width: 6;
+}
+
+.gr-readout {
+  font-size: 0.75rem !important;
+  line-height: 1.6;
+  color: var(--mel-ink) !important;
+  margin: 0.4rem 0 0.6rem !important;
+  min-height: 3.6rem;
+}
+
+.gr-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.gr-btn {
+  font-family: "Press Start 2P", cursive;
+  font-size: 0.52rem;
+  line-height: 1.5;
+  padding: 0.5rem 0.55rem;
+  border: none;
+  border-radius: 0.25rem;
+  background-color: var(--mel-accent);
+  color: var(--mel-on-accent);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.gr-btn-quiet {
+  background-color: transparent;
+  color: var(--mel-ink-soft);
+  border: 1px solid var(--mel-rule);
+}
+
+.gr-btn:focus-visible {
+  outline: 2px solid var(--mel-rho);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gr-ring {
+    transition: none;
+  }
+}
+
+/* ─── 2c: from photograph to three numbers ───────────────────────────────── */
+
+.pl-widget {
+  border: 1px solid var(--mel-rule);
+  border-radius: 0.4rem;
+  padding: 0.7rem;
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+body.dark-mode .pl-widget {
+  background-color: rgba(0, 0, 0, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .pl-widget {
+    background-color: rgba(0, 0, 0, 0.22);
+  }
+}
+
+.pl-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.pl-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  opacity: 0.25;
+  transition: opacity 0.35s ease;
+}
+
+/* Each step lights its own row and everything before it. */
+.pl-stage[data-step="0"] .pl-row-net,
+.pl-stage[data-step="1"] .pl-row-net,
+.pl-stage[data-step="1"] .pl-row-vector,
+.pl-stage[data-step="2"] .pl-row-net,
+.pl-stage[data-step="2"] .pl-row-vector,
+.pl-stage[data-step="2"] .pl-row-dims {
+  opacity: 1;
+}
+
+.pl-photo {
+  width: 3.1rem;
+  height: 2.35rem;
+  object-fit: cover;
+  border-radius: 0.15rem;
+  flex: 0 0 auto;
+}
+
+.pl-blocks {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  flex: 1 1 auto;
+}
+
+/* Blocks shrink and darken left to right: smaller maps, more of them. */
+.pl-block {
+  flex: 1 1 0;
+  height: calc(2.3rem - var(--i) * 0.26rem);
+  border-radius: 0.12rem;
+  background-color: var(--mel-accent);
+  opacity: calc(0.4 + var(--i) * 0.1);
+}
+
+.pl-block span {
+  display: none;
+}
+
+.pl-arrow {
+  color: var(--mel-ink-soft);
+  font-size: 0.9rem;
+}
+
+.pl-tag {
+  font-family: "Inter", sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--mel-ink-soft);
+  flex: 0 0 4.6rem;
+}
+
+.pl-strip {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  height: 1.9rem;
+  flex: 1 1 auto;
+}
+
+.pl-bar {
+  flex: 1 1 0;
+  height: var(--h, 50%);
+  background-color: var(--mel-accent);
+  border-radius: 1px 1px 0 0;
+}
+
+.pl-dots {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.pl-dot {
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background-color: var(--mel-conn);
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pl-step-title {
+  font-size: 0.85rem !important;
+  font-weight: 700;
+  color: var(--mel-ink) !important;
+  margin: 0.7rem 0 0.25rem !important;
+}
+
+.pl-step-body {
+  font-size: 0.78rem !important;
+  line-height: 1.6;
+  color: var(--mel-ink-soft) !important;
+  margin: 0 !important;
+  min-height: 6.4rem;
+}
+
+.pl-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.pl-btn {
+  font-family: "Press Start 2P", cursive;
+  font-size: 0.52rem;
+  line-height: 1.5;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--mel-rule);
+  border-radius: 0.25rem;
+  background: none;
+  color: var(--mel-accent);
+  cursor: pointer;
+}
+
+.pl-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.pl-btn:focus-visible {
+  outline: 2px solid var(--mel-rho);
+  outline-offset: 2px;
+}
+
+.pl-count {
+  font-family: "Inter", sans-serif;
+  font-size: 0.7rem;
+  color: var(--mel-ink-soft);
+  margin-left: auto;
+}
+
+/* ─── 2c: what each dimension looks like ─────────────────────────────────── */
+
+.dm-widget {
+  border: 1px solid var(--mel-rule);
+  border-radius: 0.4rem;
+  padding: 0.7rem;
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+body.dark-mode .dm-widget {
+  background-color: rgba(0, 0, 0, 0.22);
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .dm-widget {
+    background-color: rgba(0, 0, 0, 0.22);
+  }
+}
+
+.dm-end-label {
+  font-size: 0.62rem !important;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--mel-ink-soft) !important;
+  margin: 0.45rem 0 0.2rem !important;
+}
+
+.dm-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.2rem;
+}
+
+.dm-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0.15rem;
+}
+
+.dm-name {
+  font-size: 0.82rem !important;
+  color: var(--mel-ink) !important;
+  margin: 0.7rem 0 0.3rem !important;
+}
+
+.dm-note {
+  font-size: 0.75rem !important;
+  line-height: 1.6;
+  color: var(--mel-ink-soft) !important;
+  margin: 0 !important;
+  min-height: 7rem;
+}
+
+/* ─── 5: the same rule on two different orderings ────────────────────────── */
+
+.sr-widget {
+  border: 1px solid var(--mel-rule);
+  border-radius: 0.4rem;
+  padding: 0.85rem;
+  background-color: var(--mel-panel);
+}
+
+.sr-label {
+  display: block;
+  font-family: "Inter", sans-serif;
+  font-size: 0.8rem;
+  color: var(--mel-ink);
+  margin-bottom: 0.4rem;
+}
+
+.sr-gap {
+  width: 100%;
+  accent-color: var(--mel-accent);
+}
+
+.sr-gap:focus-visible {
+  outline: 2px solid var(--mel-accent);
+  outline-offset: 3px;
+}
+
+.sr-value {
+  font-size: 0.8rem !important;
+  text-align: center;
+  color: var(--mel-ink) !important;
+  margin: 0.3rem 0 0.8rem !important;
+}
+
+.sr-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.sr-panel-label {
+  font-family: "Inter", sans-serif;
+  font-size: 0.78rem !important;
+  font-weight: 700;
+  color: var(--mel-accent) !important;
+  margin: 0 0 0.35rem !important;
+}
+
+.sr-panel-label span {
+  display: block;
+  font-weight: 400;
+  font-size: 0.68rem;
+  color: var(--mel-ink-soft);
+}
+
+.sr-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3rem;
+}
+
+.sr-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0.2rem;
+  border: 2px solid var(--mel-rule);
+}
+
+.sr-note {
+  font-size: 0.75rem !important;
+  line-height: 1.6;
+  color: var(--mel-ink-soft) !important;
+  margin: 0.8rem 0 0 !important;
+}
+
+@media (max-width: 560px) {
+  .sr-panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─── Section 2: the method band under the three columns ─────────────────── */
+
+.mel-deep {
+  margin-top: 2.2rem;
+  border-top: 1px solid var(--mel-rule);
+  padding-top: 1.6rem;
+}
+
+.mel-deep-intro {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  text-align: center;
+  color: var(--mel-ink-soft);
+  margin: 0 auto 1.6rem;
+  max-width: 40rem;
+}
+
+.deep-block {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.6rem;
+  align-items: start;
+  margin-bottom: 2.2rem;
+}
+
+/* The dimension strips want every pixel they can get. */
+.deep-block-wide {
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+}
+
+.deep-prose h3 {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: left;
+  color: var(--mel-accent);
+  margin: 0 0 0.6rem;
+}
+
+.deep-prose p {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--mel-ink);
+  margin: 0 0 0.8rem;
+}
+
+.deep-prose .mel-source {
+  margin-bottom: 0 !important;
+}
+
+.deep-figure {
+  min-width: 0;
+}
+
+@media (max-width: 860px) {
+  .deep-block,
+  .deep-block-wide {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+    max-width: 34rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.dm-provenance {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--mel-ink-soft);
+  margin-top: 0.1rem;
+}
+
+/* ─── Simulation-based sample size: the 3D surface ───────────────────────── */
+
+.ps-widget {
+  border: 1px solid var(--mel-rule);
+  border-radius: 0.4rem;
+  padding: 0.7rem;
+  background-color: var(--mel-panel);
+}
+
+.ps-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 660 / 460;
+  cursor: grab;
+  /* Vertical scrolling still works over it, horizontal drag turns it. */
+  touch-action: pan-y;
+}
+
+.ps-canvas:active {
+  cursor: grabbing;
+}
+
+.ps-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.55rem;
+  font-size: 0.68rem !important;
+  color: var(--mel-ink-soft) !important;
+  margin: 0.5rem 0 0.6rem !important;
+}
+
+.ps-key-bar {
+  width: 5rem;
+  height: 0.55rem;
+  border-radius: 0.3rem;
+  background: linear-gradient(90deg, rgb(79, 184, 232), rgb(242, 242, 247), rgb(238, 154, 171));
+  border: 1px solid var(--mel-rule);
+}
+
+.ps-key-front {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex: 1 1 100%;
+  color: #c9418f !important;
+}
+
+body.dark-mode .ps-key-front {
+  color: #ff8fd4 !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .ps-key-front {
+    color: #ff8fd4 !important;
+  }
+}
+
+.ps-key-front::before {
+  content: "";
+  width: 1.4rem;
+  height: 0;
+  border-top: 2.6px solid #ff6ec7;
+}
+
+.ps-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ps-slider-label {
+  font-family: "Inter", sans-serif;
+  font-size: 0.72rem;
+  color: var(--mel-ink-soft);
+  white-space: nowrap;
+}
+
+.ps-spin {
+  flex: 1 1 auto;
+  accent-color: var(--mel-accent);
+}
+
+.ps-spin:focus-visible {
+  outline: 2px solid var(--mel-accent);
+  outline-offset: 3px;
+}
+
+/* Key swatch follows the surface ramp. */
+.ps-key-bar {
+  background: linear-gradient(90deg, rgb(238, 240, 250), rgb(160, 148, 224), rgb(74, 60, 150));
+}
+
+.ps-key-front {
+  color: #a8511f !important;
+}
+
+body.dark-mode .ps-key-front,
+.ps-key-front {
+  color: #a8511f !important;
+}
+
+body.dark-mode .ps-key-front {
+  color: #f0a265 !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .ps-key-front {
+    color: #f0a265 !important;
+  }
+}
+
+.ps-key-front::before {
+  border-top-color: #e07a3f;
+}
+
+/* ─── Walkthrough section rail ───────────────────────────────────────────── */
+
+/*
+ * A strip under the sticky header rather than a floating side rail. The page's
+ * widest section breaks out to 96rem, which leaves barely 30px of gutter at
+ * 1600px, so a side rail sat on top of the prose. Horizontal works at every
+ * width and cannot collide.
+ *
+ * The site header is 72px and sticky at z-index 1000, so this sits directly
+ * beneath it and one layer below.
+ */
+.mel-rail {
+  position: sticky;
+  top: 72px;
+  z-index: 900;
+  background-color: var(--mel-panel);
+  border-bottom: 1px solid var(--mel-rule);
+  box-shadow: 0 0.15rem 0.4rem rgba(0, 0, 0, 0.07);
+}
+
+.mel-rail ol {
+  display: flex;
+  justify-content: center;
+  gap: 0.15rem;
+  list-style: none;
+  margin: 0 auto;
+  padding: 0.25rem 0.75rem;
+  max-width: 75rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.mel-rail ol::-webkit-scrollbar {
+  display: none;
+}
+
+.mel-rail a {
+  display: block;
+  font-family: "Inter", sans-serif;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  padding: 0.35rem 0.6rem;
+  border-bottom: 2px solid transparent;
+  color: var(--mel-ink-soft);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mel-rail a:hover {
+  color: var(--mel-accent);
+}
+
+.mel-rail a.is-here {
+  border-bottom-color: var(--mel-accent);
+  color: var(--mel-accent);
+  font-weight: 700;
+}
+
+.mel-rail a:focus-visible {
+  outline: 2px solid var(--mel-accent);
+  outline-offset: -2px;
+}
+
+/* The method section is a band of its own now, not a tail on section 2. */
+.mel-deep {
+  margin-top: 0;
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* Tighten the deep blocks: they were the page's main source of dead space. */
+.deep-block {
+  gap: 1.4rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--mel-rule);
+}
+
+.deep-block:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.deep-prose p {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  margin-bottom: 0.65rem;
+}
+
+.ps-canvas {
+  max-height: 23rem;
+  margin: 0 auto;
+}
+
+/* Offset in-page anchors so the sticky header does not cover the heading. */
+/* Clear the sticky header and the rail beneath it. */
+main > section[id] {
+  scroll-margin-top: 8.5rem;
+}

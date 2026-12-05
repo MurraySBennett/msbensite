@@ -1,13 +1,12 @@
-## Measuring what an image looks like
+This file is not rendered.
 
-Do human judgements of a skin lesion’s asymmetry, border and colour contain information that differs from computer-vision measurements? My postdoctoral research with Joseph Houpt and collaborators uses pairwise comparisons to investigate this question.
+`melanoma-features` is published from a hand-written page instead of from this
+Markdown, because the walkthrough runs the models in the browser and the project
+template renders Markdown with raw HTML disabled. See `CUSTOM_PROJECT_PAGES` in
+`scripts/build_site.py`.
 
-## From comparisons to feature estimates
+Edit `melanoma-perception.html` in the repository root. It is served at
+`/projects/melanoma-features.html`.
 
-Participants compare images on a target feature. A Bradley–Terry–Luce model converts those judgements into relative feature estimates, which we compare with algorithmic measures and use in image-classification analyses. This connects a cognitive measurement problem with a practical classification task.
-
-## Findings and next questions
-
-Combining human and computer-vision estimates improved classification within the image dataset compared with either source alone. That result supports studying their complementarity, while leaving open whether these measures improve clinical decisions or perceptual training.
-
-A public preprint describes the work, and the manuscript is under review. The linked paper is distinct from the project’s materials repository. The study concerns image-based judgements and offline models, not a deployed diagnostic system.
+`meta.json` beside this file is still live: it supplies the title, summary,
+status, tags and thumbnail used by the tile on the Research page.

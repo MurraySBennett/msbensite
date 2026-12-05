@@ -93,6 +93,23 @@ class BuildSiteTests(unittest.TestCase):
                 self.assertIn(allowed[isic_id], ('CC-0', 'CC-BY'),
                               f'{isic_id} is {allowed[isic_id]}')
 
+    def test_custom_project_page_replaces_the_templated_one(self):
+        """melanoma-features ships a hand-written walkthrough rather than its
+        content.md. The project must keep one URL, the Markdown must not leak
+        into it, and the shared furniture must still be there."""
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / 'site'
+            build(ROOT, out)
+            page = (out / 'projects/melanoma-features.html').read_text()
+            self.assertIn('id="btl-scale-mount"', page)
+            self.assertIn('rel="canonical" href="https://murraysbennett.com/projects/melanoma-features.html"', page)
+            self.assertIn('nav-links', page)
+            self.assertFalse((out / 'melanoma-perception.html').exists(),
+                             'the walkthrough must not also exist at its own URL')
+            self.assertNotIn('This file is not rendered', page)
+            sitemap = (out / 'sitemap.xml').read_text()
+            self.assertEqual(sitemap.count('melanoma'), 1, 'one URL per project')
+
     def test_favicon_is_published_and_linked_on_every_page(self):
         with tempfile.TemporaryDirectory() as temp:
             out = Path(temp) / 'site'

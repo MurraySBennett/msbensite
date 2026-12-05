@@ -5,7 +5,7 @@
   "status": "under-review",
   "thumbnail": "/assets/images/project-icons/melanoma-features-demo.png",
   "thumbnail_alt": "Two dermoscopic lesion photographs side by side for comparison",
-  "summary": "A scalable method turns simple comparisons into continuous estimates of how people perceive asymmetry, border and colour. Combined with computer measurements, these human estimates classified skin lesion images better than either source alone.",
+  "summary": "A scalable method turns simple comparisons into continuous estimates of how people perceive asymmetry, border and colour. Combined with computer measurements and a neural network, these human estimates classified skin lesion images better than any source alone.",
   "tags": [
     "melanoma",
     "perception",
@@ -17,8 +17,8 @@
   "links": {
     "osf": "https://osf.io/ctg9s",
     "experiment_demo": "/experiment-demo-viewer.html?demo=mel-features",
-    "interactive_demo": "",
-    "publication": "https://doi.org/10.31234/osf.io/kgeyt_v1"
+    "publication": "https://doi.org/10.31234/osf.io/kgeyt_v1",
+    "interactive_demo": ""
   },
   "publications": [
     "bennett2025btl"

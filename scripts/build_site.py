@@ -20,6 +20,24 @@ SCRIPTS = ('components.js', 'dark-mode-toggle.js', 'cv.js', 'orcid-sync.js',
            'dpad.js', 'activate-konami.js',
            'activate-snake.js', 'activate-pong.js', 'burdle-dictionary.js',
            'activate-burdle.js', 'steal-the-doi.js')
+# The melanoma walkthrough's widgets. Each is a module loaded by name from
+# melanoma-perception.html, so validate() does catch a missing one.
+# Projects published from a hand-written page instead of from their content.md.
+# The template renders Markdown with raw HTML disabled, so a page that runs
+# models in the browser cannot come through it. The page still gets the same
+# metadata, nav and footer, and still lives at /projects/<id>.html so a project
+# keeps exactly one URL. The matching content.md is not rendered and says so.
+CUSTOM_PROJECT_PAGES = {'melanoma-features': 'melanoma-perception.html'}
+WALKTHROUGH_SCRIPTS = ('melanoma/rail.js', 'melanoma/hook.js', 'melanoma/btl-scale.js',
+                       'melanoma/btl-graph.js', 'melanoma/power-surface.js',
+                       'melanoma/cv-measures.js',
+                       'melanoma/cdnn-space.js', 'melanoma/cdnn-method.js',
+                       'melanoma/findings.js',
+                       'melanoma/training.js')
+# Data behind those widgets: the human-to-algorithm comparison and the
+# network's reduced activations. Both are derived from the study's own files.
+WALKTHROUGH_DATA = ('assets/data/melanoma-agreement.json',
+                    'assets/data/melanoma-cdnn.json')
 # The experiment demos. The loader injects a demo script at runtime, so these
 # names never appear in any HTML and validate() cannot catch a missing one —
 # tests/*-demo.cjs is what holds them honest.
@@ -284,6 +302,10 @@ def build(source: Path, output: Path):
         copy_file(source, output, f'js/{name}')
     for name in DEMO_SCRIPTS:
         copy_file(source, output, f'js/{name}')
+    for name in WALKTHROUGH_SCRIPTS:
+        copy_file(source, output, f'js/{name}')
+    for name in WALKTHROUGH_DATA:
+        copy_file(source, output, name)
     for directory in DEMO_IMAGE_DIRS:
         files = sorted((source / directory).glob('*'))
         if not files:
@@ -334,7 +356,24 @@ def build(source: Path, output: Path):
     for meta, content in projects:
         path = output / 'projects' / f'{meta["id"]}.html'
         path.parent.mkdir(exist_ok=True)
-        path.write_text(render_project(template, meta, content, publications), encoding='utf-8')
+        custom = CUSTOM_PROJECT_PAGES.get(meta['id'])
+        if custom:
+            source_page = source / custom
+            if not source_page.is_file():
+                raise FileNotFoundError(f'missing custom project page: {custom}')
+            for marker in ('<!-- site-metadata -->', '<div id="nav-placeholder"></div>',
+                           '<div id="footer-placeholder"></div>'):
+                if marker not in source_page.read_text(encoding='utf-8'):
+                    raise ValueError(f'{custom} is missing {marker}')
+            # A hand-written page stands in for the templated one. It still
+            # gets the same metadata and the same nav and footer, so the only
+            # difference is the body.
+            page = (source / custom).read_text(encoding='utf-8')
+            path.write_text(insert_metadata(page, f'{meta["title"]} — Murray S. Bennett',
+                                            meta['summary'], f'/projects/{meta["id"]}.html'),
+                            encoding='utf-8')
+        else:
+            path.write_text(render_project(template, meta, content, publications), encoding='utf-8')
     (output / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         ''.join(f'  <url><loc>{DOMAIN}{path}</loc></url>\n' for path in
                 ['/', '/research.html', '/cv.html', '/teaching.html', '/tools.html',
