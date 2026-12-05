@@ -1652,19 +1652,56 @@ html:not(.game-running) #game-area {
 .tile-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.9rem;
-  margin-top: 0.75rem;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
 }
 
+/* Smaller siblings of .button, so a card carries two destinations without
+   two full-weight buttons shouting at each other. */
 .tile-action {
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.4rem;
+  border: 0.125rem solid #cfc7f5;
+  background-color: transparent;
+  color: #4a3eb0;
+  font-family: "Press Start 2P", cursive;
+  font-size: 0.625rem;
+  line-height: 1.5;
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.1s ease;
 }
 
-/* The walkthrough is the fuller page, so it leads where one exists. */
+.tile-action:hover {
+  background-color: #efecfd;
+  border-color: #7b68ee;
+  transform: translateY(-1px);
+}
+
+.tile-action:active {
+  transform: scale(0.97);
+}
+
+.tile-action:focus-visible {
+  outline: 0.1875rem solid #4a3eb0;
+  outline-offset: 0.125rem;
+}
+
+/* The walkthrough is the fuller page, so it leads and it is the filled one. */
 .tile-action-lead {
   order: -1;
+  background-color: #5a4fcc;
+  border-color: #4a3eb0;
+  color: #fff;
+}
+
+.tile-action-lead:hover {
+  background-color: #4a3eb0;
+  border-color: #4a3eb0;
 }
 
 .visually-hidden {
@@ -2214,7 +2251,23 @@ summary:hover {
     border-color: #3d3470;
   }
   body:not(.light-mode) .tile-action {
+    border-color: #4a3f82;
     color: #c3b8ff;
+  }
+  body:not(.light-mode) .tile-action:hover {
+    background-color: #2e2556;
+    border-color: #8b7bf0;
+  }
+  body:not(.light-mode) .tile-action:focus-visible {
+    outline-color: #c3b8ff;
+  }
+  body:not(.light-mode) .tile-action-lead {
+    background-color: #6a5acd;
+    border-color: #8b7bf0;
+    color: #fff;
+  }
+  body:not(.light-mode) .tile-action-lead:hover {
+    background-color: #7b68ee;
   }
   body:not(.light-mode) section h2 {
     color: #a899f0;
@@ -2515,7 +2568,23 @@ body.dark-mode .tile-thumbnail {
   border-color: #3d3470;
 }
 body.dark-mode .tile-action {
+  border-color: #4a3f82;
   color: #c3b8ff;
+}
+body.dark-mode .tile-action:hover {
+  background-color: #2e2556;
+  border-color: #8b7bf0;
+}
+body.dark-mode .tile-action:focus-visible {
+  outline-color: #c3b8ff;
+}
+body.dark-mode .tile-action-lead {
+  background-color: #6a5acd;
+  border-color: #8b7bf0;
+  color: #fff;
+}
+body.dark-mode .tile-action-lead:hover {
+  background-color: #7b68ee;
 }
 body.dark-mode section h2 {
   color: #a899f0;
