@@ -191,6 +191,11 @@ def render_project(template, meta, content, publications):
     image = (f'<img src="{esc(meta["thumbnail"])}" alt="{esc(meta.get("thumbnail_alt") or meta["title"])}" '
              'class="project-thumbnail" />') if meta.get('thumbnail') else ''
     links = []
+    # The walkthrough is the fuller treatment of the same project, so it leads
+    # the row. Its href comes from WALKTHROUGH_PAGES, never from meta['links'],
+    # so there is one place the URL is decided.
+    if meta['id'] in WALKTHROUGH_PAGES:
+        links.append(f'<a href="/walkthroughs/{project_id}.html" class="button">Read the walkthrough</a>')
     for key in LINK_ORDER:
         label = esc(link_label(key, meta))
         href = (meta.get('links') or {}).get(key)

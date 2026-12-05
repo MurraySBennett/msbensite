@@ -93,6 +93,18 @@ class BuildSiteTests(unittest.TestCase):
                 self.assertIn(allowed[isic_id], ('CC-0', 'CC-BY'),
                               f'{isic_id} is {allowed[isic_id]}')
 
+    def test_summary_offers_the_walkthrough_and_the_walkthrough_returns(self):
+        """A reader who lands on either page can reach the other, and a
+        project without a walkthrough mentions none."""
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / 'site'
+            build(ROOT, out)
+            project = (out / 'projects/melanoma-features.html').read_text()
+            walkthrough = (out / 'walkthroughs/melanoma-features.html').read_text()
+            self.assertIn('href="/walkthroughs/melanoma-features.html" class="button"', project)
+            self.assertIn('href="/projects/melanoma-features.html"', walkthrough)
+            self.assertNotIn('/walkthroughs/', (out / 'projects/grin.html').read_text())
+
     def test_tiles_link_to_a_walkthrough_only_where_one_exists(self):
         """Every tile offers its summary. Only a project with a walkthrough
         offers a second action, and the tile is no longer one wrapping link."""
