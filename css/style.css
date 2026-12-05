@@ -354,10 +354,9 @@ section h3 {
   padding: 1.25rem 0; /* Converted from 20px */
 }
 
+/* A card, not a link: its destinations are the actions inside it. */
 .research-tile {
   display: block;
-  text-decoration: none;
-  color: inherit;
   background-color: #fff;
   padding: 0.9rem;
   border-radius: 0.62rem;
@@ -1650,6 +1649,24 @@ html:not(.game-running) #game-area {
   text-underline-offset: 0.2em;
 }
 
+.tile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 0.75rem;
+}
+
+.tile-action {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* The walkthrough is the fuller page, so it leads where one exists. */
+.tile-action-lead {
+  order: -1;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -2196,6 +2213,9 @@ summary:hover {
   body:not(.light-mode) .tile-thumbnail {
     border-color: #3d3470;
   }
+  body:not(.light-mode) .tile-action {
+    color: #c3b8ff;
+  }
   body:not(.light-mode) section h2 {
     color: #a899f0;
     text-shadow: 0.12rem 0.12rem 0 rgba(0, 0, 0, 0.6);
@@ -2493,6 +2513,9 @@ body.dark-mode .research-tile:hover {
 body.dark-mode .research-tile img,
 body.dark-mode .tile-thumbnail {
   border-color: #3d3470;
+}
+body.dark-mode .tile-action {
+  color: #c3b8ff;
 }
 body.dark-mode section h2 {
   color: #a899f0;

@@ -50,6 +50,10 @@ test('Research cards and project narratives remain readable without JavaScript',
   await page.goto(`${base}/research.html`);
   assert.equal(await page.locator('.research-tile').count(), 7);
   assert.equal(await page.locator('nav a').count(), 5);
+  // The tile is a card now, so its destinations are links inside it. Both must
+  // still be reachable and separately named with JavaScript off.
+  assert.equal(await page.getByRole('link', { name: 'Summary of Feature perception for skin cancer identification' }).isVisible(), true);
+  assert.equal(await page.getByRole('link', { name: 'Walkthrough of Feature perception for skin cancer identification' }).isVisible(), true);
   assert.equal(await page.getByRole('link', { name: 'CV', exact: true }).isVisible(), true);
   await page.goto(`${base}/projects/grin.html`);
   assert.match(await page.locator('#project-content').innerText(), /Fitting a theory of perception/);

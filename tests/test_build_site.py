@@ -93,6 +93,20 @@ class BuildSiteTests(unittest.TestCase):
                 self.assertIn(allowed[isic_id], ('CC-0', 'CC-BY'),
                               f'{isic_id} is {allowed[isic_id]}')
 
+    def test_tiles_link_to_a_walkthrough_only_where_one_exists(self):
+        """Every tile offers its summary. Only a project with a walkthrough
+        offers a second action, and the tile is no longer one wrapping link."""
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / 'site'
+            build(ROOT, out)
+            research = (out / 'research.html').read_text()
+            self.assertIn('href="/walkthroughs/melanoma-features.html" class="tile-action', research)
+            self.assertEqual(research.count('>Summary<span class="visually-hidden">'), 7,
+                             'every project offers its summary')
+            self.assertEqual(research.count('>Walkthrough<span class="visually-hidden">'), 1,
+                             'only melanoma-features has a walkthrough')
+            self.assertNotIn('<a href="/projects/grin.html" class="research-tile"', research)
+
     def test_walkthrough_publishes_beside_its_project_summary(self):
         """melanoma-features has both a templated summary at its project URL
         and a hand-written walkthrough at its own. Each is published once, the

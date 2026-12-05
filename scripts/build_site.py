@@ -139,10 +139,21 @@ def render_tile(meta, size=None):
     size_attrs = f'width="{size[0]}" height="{size[1]}" ' if size else ''
     image = (f'<img src="{esc(thumbnail)}" alt="{esc(meta.get("thumbnail_alt") or meta["title"])}" '
              f'{size_attrs}class="tile-thumbnail" loading="lazy" />') if thumbnail else '<div class="tile-thumbnail-placeholder"></div>'
-    return (f'<a href="/projects/{project_id}.html" class="research-tile">{image}'
-            f'<div class="tile-body"><div class="tile-header"><h3>{esc(meta["title"])}</h3>'
+    # Two destinations where a walkthrough exists, so the tile is a card with
+    # links inside it rather than one wrapping anchor. Each action names its
+    # project for a screen reader, because "Summary" alone is the same text on
+    # every tile.
+    title = esc(meta['title'])
+    actions = [f'<a href="/projects/{project_id}.html" class="tile-action">Summary'
+               f'<span class="visually-hidden"> of {title}</span></a>']
+    if meta['id'] in WALKTHROUGH_PAGES:
+        actions.append(f'<a href="/walkthroughs/{project_id}.html" class="tile-action tile-action-lead">'
+                       f'Walkthrough<span class="visually-hidden"> of {title}</span></a>')
+    return (f'<article class="research-tile">{image}'
+            f'<div class="tile-body"><div class="tile-header"><h3>{title}</h3>'
             f'<span class="status-badge {STATUS_CLASSES[status]}">{STATUS_LABELS[status]}</span></div>'
-            f'<p>{esc(meta["summary"])}</p></div></a>')
+            f'<p>{esc(meta["summary"])}</p>'
+            f'<div class="tile-actions">{"".join(actions)}</div></div></article>')
 
 
 def render_publications(meta, publications):
