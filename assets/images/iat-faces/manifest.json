@@ -1,0 +1,149 @@
+{
+  "faces": [
+    {
+      "label": "yf1",
+      "age": "young",
+      "sex": "female",
+      "file": "stimuli/faces/yf1.jpg",
+      "source_media": "image9.jpg",
+      "slide_y": 1600200,
+      "slide_x": 635896,
+      "bytes": 9997
+    },
+    {
+      "label": "yf2",
+      "age": "young",
+      "sex": "female",
+      "file": "stimuli/faces/yf2.jpg",
+      "source_media": "image7.jpg",
+      "slide_y": 1600200,
+      "slide_x": 1965960,
+      "bytes": 10222
+    },
+    {
+      "label": "yf3",
+      "age": "young",
+      "sex": "female",
+      "file": "stimuli/faces/yf3.jpg",
+      "source_media": "image8.jpg",
+      "slide_y": 1600200,
+      "slide_x": 3291840,
+      "bytes": 10432
+    },
+    {
+      "label": "ym1",
+      "age": "young",
+      "sex": "male",
+      "file": "stimuli/faces/ym1.jpg",
+      "source_media": "image10.jpg",
+      "slide_y": 2606040,
+      "slide_x": 640080,
+      "bytes": 10074
+    },
+    {
+      "label": "ym2",
+      "age": "young",
+      "sex": "male",
+      "file": "stimuli/faces/ym2.jpg",
+      "source_media": "image12.jpg",
+      "slide_y": 2606040,
+      "slide_x": 1965960,
+      "bytes": 10985
+    },
+    {
+      "label": "ym3",
+      "age": "young",
+      "sex": "male",
+      "file": "stimuli/faces/ym3.jpg",
+      "source_media": "image11.jpg",
+      "slide_y": 2606040,
+      "slide_x": 3291840,
+      "bytes": 10017
+    },
+    {
+      "label": "of1",
+      "age": "old",
+      "sex": "female",
+      "file": "stimuli/faces/of1.jpg",
+      "source_media": "image2.jpg",
+      "slide_y": 3943350,
+      "slide_x": 640080,
+      "bytes": 11242
+    },
+    {
+      "label": "of2",
+      "age": "old",
+      "sex": "female",
+      "file": "stimuli/faces/of2.jpg",
+      "source_media": "image3.jpg",
+      "slide_y": 3943350,
+      "slide_x": 1965960,
+      "bytes": 10361
+    },
+    {
+      "label": "of3",
+      "age": "old",
+      "sex": "female",
+      "file": "stimuli/faces/of3.jpg",
+      "source_media": "image1.jpg",
+      "slide_y": 3943350,
+      "slide_x": 3291840,
+      "bytes": 8217
+    },
+    {
+      "label": "om1",
+      "age": "old",
+      "sex": "male",
+      "file": "stimuli/faces/om1.jpg",
+      "source_media": "image4.jpg",
+      "slide_y": 4949190,
+      "slide_x": 640080,
+      "bytes": 11020
+    },
+    {
+      "label": "om2",
+      "age": "old",
+      "sex": "male",
+      "file": "stimuli/faces/om2.jpg",
+      "source_media": "image5.jpg",
+      "slide_y": 4949190,
+      "slide_x": 1965960,
+      "bytes": 10903
+    },
+    {
+      "label": "om3",
+      "age": "old",
+      "sex": "male",
+      "file": "stimuli/faces/om3.jpg",
+      "source_media": "image6.jpg",
+      "slide_y": 4949190,
+      "slide_x": 3291840,
+      "bytes": 12073
+    }
+  ],
+  "words": {
+    "negative": [
+      "Angry",
+      "Dirty",
+      "Evil",
+      "Grief",
+      "Hate",
+      "Pain"
+    ],
+    "positive": [
+      "Cheer",
+      "Enjoy",
+      "Glad",
+      "Good",
+      "Happy",
+      "Love"
+    ]
+  },
+  "provenance": {
+    "source": "independent_IAT/experiments/exp_stimuli.pptx",
+    "note": "Faces are photographs cropped from the bottom of the nose to the middle of the forehead, as described in independent_IAT/manuscript/main_markup_2026-10-22.tex:137.",
+    "age_mapping": "read from the slide's Young/Old row labels",
+    "sex_mapping": "exp_config.R ordering, female row first",
+    "underlying_database": "Project Implicit (https://implicit.harvard.edu), confirmed by Murray S. Bennett, 2026-12-05."
+  }
+}

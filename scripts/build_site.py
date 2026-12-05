@@ -29,8 +29,14 @@ SCRIPTS = ('components.js', 'dark-mode-toggle.js', 'cv.js', 'orcid-sync.js',
 # from its content.md, and the walkthrough gets /walkthroughs/<id>.html with
 # the same metadata, nav and footer. This dict is the only place a
 # walkthrough's source file and URL are decided; nothing in data/ repeats it.
-WALKTHROUGH_PAGES = {'melanoma-features': 'melanoma-perception.html'}
-WALKTHROUGH_SCRIPTS = ('melanoma/rail.js', 'melanoma/hook.js', 'melanoma/btl-scale.js',
+WALKTHROUGH_PAGES = {'melanoma-features': 'melanoma-perception.html',
+                     'implicit-attitudes': 'implicit-attitudes.html'}
+# The IAT walkthrough's three modules. Unlike melanoma's, they are imported by
+# an inline module rather than loaded by `src`, so validate() cannot catch a
+# missing one — tools/export_to_site.py in grt-iat-walkthrough writes all three
+# together and is what holds them honest.
+WALKTHROUGH_SCRIPTS = ('iat/app.js', 'iat/figures.js', 'iat/task.js',
+                       'melanoma/rail.js', 'melanoma/hook.js', 'melanoma/btl-scale.js',
                        'melanoma/btl-graph.js', 'melanoma/power-surface.js',
                        'melanoma/cv-measures.js',
                        'melanoma/cdnn-space.js', 'melanoma/cdnn-method.js',
@@ -39,7 +45,17 @@ WALKTHROUGH_SCRIPTS = ('melanoma/rail.js', 'melanoma/hook.js', 'melanoma/btl-sca
 # Data behind those widgets: the human-to-algorithm comparison and the
 # network's reduced activations. Both are derived from the study's own files.
 WALKTHROUGH_DATA = ('assets/data/melanoma-agreement.json',
-                    'assets/data/melanoma-cdnn.json')
+                    'assets/data/melanoma-cdnn.json',
+                    # The IAT page runs its analysis in webR, which fetches
+                    # these as text and writes them into its own filesystem.
+                    # The R/ and inst/weights/ prefixes are load-bearing:
+                    # source() inside R uses the same paths.
+                    'assets/data/iat/R/grin_r.R',
+                    'assets/data/iat/R/capacity.R',
+                    'assets/data/iat/R/capacity_classic.R',
+                    'assets/data/iat/R/mrti.R',
+                    'assets/data/iat/R/iat.R',
+                    'assets/data/iat/inst/weights/grin-cm-1.0.0.json')
 # The experiment demos. The loader injects a demo script at runtime, so these
 # names never appear in any HTML and validate() cannot catch a missing one —
 # tests/*-demo.cjs is what holds them honest.
@@ -49,6 +65,9 @@ DEMO_SCRIPTS = ('experiment-demo-loader.js', 'demos/team-spirit-hh.js',
 # Lesion photographs for mel-features. CC-0 and CC-BY only; manifest.json
 # carries per-image provenance and the test suite enforces the licence rule.
 DEMO_IMAGE_DIRS = ('assets/images/demos/mel-features',)
+# The IAT walkthrough's face stimuli, with the manifest that records what each
+# label is. Named by label from js/iat/task.js, so the whole directory ships.
+WALKTHROUGH_IMAGE_DIRS = ('assets/images/iat-faces',)
 BASE_IMAGES = (
     'assets/images/murray_small.png',
     'assets/images/sprites/seeing-eye.gif',
@@ -336,15 +355,18 @@ def build(source: Path, output: Path):
         copy_file(source, output, f'js/{name}')
     for name in WALKTHROUGH_DATA:
         copy_file(source, output, name)
-    for directory in DEMO_IMAGE_DIRS:
+    for directory in DEMO_IMAGE_DIRS + WALKTHROUGH_IMAGE_DIRS:
         files = sorted((source / directory).glob('*'))
         if not files:
             raise FileNotFoundError(f'missing publish input: {directory}/*')
         for path in files:
             copy_file(source, output, f'{directory}/{path.name}')
-    for name in ('css/style.css', 'data/publications.json', 'assets/documents/MurrayBennettCV.pdf',
-                 'assets/audio/steal.mp3'):
+    for name in ('css/style.css', 'css/explainer.css', 'data/publications.json',
+                 'assets/documents/MurrayBennettCV.pdf', 'assets/audio/steal.mp3'):
         copy_file(source, output, name)
+    # The site serves GPL code, and some of it as readable source, so the
+    # licence notice has to travel with the artifact.
+    copy_file(source, output, 'LICENSE')
     for name in BASE_IMAGES + FAVICONS:
         copy_file(source, output, name)
     for meta, _ in projects:

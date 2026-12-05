@@ -1,0 +1,1101 @@
+/* Page styles for the implicit-bias walkthrough.
+ *
+ * Loaded after msbensite's /css/style.css and written to extend it, not to
+ * restate it. Every colour here is a literal from that stylesheet -- it has no
+ * :root token block, so the values are repeated rather than referenced, and the
+ * dark-mode block below mirrors its `body:not(.light-mode)` pattern so this page
+ * follows the site's theme rather than declaring its own.
+ *
+ * msbensite has no table styling at all, so the parameter and result tables
+ * define their own.
+ */
+
+/* Several rules below set `display` on a class whose element is also toggled
+   with the `hidden` attribute, and an author `display` beats the user agent's
+   `[hidden] { display: none }` every time. The capacity slider was showing on
+   stages that ignore it for exactly this reason. `.key-footer` carries its own
+   `[hidden]` override further down and was never affected; this rule means the
+   next such element will not need one. */
+[hidden] { display: none !important; }
+
+/* ---------------------------------------------------------------- prose */
+
+/* Prose runs to the same edge as the figures. It used to stop at 44rem while
+   every figure ran to the section's full content width, which left a 372px
+   gutter down the right of the page at a 1184px viewport and made the text
+   columns read as a separate, narrower document. The line is long by
+   typographic convention; the ragged edge was the worse problem. */
+.explainer {
+  max-width: none;
+}
+
+.explainer p {
+  color: #333;
+  line-height: 1.7;
+}
+
+.explainer .lede {
+  font-size: 1.0625rem;
+  color: #555;
+}
+
+/* Press Start 2P has no narrow glyphs, so a title that is comfortable on a
+   desktop runs to five lines on a phone. The page's own title is longer than
+   the site's usual, so it gets a scale that follows the viewport rather than
+   the fixed 2em default; the upper bound keeps the desktop rendering exactly
+   as it was. */
+.explainer h1 {
+  font-size: clamp(1.15rem, 3.4vw, 2rem);
+}
+
+/* Press Start 2P at h3 size is very wide; the running subheads in the prose
+   need a smaller step than section h3 to sit on one line on a phone. */
+.explainer h3 {
+  font-size: 0.8em;
+  line-height: 1.7;
+  margin-top: 2rem;
+}
+
+/* A short definition of one of the three questions. The left accent matches
+   .project-summary-block so it reads as the same kind of object. */
+.question-block {
+  background-color: #f8f8ff;
+  border-left: 4px solid #7b68ee;
+  border-radius: 0 0.5rem 0.5rem 0;
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+}
+
+.question-block h4 {
+  font-family: "Press Start 2P", cursive;
+  font-size: 0.65rem;
+  line-height: 1.7;
+  color: #36648b;
+  margin: 0 0 0.6rem;
+}
+
+.question-block p { margin: 0.4rem 0 0; font-size: 0.9375rem; }
+.question-block .asks { font-weight: 700; }
+
+/* ---------------------------------------------------------------- task */
+
+/* msbensite sets the body font on `p` only, so anything here that is not a
+   paragraph would fall back to the browser serif. */
+#stage, .key-footer { font-family: "Inter", sans-serif; }
+
+#stage {
+  position: relative;
+  /* Tall enough that the stimulus does not jump between trials, short enough
+     that the stage and the key footer are both on screen at once -- the keys
+     being always visible is the whole reason the footer exists. */
+  min-height: 17rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fff;
+  border: 0.12rem solid #add8e6;
+  border-radius: 0.62rem;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  box-shadow: 0 0.25rem 0.62rem rgba(65, 60, 60, 0.1);
+}
+
+.fixation { font-size: 2.5rem; color: #888; }
+.stim-pair { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; }
+.stim-face { width: 9.5rem; height: auto; border-radius: 0.25rem; display: block; }
+.stim-word { font-size: 1.6rem; letter-spacing: 0.04em; font-weight: 700; color: #333; }
+
+.prompt {
+  position: absolute; top: 1rem; left: 1rem; right: 1rem;
+  color: #555; font-size: 0.9375rem;
+}
+.legend {
+  position: absolute; bottom: 1rem; left: 1rem; right: 1rem;
+  display: flex; flex-wrap: wrap; gap: 1.25rem; justify-content: center;
+  color: #555; font-size: 0.875rem;
+}
+
+kbd {
+  font-family: "Inter", sans-serif; font-size: 0.8125em;
+  padding: 0.1em 0.4em; border: 1px solid #c8c0f0; border-bottom-width: 2px;
+  border-radius: 0.25rem; background-color: #f0f0ff; color: #4a4080;
+}
+
+.instructions { max-width: 32rem; }
+.instructions h4 {
+  font-family: "Press Start 2P", cursive; font-size: 0.75rem; line-height: 1.7;
+  color: #6a5acd; margin: 0 0 0.75rem;
+}
+.instructions p { margin: 0.5rem 0; color: #333; }
+.hint { color: #555; font-size: 0.9375rem; }
+.credit { color: #555; font-size: 0.875rem; }
+
+.feedback { font-size: 2.5rem; }
+/* The correction cross sits under the item it belongs to, rather than
+   replacing the screen the way end-of-trial feedback does. */
+.correction { font-size: 2rem; line-height: 1; }
+.feedback.ok { color: #155724; }
+.feedback.bad { color: #c0392b; }
+
+.task-controls { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.task-meta { font-size: 0.8125rem; color: #888; }
+#task-status { font-size: 0.875rem; color: #36648b; min-height: 1.4em; margin: 0.75rem 0 0.25rem; }
+
+progress {
+  width: 100%; height: 0.5rem; border-radius: 0.25rem;
+  accent-color: #7b68ee;
+}
+
+/* The response keys, pinned under the stage for the length of a phase.
+   Two columns by default; the identification phase sets .is-grid for the 2x2
+   that mirrors where the fingers actually sit. */
+.key-footer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.75rem;
+  padding: 0.85rem 1.25rem;
+  background-color: #f8f8ff;
+  border: 0.12rem solid #add8e6;
+  border-top: none;
+  border-radius: 0 0 0.62rem 0.62rem;
+  font-size: 0.875rem;
+  color: #333;
+}
+
+.key-footer[hidden] { display: none; }
+
+/* The stage and the footer read as one object while the footer is showing. */
+.key-footer:not([hidden]) + * { margin-top: 0; }
+
+/* The IAT's two mappings, side by side on the block break that swaps them.
+   In the flow rather than in .legend, which is pinned to the bottom of the
+   stage and so cannot show two of anything. */
+.swap {
+  display: grid; gap: 0.5rem; justify-content: center;
+  margin: 1rem 0;
+}
+.swap-row {
+  display: flex; align-items: baseline; gap: 1.25rem;
+  justify-content: center;
+}
+.swap-when {
+  min-width: 4rem; text-align: right; font-size: 0.875rem; color: #555;
+}
+/* Dimmed, not struck through: a line through a key chip is harder to read
+   than the mapping it is meant to retire. */
+.swap-row.is-was { opacity: 0.5; }
+
+/* Session length, as two buttons rather than a select: the cost of the choice
+   is the point, so both options show their trial count and their minutes
+   without being opened. */
+.mode-choice { display: inline-flex; gap: 0.5rem; flex-wrap: wrap; }
+.button.is-mode {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem;
+  background-color: transparent; color: #36648b; border: 1px solid #add8e6;
+  box-shadow: none;
+}
+.button.is-mode .mode-detail {
+  font-family: "Inter", sans-serif; font-size: 0.625rem;
+  text-transform: none; letter-spacing: 0; opacity: 0.85;
+}
+.button.is-mode.is-on {
+  background-color: #add8e6; color: #10303f; border-color: #36648b;
+}
+.button.is-mode:disabled { opacity: 0.5; }
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .button.is-mode { color: #7ab8e8; border-color: #3d3470; }
+  body:not(.light-mode) .button.is-mode.is-on {
+    background-color: #2a1f5e; color: #c8f0f0; border-color: #7ab8e8;
+  }
+}
+
+.key-cell { display: flex; align-items: baseline; gap: 0.5rem; }
+.key-cell kbd { flex: none; }
+
+/* The 2x2 is the same shape as the keys: E over F on the left, I over J on
+   the right. Source order is E, I, F, J so the rows come out right. */
+.key-footer.is-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@media (max-width: 30rem) {
+  .key-footer { grid-template-columns: 1fr; }
+}
+
+/* ---------------------------------------------------------------- panels */
+
+/* The conventional measure alone on the top row, the three model-based
+   analyses evenly spaced beneath it. The IAT is the thing under examination
+   rather than one panel among equals, so it is set apart rather than queued
+   first in a flow of four. */
+/* One column, not three. The three model panels each hold two figures that
+   have to be read against each other -- the channels' curves beside the
+   capacity they imply -- and at a third of the width those two stack and
+   shrink to the point of saying nothing. This reverses the 2026-12-03 layout:
+   the foil still sits apart at the top, so the IAT's confident label is still
+   the first thing read and still read against three panels that report their
+   limits; the comparison is now down the page rather than across it. */
+.panel-grid {
+  display: grid; gap: 1.5625rem;
+  grid-template-columns: 1fr;
+  margin-top: 1.5rem;
+}
+.panel.is-foil {
+  max-width: 28rem; margin-inline: auto; width: 100%;
+}
+
+.panel {
+  background-color: #f0f8ff;
+  border: 0.12rem solid #add8e6;
+  border-radius: 0.62rem;
+  overflow: hidden;
+}
+
+.panel-head { padding: 0.75rem 1rem; border-bottom: 0.12rem solid #add8e6; }
+.panel-head h4 {
+  font-family: "Press Start 2P", cursive; font-size: 0.6rem; line-height: 1.7;
+  color: #36648b; margin: 0;
+}
+.panel-head .asks { display: block; margin-top: 0.4rem; font-size: 0.8125rem; color: #555; }
+
+.panel pre {
+  margin: 0; padding: 1rem; overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78125rem; line-height: 1.5; color: #333;
+  background-color: #fff; white-space: pre; min-height: 4rem;
+}
+
+/* The conventional measure is the thing under examination, so it is marked out
+   rather than shown as one panel among equals. */
+.panel.is-foil { border-color: #e8a0b8; }
+.panel.is-foil .panel-head { border-bottom-color: #e8a0b8; }
+
+.hidden { display: none; }
+
+.placeholder {
+  padding: 1.25rem; color: #888; font-style: italic; font-size: 0.9375rem;
+}
+
+/* ---------------------------------------------------------------- dark */
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .explainer p { color: #c8c2e8; }
+  body:not(.light-mode) .explainer .lede { color: #b0a8d8; }
+
+  body:not(.light-mode) .question-block { background-color: #211a3d; border-left-color: #a899f0; }
+  body:not(.light-mode) .question-block h4 { color: #7ab8e8; }
+
+  body:not(.light-mode) #stage { background-color: #1a1530; border-color: #3d3470; }
+  body:not(.light-mode) .stim-word { color: #d4cef8; }
+  body:not(.light-mode) .fixation { color: #b0a8d8; }
+  body:not(.light-mode) .prompt,
+  body:not(.light-mode) .legend,
+  body:not(.light-mode) .swap-when,
+  body:not(.light-mode) .hint { color: #b0a8d8; }
+  body:not(.light-mode) .instructions p { color: #c8c2e8; }
+  body:not(.light-mode) .instructions h4 { color: #a899f0; }
+  body:not(.light-mode) kbd { background-color: #2a1f5e; border-color: #3d3470; color: #c8f0f0; }
+
+  body:not(.light-mode) #task-status { color: #7ab8e8; }
+  body:not(.light-mode) .key-footer {
+    background-color: #211a3d; border-color: #3d3470; color: #d4cef8;
+  }
+  body:not(.light-mode) .task-meta,
+  body:not(.light-mode) .placeholder { color: #b0a8d8; }
+
+  body:not(.light-mode) .panel { background-color: #211a3d; border-color: #3d3470; }
+  body:not(.light-mode) .panel-head { border-bottom-color: #3d3470; }
+  body:not(.light-mode) .panel-head h4 { color: #7ab8e8; }
+  body:not(.light-mode) .panel-head .asks { color: #b0a8d8; }
+  body:not(.light-mode) .panel pre { background-color: #1a1530; color: #d4cef8; }
+  body:not(.light-mode) .panel.is-foil { border-color: #b0607a; }
+  body:not(.light-mode) .panel.is-foil .panel-head { border-bottom-color: #b0607a; }
+
+  body:not(.light-mode) .feedback.ok { color: #7fd6a0; }
+  body:not(.light-mode) .feedback.bad { color: #f0a0a0; }
+}
+
+@media (max-width: 40rem) {
+  #stage { min-height: 15rem; }
+  .legend { position: static; margin-top: 1.25rem; }
+  .prompt { position: static; margin-bottom: 1rem; }
+}
+
+/* ---------------------------------------------------------------- figures */
+
+/* Canvas cannot read CSS variables, so figures.js probes these classes for
+   their computed colour. Changing a figure's palette means changing it here,
+   once, and both themes follow. */
+.fig-grid { color: #c8c0f0; }
+.fig-axis { color: #888; }
+/* Strokes are darkened for contrast on white; fills are the flag colours
+   themselves, drawn at low alpha. msbensite already carries these as
+   --burdle-blue and --burdle-pink. */
+.fig-a { color: #2d8cb8; }
+.fig-b { color: #c4697e; }
+.fig-a-fill { color: #5bcefa; }
+.fig-b-fill { color: #f5a9b8; }
+.fig-accent { color: #7b68ee; }
+.fig-warn { color: #c0392b; }
+
+.figure {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background-color: #fff;
+  border: 0.12rem solid #add8e6;
+  border-radius: 0.62rem;
+}
+
+.figure-canvas { width: 100%; display: block; }
+
+.figure-split {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 1rem;
+  align-items: center;
+}
+
+.figure-controls {
+  display: flex; flex-wrap: wrap; gap: 1rem 1.75rem;
+  margin-top: 0.75rem; padding-top: 0.75rem;
+  border-top: 1px solid #e0e0ff;
+  font-family: "Inter", sans-serif; font-size: 0.8125rem; color: #555;
+}
+.figure-controls label { display: flex; align-items: center; gap: 0.5rem; }
+.figure-controls input[type=range] { accent-color: #7b68ee; width: 8rem; }
+.figure-controls output { min-width: 4rem; font-weight: 700; color: #2d8cb8; }
+.figure-button { font-size: 0.625rem; padding: 0.35rem 0.75rem; }
+
+.figure-readout {
+  margin: 0.75rem 0 0; font-family: "Inter", sans-serif; font-size: 0.9375rem;
+  color: #333; line-height: 1.6;
+}
+.figure-readout .muted { color: #555; font-size: 0.875rem; }
+.figure.is-uncertain .figure-readout { color: #8b4a1f; }
+
+/* Worked examples, as opposed to charts. These show one trial, or one small
+   calculation, and their contents do not grow to fill a width -- so at the
+   section's full measure the D-score figure floats two pairing chips in half
+   a screen of empty space and spends a thousand pixels of number line on a
+   110 ms gap. Capped at a width their contents actually use. */
+#fig-dmeans > .figure,
+#fig-dscore > .figure,
+#fig-samescore > .figure {
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+/* One IAT trial, played slowly.
+   Capped and centred rather than run to the section edge: this is a mock of a
+   task screen, and at full width the two key labels sit a thousand pixels
+   apart around a stimulus six rems wide, which reads as an empty banner
+   rather than a screen. */
+.trial-demo {
+  font-family: "Inter", sans-serif; text-align: center;
+  padding: 0.5rem 0 0.25rem;
+  max-width: 34rem; margin-inline: auto;
+}
+.trial-rule {
+  display: flex; justify-content: space-between; gap: 1rem;
+  font-size: 0.875rem; color: #555;
+}
+.trial-side { display: flex; align-items: center; gap: 0.4rem; }
+.trial-demo.is-incompatible .trial-rule { color: #b06080; }
+.trial-item {
+  margin: 1.25rem 0; min-height: 6.5rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.trial-face { width: 6.5rem; height: auto; border-radius: 0.25rem; display: block; }
+.trial-word { font-size: 1.5rem; font-weight: 700; color: #333; letter-spacing: 0.04em; }
+.trial-caption { font-size: 0.875rem; color: #555; min-height: 1.4em; }
+
+/* The implied response table beside the GRT space. */
+.confusion { font-family: "Inter", sans-serif; font-size: 0.8125rem; }
+.cm-title { color: #555; margin-bottom: 0.4rem; }
+/* A second readout block under the first, where one stage reports two things. */
+.cm-title.is-second { margin-top: 0.9rem; }
+.confusion table { border-collapse: collapse; width: 100%; }
+.confusion th {
+  font-weight: 400; color: #888; font-size: 0.75rem;
+  padding: 0.2rem 0.35rem; text-align: center;
+}
+.confusion td {
+  text-align: center; padding: 0.3rem 0.35rem;
+  background-color: rgba(123, 104, 238, calc(var(--v) * 0.9));
+  color: #333; border: 1px solid #fff;
+}
+.confusion td.is-hit { font-weight: 700; }
+
+/* The reader's own three verdicts. */
+.verdict-path { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0; margin-top: 1rem; }
+.vp-node {
+  flex: 1 1 8rem; padding: 0.75rem 1rem; text-align: center;
+  background-color: #f0f8ff; border: 0.12rem solid #add8e6; border-radius: 0.5rem;
+  font-family: "Inter", sans-serif;
+}
+.vp-stage { font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 0.06em; }
+.vp-verdict { font-size: 0.9375rem; font-weight: 700; color: #333; margin-top: 0.3rem; }
+/* How common that answer was in the study, under the answer it qualifies. */
+.vp-common { font-size: 0.6875rem; color: #888; margin-top: 0.25rem; }
+.vp-node.is-held { border-color: #c3e6cb; background-color: #d4edda; }
+.vp-node.is-failed { border-color: #e8a0b8; background-color: #fde8ee; }
+.vp-node.is-unknown { border-style: dashed; }
+.vp-link { flex: 0 0 1.5rem; align-self: center; height: 0.12rem; background-color: #add8e6; }
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .fig-grid { color: #3d3470; }
+  body:not(.light-mode) .fig-axis { color: #b0a8d8; }
+  body:not(.light-mode) .fig-a { color: #5bcefa; }
+  body:not(.light-mode) .fig-b { color: #f5a9b8; }
+  body:not(.light-mode) .fig-a-fill { color: #5bcefa; }
+  body:not(.light-mode) .fig-b-fill { color: #f5a9b8; }
+  body:not(.light-mode) .fig-accent { color: #a899f0; }
+  body:not(.light-mode) .fig-warn { color: #f0a0a0; }
+
+  body:not(.light-mode) .figure { background-color: #1a1530; border-color: #3d3470; }
+  body:not(.light-mode) .figure-controls { color: #b0a8d8; border-top-color: #3d3470; }
+  body:not(.light-mode) .figure-controls output { color: #5bcefa; }
+  body:not(.light-mode) .figure-readout { color: #c8c2e8; }
+  body:not(.light-mode) .figure-readout .muted { color: #b0a8d8; }
+  body:not(.light-mode) .figure.is-uncertain .figure-readout { color: #f0c0a0; }
+
+  body:not(.light-mode) .trial-rule,
+  body:not(.light-mode) .trial-caption,
+  body:not(.light-mode) .cm-title { color: #b0a8d8; }
+  body:not(.light-mode) .trial-word { color: #d4cef8; }
+  body:not(.light-mode) .confusion td { color: #d4cef8; border-color: #1a1530; }
+
+  body:not(.light-mode) .vp-node { background-color: #211a3d; border-color: #3d3470; }
+  body:not(.light-mode) .vp-verdict { color: #d4cef8; }
+  body:not(.light-mode) .vp-node.is-held { background-color: #19361f; border-color: #2f6b3a; }
+  body:not(.light-mode) .vp-node.is-failed { background-color: #3a1b26; border-color: #b0607a; }
+  body:not(.light-mode) .vp-link { background-color: #3d3470; }
+}
+
+/* ------------------------------------------------- the IAT trial animation */
+
+.trial-demo { font-family: "Inter", sans-serif; padding: 0.25rem 0 0; }
+
+.trial-rule {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 1rem; font-size: 1.0625rem; font-weight: 600; color: #333;
+}
+.trial-side { display: flex; align-items: center; gap: 0.45rem; }
+.cat-or { font-weight: 400; color: #888; font-size: 0.9375rem; }
+
+/* The two valence words are the only thing that moves between pairings, so
+   they are marked out and animated rather than simply redrawn. */
+.cat-slot { display: inline-flex; }
+.cat-val {
+  display: inline-block; padding: 0.1rem 0.5rem; border-radius: 0.9rem;
+  background-color: #5bcefa; color: #0b3a4a; font-weight: 700;
+  will-change: transform;
+}
+.cat-val[data-val="negative"] { background-color: #f5a9b8; color: #4a1b25; }
+.trial-demo.is-swapping .cat-val { box-shadow: 0 0.25rem 0.6rem rgba(0,0,0,0.25); }
+
+.trial-stage {
+  position: relative; display: flex; align-items: center;
+  justify-content: center; min-height: 8rem; margin: 1rem 0 0.25rem;
+}
+
+.trial-item { display: flex; align-items: center; justify-content: center; }
+
+.trial-face { width: 6rem; height: auto; border-radius: 0.25rem; display: block; }
+.trial-word { font-size: 1.5rem; font-weight: 700; color: #333; letter-spacing: 0.04em; }
+
+/* The arrow replaces the sentence that used to sit under the stimulus.
+ *
+ * Deliberately neutral. The blue and pink belong to the valence words, and
+ * those swap sides halfway through -- an arrow carrying either colour would
+ * read as meaning something it does not.
+ *
+ * It starts at the stimulus and travels outward: the base transform sits at
+ * the centre, so clearing and setting data-dir animates from the item to the
+ * side it belongs to.
+ */
+.trial-arrow {
+  position: absolute; top: 50%; left: 50%; width: 0; height: 0;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity 200ms, transform 420ms cubic-bezier(.68, -0.4, .3, 1.5);
+  border-top: 0.75rem solid transparent;
+  border-bottom: 0.75rem solid transparent;
+}
+.trial-arrow[data-dir="left"] {
+  opacity: 1;
+  border-right: 1.75rem solid #555;
+  transform: translate(calc(-50% - 5.5rem), -50%);
+}
+.trial-arrow[data-dir="right"] {
+  opacity: 1;
+  border-left: 1.75rem solid #555;
+  transform: translate(calc(-50% + 5.5rem), -50%);
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .trial-rule { color: #d4cef8; }
+  body:not(.light-mode) .cat-or { color: #b0a8d8; }
+  body:not(.light-mode) .trial-arrow[data-dir="left"] { border-right-color: #b0a8d8; }
+  body:not(.light-mode) .trial-arrow[data-dir="right"] { border-left-color: #b0a8d8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-val, .trial-arrow { transition: none !important; }
+}
+
+/* The D-score arithmetic, stated as three plain lines rather than drawn. */
+.sum {
+  margin-top: 0.75rem; font-family: "Inter", sans-serif; font-size: 0.9375rem;
+  color: #333;
+}
+.sum-row {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem;
+  padding: 0.3rem 0; border-top: 1px solid #e0e0ff;
+}
+.sum-row span { color: #555; flex: 1 1 14rem; }
+.sum-row b { font-variant-numeric: tabular-nums; }
+.sum-row.is-result b { color: #2d8cb8; font-size: 1.0625rem; }
+.sum-row.is-result em { color: #555; font-style: normal; flex: 1 1 100%; }
+.sum-note {
+  padding-top: 0.4rem; font-size: 0.8125rem; color: #888; font-style: italic;
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .sum { color: #d4cef8; }
+  body:not(.light-mode) .sum-row { border-top-color: #3d3470; }
+  body:not(.light-mode) .sum-row span,
+  body:not(.light-mode) .sum-row.is-result em { color: #b0a8d8; }
+  body:not(.light-mode) .sum-row.is-result b { color: #5bcefa; }
+  body:not(.light-mode) .sum-note { color: #b0a8d8; }
+}
+
+/* Stimulus combinations riding above their own average. */
+.means-wrap { position: relative; padding-top: 6.25rem; }
+
+.combo-chip {
+  position: absolute; top: 0;
+  display: flex; flex-direction: column; gap: 0.15rem; align-items: flex-start;
+  font-family: "Inter", sans-serif; transition: left 120ms linear;
+  pointer-events: none;
+}
+/* Anchored by their left edge to the marker, not straddling it: two centred
+   chips overlapped as soon as the two averages came close. */
+.combo-chip.is-lowered { top: 2.9rem; }
+.chip-title { font-size: 0.6875rem; color: #888; margin-bottom: 0.1rem; }
+.axis-label {
+  margin-top: 0.4rem; text-align: center;
+  font-family: "Inter", sans-serif; font-size: 0.6875rem; color: #888;
+}
+.chip-row { display: flex; align-items: center; gap: 0.3rem; }
+.chip-row img { width: 2.1rem; height: auto; border-radius: 0.15rem; display: block; }
+.chip-word {
+  font-size: 0.6875rem; font-weight: 700; padding: 0.05rem 0.3rem;
+  border-radius: 0.6rem;
+}
+.chip-word.is-good { background-color: #5bcefa; color: #0b3a4a; }
+.chip-word.is-bad { background-color: #f5a9b8; color: #4a1b25; }
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .chip-title,
+  body:not(.light-mode) .axis-label { color: #b0a8d8; }
+}
+
+/* Curve colour tied to the stimuli it came from, as a row above the canvas. */
+.combo-legend {
+  display: flex; flex-wrap: wrap; gap: 0.75rem 2rem;
+  margin-bottom: 0.75rem; font-family: "Inter", sans-serif;
+}
+.legend-group { display: flex; align-items: center; gap: 0.5rem; }
+.legend-swatch {
+  width: 0.9rem; height: 0.9rem; border-radius: 0.2rem; flex: none;
+}
+.legend-swatch.is-a { background-color: #5bcefa; }
+.legend-swatch.is-b { background-color: #f5a9b8; }
+.legend-title { font-size: 0.8125rem; color: #555; }
+.legend-combos { display: flex; flex-direction: column; gap: 0.15rem; }
+
+/* Stimulus examples in the corners of the GRT space, so each cloud is tied to
+   the thing it describes rather than to a coordinate. */
+/* Margins above and below the plot, so the examples sit in open space rather
+   than on top of the clouds they are labelling. */
+.grt-space { position: relative; padding: 2.1rem 0 2rem; }
+.quad-chip {
+  position: absolute; display: flex; align-items: center; gap: 0.25rem;
+  pointer-events: none;
+}
+.quad-chip img { width: 1.5rem; height: auto; border-radius: 0.15rem; display: block; }
+.quad-chip[data-q="tl"] { top: 0; left: 12%; }
+.quad-chip[data-q="tr"] { top: 0; right: 6%; }
+.quad-chip[data-q="bl"] { bottom: 0; left: 12%; }
+.quad-chip[data-q="br"] { bottom: 0; right: 6%; }
+
+@media (max-width: 34rem) {
+  .quad-chip { display: none; }
+}
+
+/* What a trial looks like in each of the three designs. */
+/* Capped at a width its own contents can fill. The widest of these cards
+   holds three screens in a row, which comes to about 38rem; beyond that the
+   card is mostly empty space to the right of its last screen. Centred in the
+   space it leaves, like the other capped figures. */
+.design-card {
+  margin-top: 0.9rem; padding: 0.85rem 1rem;
+  background-color: #fff; border: 1px solid #c8c0f0; border-radius: 0.5rem;
+  font-family: "Inter", sans-serif;
+  max-width: 46rem; margin-inline: auto;
+}
+.dc-head { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; }
+.dc-title {
+  font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.07em;
+  color: #888;
+}
+.dc-asks { font-size: 0.9375rem; font-weight: 600; color: #333; }
+
+.dc-screens { display: flex; flex-wrap: wrap; gap: 0.9rem; margin: 0.7rem 0; }
+.dc-screen {
+  flex: 0 1 auto; text-align: center;
+  padding: 0.6rem 0.9rem; border-radius: 0.4rem; background-color: #f8f8ff;
+  border: 1px solid #e0e0ff;
+}
+.dc-stim { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+.dc-stim img { width: 3rem; height: auto; border-radius: 0.2rem; display: block; }
+.dc-word { font-size: 0.9375rem; font-weight: 700; color: #333; letter-spacing: 0.03em; }
+.dc-caption { margin-top: 0.4rem; font-size: 0.6875rem; color: #888; }
+
+.dc-keys { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; font-size: 0.8125rem; color: #555; }
+.dc-key { display: flex; align-items: center; gap: 0.3rem; }
+.dc-note { margin: 0.7rem 0 0; font-size: 0.875rem; color: #555; line-height: 1.6; }
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .design-card { background-color: #1a1530; border-color: #3d3470; }
+  body:not(.light-mode) .dc-asks, body:not(.light-mode) .dc-word { color: #d4cef8; }
+  body:not(.light-mode) .dc-screen { background-color: #211a3d; border-color: #3d3470; }
+  body:not(.light-mode) .dc-title, body:not(.light-mode) .dc-caption { color: #b0a8d8; }
+  body:not(.light-mode) .dc-keys, body:not(.light-mode) .dc-note { color: #b0a8d8; }
+}
+
+/* Three methods as columns you click into. The panel below runs full width,
+   because the GRT space and the capacity curves are unreadable at a third. */
+.method-tabs { margin: 1.5rem 0; }
+.tab-row {
+  display: grid; gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+.tab {
+  display: flex; flex-direction: column; gap: 0.3rem; text-align: left;
+  padding: 0.8rem 0.9rem; cursor: pointer;
+  background-color: #fff; color: #333;
+  border: 0.12rem solid #add8e6; border-radius: 0.62rem;
+  font: inherit; font-family: "Inter", sans-serif;
+}
+.tab:hover { border-color: #e8a0b8; }
+.tab[aria-selected="true"] {
+  background-color: #f0f8ff; border-color: #7b68ee;
+  box-shadow: 0 0.25rem 0.62rem rgba(65, 60, 60, 0.1);
+}
+.tab-name { font-weight: 700; font-size: 0.9375rem; }
+.tab-asks { font-size: 0.8125rem; color: #555; }
+.tab-uses {
+  margin-top: 0.15rem; font-size: 0.6875rem; letter-spacing: 0.05em;
+  text-transform: uppercase; color: #7b68ee;
+}
+.tab-panel { margin-top: 1rem; }
+.tab-lede {
+  font-family: "Inter", sans-serif; font-size: 0.9375rem; line-height: 1.7;
+  color: #333; margin: 0 0 0.75rem;
+}
+
+/* The running tally beside the sampling animation. */
+.anim-tally { font-family: "Inter", sans-serif; font-size: 0.8125rem; }
+.tally-row {
+  display: grid; grid-template-columns: 6.5rem 1fr 2rem;
+  align-items: center; gap: 0.5rem; padding: 0.18rem 0; color: #555;
+}
+.tally-bar { height: 0.55rem; background-color: #e0e0ff; border-radius: 0.3rem; }
+.tally-bar i { display: block; height: 100%; background-color: #7b68ee; border-radius: 0.3rem; }
+.tally-row b { text-align: right; color: #333; font-variant-numeric: tabular-nums; }
+/* Ties a readout row to the curve it was read off. The colour is set inline
+   from the figure's own theme, because the palette differs in dark mode. */
+.tally-dot {
+  display: inline-block; width: 0.45rem; height: 0.45rem; border-radius: 50%;
+  margin-right: 0.3rem; vertical-align: 0.05rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .tab { background-color: #211a3d; color: #d4cef8; border-color: #3d3470; }
+  body:not(.light-mode) .tab[aria-selected="true"] { background-color: #2a1f5e; border-color: #a899f0; }
+  body:not(.light-mode) .tab-asks { color: #b0a8d8; }
+  body:not(.light-mode) .tab-uses { color: #a899f0; }
+  body:not(.light-mode) .tab-lede { color: #c8c2e8; }
+  body:not(.light-mode) .tally-row { color: #b0a8d8; }
+  body:not(.light-mode) .tally-row b { color: #d4cef8; }
+  body:not(.light-mode) .tally-bar { background-color: #3d3470; }
+}
+
+/* Stepped build-up inside a figure. */
+.stage-nav { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.85rem; }
+.stage-btn {
+  font: inherit; font-family: "Inter", sans-serif; font-size: 0.75rem;
+  padding: 0.3rem 0.65rem; cursor: pointer; color: #555;
+  background-color: #f8f8ff; border: 1px solid #c8c0f0; border-radius: 0.9rem;
+}
+.stage-btn[aria-selected="true"] {
+  background-color: #7b68ee; border-color: #5a4fcc; color: #fff; font-weight: 700;
+}
+.anim-side { font-family: "Inter", sans-serif; font-size: 0.8125rem; }
+.side-note { margin-top: 0.5rem; font-size: 0.75rem; color: #888; line-height: 1.5; }
+
+/* The confusion matrix as it fills in. */
+table.cm { border-collapse: collapse; width: 100%; font-size: 0.75rem; }
+table.cm th {
+  font-weight: 400; color: #888; font-size: 0.6875rem;
+  padding: 0.15rem 0.3rem; text-align: center;
+}
+table.cm td {
+  text-align: center; padding: 0.28rem 0.3rem; color: #333;
+  background-color: rgba(123, 104, 238, calc(var(--v) * 0.85));
+  border: 1px solid #fff; font-variant-numeric: tabular-nums;
+}
+table.cm td.is-hit { font-weight: 700; }
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .stage-btn { background-color: #211a3d; border-color: #3d3470; color: #b0a8d8; }
+  body:not(.light-mode) .stage-btn[aria-selected="true"] { background-color: #7b68ee; color: #fff; }
+  body:not(.light-mode) .anim-side { color: #c8c2e8; }
+  body:not(.light-mode) .side-note { color: #b0a8d8; }
+  body:not(.light-mode) table.cm td { color: #d4cef8; border-color: #1a1530; }
+}
+
+/* A figure carried over from the manuscript rather than drawn on a canvas.
+   An <img> renders its SVG as an isolated document, so the currentColor in
+   that file cannot inherit the page's ink and falls back to black. The plate
+   therefore stays light in both themes -- the figure's own pastel palette was
+   built for white, and a printed figure on a light card is more honest than
+   one tinted to match a dark page. The caption outside it follows the theme. */
+.study-figure { margin: 1.5rem 0 1.25rem; }
+.study-figure img {
+  width: 100%; height: auto; display: block;
+  background-color: #fff;
+  padding: 0.75rem 0.5rem;
+  border: 1px solid #e0e0ff; border-radius: 0.4rem;
+}
+.study-figure figcaption {
+  margin-top: 0.5rem;
+  font-family: "Inter", sans-serif; font-size: 0.8125rem;
+  color: #555; line-height: 1.6;
+}
+
+/* Stimulus | representation | data. */
+.three-panel {
+  display: grid; gap: 1rem; align-items: start;
+  grid-template-columns: minmax(7rem, 0.55fr) minmax(13rem, 1.5fr) minmax(9rem, 1fr);
+}
+.tp-col { min-width: 0; }
+.tp-label {
+  font-family: "Inter", sans-serif; font-size: 0.6875rem; color: #888;
+  text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.5rem;
+}
+.tp-stimulus { font-family: "Inter", sans-serif; text-align: center; }
+.tp-screen {
+  display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+  padding: 0.7rem; background-color: #f8f8ff;
+  border: 1px solid #e0e0ff; border-radius: 0.4rem;
+}
+.tp-screen img { width: 3.6rem; height: auto; border-radius: 0.2rem; display: block; }
+.tp-word { font-size: 1rem; font-weight: 700; padding: 0.05rem 0.4rem; border-radius: 0.6rem; }
+.tp-word.is-good { background-color: #5bcefa; color: #0b3a4a; }
+.tp-word.is-bad { background-color: #f5a9b8; color: #4a1b25; }
+.tp-truth { margin-top: 0.4rem; font-size: 0.6875rem; color: #888; }
+.tp-answer {
+  margin-top: 0.45rem; font-size: 0.75rem; line-height: 1.4; color: #555;
+  padding: 0.35rem 0.4rem; border-radius: 0.4rem; border: 1px solid #e0e0ff;
+}
+.tp-answer b { font-size: 0.8125rem; }
+.tp-answer.is-ok { border-color: #c3e6cb; background-color: #d4edda; color: #155724; }
+.tp-answer.is-err { border-color: #f5a9b8; background-color: #fde8ee; color: #8b2d43; }
+.tp-wait { font-size: 0.75rem; color: #888; font-style: italic; }
+
+/* Mistakes shade pink; correct answers blue. */
+table.cm td.is-hit { background-color: rgba(91, 206, 250, calc(var(--v) * 0.9)); font-weight: 700; }
+table.cm td.is-err { background-color: rgba(245, 169, 184, calc(var(--v) * 0.95)); }
+
+@media (max-width: 52rem) {
+  .three-panel { grid-template-columns: 1fr; }
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .study-figure img { border-color: #3d3470; }
+  body:not(.light-mode) .study-figure figcaption { color: #b0a8d8; }
+  body:not(.light-mode) .vp-common { color: #b0a8d8; }
+  body:not(.light-mode) .tp-label, body:not(.light-mode) .tp-truth,
+  body:not(.light-mode) .tp-wait { color: #b0a8d8; }
+  body:not(.light-mode) .tp-screen { background-color: #211a3d; border-color: #3d3470; }
+  body:not(.light-mode) .tp-answer { border-color: #3d3470; color: #b0a8d8; }
+  body:not(.light-mode) .tp-answer.is-ok { background-color: #19361f; border-color: #2f6b3a; color: #9fe0b4; }
+  body:not(.light-mode) .tp-answer.is-err { background-color: #3a1b26; border-color: #b0607a; color: #f5c2cf; }
+}
+
+.stage-btn.is-replay { margin-left: auto; border-style: dashed; }
+
+/* A bar that grows either side of centre, for a signed quantity. */
+.tally-bar.is-signed { position: relative; }
+.tally-bar.is-signed i { position: absolute; top: 0; }
+
+/* The shape stage draws three spaces where the others draw one. */
+.three-panel.is-wide {
+  grid-template-columns: minmax(5rem, 0.32fr) minmax(16rem, 2.3fr) minmax(8rem, 0.9fr);
+}
+
+/* A question above its own screen, where a design has one per condition. */
+.dc-screen-asks {
+  font-size: 0.75rem; color: #36648b; margin-bottom: 0.5rem; font-weight: 600;
+  max-width: 10rem;
+}
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .dc-screen-asks { color: #7ab8e8; }
+}
+
+/* The sub-tests behind one word in the study figure. Each row is a family of
+   tests and the verdict it collapses to; the rule is AND, so the verdict is
+   held only when every cell in the row passes. */
+.scorecard { display: flex; flex-direction: column; gap: 0.6rem; }
+.sc-row {
+  display: grid; align-items: center; gap: 0.75rem;
+  grid-template-columns: minmax(8rem, 0.9fr) minmax(14rem, 2.4fr) minmax(7rem, 0.8fr);
+  padding: 0.6rem; border: 1px solid #e0e0ff; border-radius: 0.4rem;
+  background-color: #f8f8ff;
+}
+.sc-name { font-family: "Inter", sans-serif; font-size: 0.8125rem; color: #333; }
+.sc-name b { display: block; }
+/* No text-transform here: "mRTi" is a specific casing and uppercasing it
+   produces "MRTI", which is not what the method is called. */
+.sc-method {
+  display: inline-block; font-size: 0.6875rem; color: #7b68ee;
+  letter-spacing: 0.03em;
+}
+.sc-asks { display: block; font-size: 0.6875rem; color: #888; line-height: 1.4; }
+/* How often this whole stage came out violated in the study. The per-cell
+   rates exist only for GRT and capacity; mRTi was reported as a count of
+   targets failed per participant, so the row carries the figure instead. */
+.sc-base {
+  display: block; margin-top: 0.3rem;
+  font-size: 0.6875rem; color: #7b68ee; font-weight: 700;
+}
+
+.sc-cells { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.sc-cell {
+  font: inherit; font-family: "Inter", sans-serif; font-size: 0.75rem;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 0.05rem;
+  padding: 0.3rem 0.5rem; cursor: pointer; text-align: left;
+  border: 1px solid #c8c0f0; border-radius: 0.3rem; background-color: #fff;
+}
+.sc-cell .sc-mark { font-weight: 700; }
+.sc-cell .sc-rate { font-size: 0.625rem; opacity: 0.75; }
+.sc-cell.is-pass { border-color: #c3e6cb; background-color: #d4edda; color: #155724; }
+.sc-cell.is-fail { border-color: #f5a9b8; background-color: #fde8ee; color: #8b2d43; }
+.sc-cell:focus-visible { outline: 2px solid #7b68ee; outline-offset: 1px; }
+
+.sc-verdict {
+  font-family: "Inter", sans-serif; font-size: 0.8125rem; text-align: right;
+  padding: 0.35rem 0.5rem; border-radius: 0.3rem; border: 1px solid transparent;
+}
+.sc-verdict span { display: block; font-size: 0.6875rem; opacity: 0.8; }
+.sc-verdict.is-held { border-color: #c3e6cb; background-color: #d4edda; color: #155724; }
+.sc-verdict.is-failed { border-color: #f5a9b8; background-color: #fde8ee; color: #8b2d43; }
+/* A result panel can also come back without an answer, which the scorecard
+   never does -- its cells are always one or the other. Neither green nor red,
+   because "no answer" is a third thing and colouring it either way is a lie. */
+.sc-verdict.is-unknown { border-color: #c8c0f0; background-color: #f4f2fd; color: #4a4470; }
+
+/* A result drawn from the reader's own fit: the figures side by side, the
+   verdict beneath them, full width of the panel. */
+.result-figure { margin-top: 0; }
+.rf-panels {
+  display: grid; gap: 1rem; align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+.rf-col { min-width: 0; }
+.rf-note {
+  font-family: "Inter", sans-serif; font-size: 0.6875rem; color: #555;
+  line-height: 1.5; margin: 0.35rem 0 0;
+}
+.result-figure .sc-verdict { margin-top: 0.75rem; text-align: left; }
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .rf-note { color: #b0a8d8; }
+  body:not(.light-mode) .sc-verdict.is-unknown {
+    background-color: #211a3d; border-color: #3d3470; color: #c8c2e8;
+  }
+}
+
+@media (max-width: 52rem) {
+  .sc-row { grid-template-columns: 1fr; }
+  .sc-verdict { text-align: left; }
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .sc-row { background-color: #211a3d; border-color: #3d3470; }
+  body:not(.light-mode) .sc-name { color: #d4cef8; }
+  body:not(.light-mode) .sc-method { color: #a899f0; }
+  body:not(.light-mode) .sc-asks { color: #b0a8d8; }
+  body:not(.light-mode) .sc-base { color: #a899f0; }
+  body:not(.light-mode) .sc-cell {
+    background-color: #1a1530; border-color: #3d3470; color: #c8c2e8;
+  }
+  body:not(.light-mode) .sc-cell.is-pass,
+  body:not(.light-mode) .sc-verdict.is-held {
+    background-color: #19361f; border-color: #2f6b3a; color: #9fe0b4;
+  }
+  body:not(.light-mode) .sc-cell.is-fail,
+  body:not(.light-mode) .sc-verdict.is-failed {
+    background-color: #3a1b26; border-color: #b0607a; color: #f5c2cf;
+  }
+}
+
+/* Reference list. Hanging indents so the author names start the line and
+   wrapped text sits clear of them, as in a printed reference section. */
+.refs { list-style: none; padding: 0; margin: 0.75rem 0 1.25rem; }
+.refs li {
+  font-family: "Inter", sans-serif; font-size: 0.9375rem; line-height: 1.6;
+  color: #333; padding-left: 1.75rem; text-indent: -1.75rem;
+  margin-bottom: 0.85rem;
+}
+.refs code, .explainer code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em; padding: 0.05em 0.3em; border-radius: 0.25rem;
+  background-color: #f0f0ff; color: #4a4080;
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .refs li { color: #c8c2e8; }
+  body:not(.light-mode) .refs code,
+  body:not(.light-mode) .explainer code { background-color: #211a3d; color: #c8c2e8; }
+}
+
+/* ------------------------------------------------- the task, while running */
+
+/* A timed task is a measurement, and the page around it -- figures, prose, a
+   scroll position -- is noise in that measurement. While a session is running
+   the run takes the whole viewport: nothing else is visible, nothing scrolls
+   away, and the stimulus is large enough to be read without leaning in.
+   Presentation only. The DOM is untouched, so every selector the task and the
+   headless check rely on still resolves. */
+body.is-running { overflow: hidden; }
+
+/* The site header is sticky at z-index 1000, so the overlay has to clear it
+   or the nav sits on top of the stimulus. */
+body.is-running header,
+body.is-running footer { display: none; }
+
+body.is-running #run-it {
+  position: fixed; inset: 0; z-index: 1100;
+  margin: 0; padding: clamp(1rem, 4vh, 3rem) 1.25rem;
+  background-color: #fbfbfd;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 0.9rem;
+  overflow-y: auto;
+}
+
+/* The invitation, the privacy note and the Start button have all done their
+   job by now. */
+body.is-running #run-it .explainer,
+body.is-running #run-it .task-controls { display: none; }
+body:not(.is-running) #quit { display: none; }
+
+body.is-running #stage,
+body.is-running #key-footer,
+body.is-running #task-status,
+body.is-running #progress { width: min(64rem, 92vw); }
+
+body.is-running #stage {
+  min-height: min(58vh, 32rem);
+  padding: 2rem 1.5rem;
+}
+
+/* Bigger stimuli, now that there is room for them. The identification phase
+   shows a face over a word, so the pair has to fit the height as well. */
+body.is-running .stim-face { width: min(15rem, 22vh); }
+body.is-running .stim-word { font-size: clamp(1.8rem, 4.5vh, 2.75rem); }
+body.is-running .fixation { font-size: 3.5rem; }
+body.is-running .feedback { font-size: 3.5rem; }
+/* The block's target, at the size of the key labels it shares the layer with.
+   It is the thing being searched for, so it is not quiet furniture. */
+body.is-running .prompt { font-size: 1.25rem; color: inherit; }
+body.is-running .instructions { max-width: 40rem; }
+body.is-running .key-footer { font-size: 1rem; }
+
+/* Quiet, and out of the way of the keys the task is using. Ordered last so it
+   sits under the response keys rather than above the stimulus, where it would
+   read as part of the task. */
+body.is-running #quit { order: 99; margin-top: 1.25rem; }
+.button.is-quit {
+  font-family: "Inter", sans-serif; font-weight: 400; letter-spacing: 0;
+  font-size: 0.75rem; padding: 0.3rem 0.7rem; box-shadow: none;
+  background-color: transparent; color: #888; border: 1px solid #c8c0f0;
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode).is-running #run-it { background-color: #141024; }
+  body:not(.light-mode) .button.is-quit { color: #b0a8d8; border-color: #3d3470; }
+}
+
+/* The stage is two layers. A trial rewrites .stage-content constantly, and
+   .stage-corners holds the response mapping, which has to outlive those
+   writes -- hence a sibling rather than markup each screen reproduces. */
+.stage-content {
+  flex: 1 1 auto; min-width: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 0.9rem;
+}
+/* Inset from the border: an absolutely positioned child resolves against the
+   padding box, whose edges sit on the border, so 0 would have them touching
+   it. */
+.stage-corners { position: absolute; inset: 0.6rem; pointer-events: none; }
+
+/* Each key in the corner that means what it does: the categorisation mapping
+   is a crossed 2x2, so the display can carry the rule instead of memory. */
+.stage-corner {
+  position: absolute; display: flex; align-items: center; gap: 0.4rem;
+  font-family: "Inter", sans-serif; font-size: 0.8125rem; color: #555;
+}
+.stage-corner.is-tl { top: 0; left: 0; }
+.stage-corner.is-tr { top: 0; right: 0; flex-direction: row-reverse; }
+.stage-corner.is-bl { bottom: 0; left: 0; }
+.stage-corner.is-br { bottom: 0; right: 0; flex-direction: row-reverse; }
+/* The two-choice mapping sits at the sides rather than in the corners: the
+   response is left-or-right, so the labels go where the keys are. */
+.stage-corner.is-ml { top: 50%; left: 0; transform: translateY(-50%); }
+.stage-corner.is-mr {
+  top: 50%; right: 0; transform: translateY(-50%);
+  flex-direction: row-reverse;
+}
+
+/* Pulled in off the stage edges and enlarged for the run. At 64rem wide the
+   four labels sat so far apart that they read as page furniture rather than
+   as part of the display being described. Percentages, not rem, so the inset
+   tracks the stage itself -- 92vw on a phone, capped at 64rem on a desktop --
+   rather than the viewport the stage stopped growing with. */
+body.is-running .stage-corners { inset: 7% 16%; }
+body.is-running .stage-corner { font-size: 1.25rem; gap: 0.6rem; }
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) .stage-corner { color: #b0a8d8; }
+}
+
+/* The one equation on the page. MathML's own default size is smaller than the
+   surrounding prose and its subscripts are text, not symbols, so it needs a
+   step up to read as a display equation rather than as a footnote. The
+   horizontal scroll is for a phone: the numerator is wider than 20rem and
+   should scroll rather than force the whole page wide. */
+.explainer .equation {
+  display: block;
+  margin: 1.25rem 0;
+  font-size: 1.125rem;
+  overflow-x: auto;
+}
+
+.explainer .equation-note {
+  font-size: 0.9375rem;
+  color: #555;
+}

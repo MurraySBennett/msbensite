@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en" data-iat-assets="/assets/images/iat-faces/" data-iat-data="/assets/data/iat/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implicit bias: are age and valence processed independently?</title>
+<!-- site-metadata -->
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="/css/explainer.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<script src="/js/components.js" defer></script>
+</head>
+<body data-page="research">
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<div id="nav-placeholder"></div>
+
+<main id="main-content" class="container">
+
+  <section id="what-the-test-returns">
+    <div class="explainer">
+      <h1>Implicit bias: are age and valence processed independently?</h1>
+
+      <p class="lede">
+        The Implicit Association Test times you sorting a social category, such
+        as young and old age, and positive or negative words under two pairing
+        rules. Most people are a little slower under one of those pairings,
+        which is used to suggest the presence of a slight, moderate or strong
+        automatic preference for or against that social category.
+      </p>
+
+      <h3>Implicit bias</h3>
+
+      <p>
+        The idea behind implicit bias is that associations you have picked up
+        from the world around you can shape a snap judgement before you have
+        decided anything. You need not endorse an association, or know you hold
+        it, for it to show up when you are asked to act fast.
+      </p>
+
+      <h3>What an association looks like</h3>
+
+      <p>
+        One way to picture it is as distance. Put the two categories and the two
+        valences in a space, and let an association be how close two of them
+        sit. The figure below starts with everything equally far apart, which is
+        what it looks like for the age of a face to tell you nothing about
+        whether a word beside it is pleasant.
+      </p>
+
+      <p>
+        Drag the association and two of the pairs close up while the other two
+        are pushed apart. The bars underneath are where that would show: a block
+        of the test puts two items on one key, so the rule whose pair sits
+        closer is the quicker one to work under.
+      </p>
+    </div>
+
+    <div class="explainer" id="fig-association"></div>
+
+    <div class="explainer">
+      <p>
+        The test tries to catch that in a sorting speed. If old faces and
+        unpleasant words already go together in your head, putting them on one
+        key should be easier than prising them apart. The claim is that the
+        difference in speed measures the strength of the association. The same
+        design gets pointed at all sorts of categories — race, gender,
+        sexuality, disability, body weight, politics. Age is the one used here,
+        and a trial of it works like this.
+      </p>
+
+
+
+      <p>
+        An item appears. Two categories share each key. You press the side it
+        belongs to, as fast as you can.
+      </p>
+    </div>
+
+    <div class="explainer" id="fig-trial"></div>
+
+    <div class="explainer">
+      <p class="credit">
+        * Face images from
+        <a href="https://implicit.harvard.edu" target="_blank"
+           rel="noopener noreferrer">Project Implicit</a>.
+      </p>
+
+      <p>
+        Halfway through, the pairings swap. Nothing about the items changes —
+        only which key they go to. Most people slow down under one of the two
+        arrangements. You can try versions of the IAT at
+        <a href="https://implicit.harvard.edu/implicit/takeatest.html"
+           target="_blank" rel="noopener noreferrer">Project Implicit</a>.
+      </p>
+
+      <h3>The score</h3>
+
+      <p>
+        A <em>D</em>-score is the gap between your average times under the two
+        rules, scaled by how variable your times were.
+      </p>
+
+      <!-- MathML, not a typesetting library: it renders natively in every
+           current browser, so the page gains no dependency for one equation.
+           Variables render italic, which garbles locally when Inter.ttc is the
+           system-ui italic face -- that is this machine, not the markup. -->
+      <math class="equation" display="block"
+            aria-label="D equals the mean latency of the incompatible block minus
+                        the mean latency of the compatible block, divided by the
+                        pooled standard deviation">
+        <mi>D</mi>
+        <mo>=</mo>
+        <mfrac>
+          <mrow>
+            <msub><mi>M</mi><mtext>incompatible</mtext></msub>
+            <mo>&minus;</mo>
+            <msub><mi>M</mi><mtext>compatible</mtext></msub>
+          </mrow>
+          <msub><mi>SD</mi><mtext>pooled</mtext></msub>
+        </mfrac>
+      </math>
+
+      <p class="equation-note">
+        Each <em>M</em> is one pairing's mean latency, and the compatible
+        pairing is the one that puts old faces with negative words.
+      </p>
+
+      <p>
+        Drag the slider. That is the whole calculation.
+      </p>
+
+    </div>
+
+    <div class="explainer" id="fig-dmeans"></div>
+
+    <div class="explainer">
+      <h3>Behind each of those two numbers</h3>
+
+      <p>
+        Each of those averages captures twenty-five responses. The figure below
+        shows that these values are made of a cluster where you were quick, a
+        long tail where you were slow, and perhaps an odd lapse or two. The
+        <em>D</em>-score keeps only the distance between the two averages, and
+        nothing about either shape.
+      </p>
+    </div>
+
+    <div class="explainer" id="fig-dscore"></div>
+
+    <div class="explainer">
+      <p>
+        That is also where the next two problems come from.
+      </p>
+
+      <h3>Two processes, one score</h3>
+
+      <p>
+        A mean is a summary of a distribution, and very different distributions
+        can share a mean. The two below do, and so produce the same score.
+      </p>
+    </div>
+
+    <div class="explainer" id="fig-samescore"></div>
+
+    <div class="explainer">
+      <p>
+        If you only record the average, those two are the same result. If you
+        keep the whole distribution, they are not. The three analyses that
+        follow look where the average does not.
+      </p>
+
+      <!-- DORMANT 2026-12-03. The label-stability section is parked rather
+           than deleted: judged not to be adding enough beside the two
+           problems above it. To restore, uncomment this block and the
+           labelStabilityFigure() call in the module script below.
+
+      <h3>And the label never flinches</h3>
+
+      <p>
+        A second, smaller problem sits on top of the first. The score is
+        computed from a sample, so it moves around from sitting to sitting — but
+        the sentence printed beside it never says so.
+      </p>
+    </div>
+
+    <div class="explainer" id="fig-stability"></div>
+
+    <div class="explainer">
+      <p>
+        Nothing about the person changed between those dots. Only the amount of
+        evidence did, and the output does not mention it.
+      </p>
+
+      -->
+
+      <h3>Limits</h3>
+
+      <p>
+        Your errors add time to the score but tell it nothing, and neither does
+        the shape of the response-time distribution beyond its average.
+      </p>
+
+      <p>
+        A response time carries more than an association — it also carries how
+        the two features were processed. The three analyses below each test one
+        kind of processing independence, and each is a precondition for reading
+        the score as an association at all. Failing them does not show the
+        association is absent: an association entrenched deeply enough is one of
+        the things that could break them. A person can be clean on one and
+        compromised on another.
+      </p>
+
+      <p>
+        Reading a decision out of how long it takes was not invented for
+        attitudes. It goes back through Posner and Sternberg to Donders in the
+        1860s. Greenwald, Banaji and colleagues argued that an attitude a
+        person cannot report is one you have to measure indirectly, and they
+        built the test on that timing method
+        (<a href="#references">1995, 1998</a>).
+      </p>
+
+      <p>
+        The same tradition was being turned into formal theory about what a
+        fast decision leaves in the data: the shape of the response times, and
+        the pattern of the errors. Garner worked on speeded classification in
+        the 1970s, Ashby and Townsend on recognition in 1986, Townsend and
+        Nozawa on workload in 1995. That work ran alongside the test, and most
+        of what makes it usable on one person's data came afterwards — the
+        statistical test for capacity in 2012, the software in 2014 and 2017, a
+        model that recovers a perceptual space from a few dozen trials in 2026.
+        Fitting all three to five minutes of your own responses now takes
+        seconds.
+      </p>
+    </div>
+
+    <div class="method-tabs" id="method-tabs">
+      <div class="tab-row" role="tablist" aria-label="Three methods">
+        <button class="tab" role="tab" id="tab-grt" aria-controls="panel-method"
+                data-method="grt" aria-selected="true">
+          <span class="tab-name">General Recognition Theory</span>
+          <span class="tab-asks">Do you register the two features separately?</span>
+          <span class="tab-uses">uses your mistakes</span>
+        </button>
+        <button class="tab" role="tab" id="tab-capacity" aria-controls="panel-method"
+                data-method="capacity" aria-selected="false">
+          <span class="tab-name">Workload capacity</span>
+          <span class="tab-asks">Does handling both at once cost you?</span>
+          <span class="tab-uses">uses one target against two</span>
+        </button>
+        <button class="tab" role="tab" id="tab-filtering" aria-controls="panel-method"
+                data-method="filtering" aria-selected="false">
+          <span class="tab-name">Mean RT invariance</span>
+          <span class="tab-asks">Can you ignore what you were not asked about?</span>
+          <span class="tab-uses">uses whole distributions</span>
+        </button>
+      </div>
+      <div class="tab-panel" id="panel-method" role="tabpanel"></div>
+    </div>
+
+    <div class="explainer">
+      <h3>The counting rule</h3>
+
+      <p>
+        Each of the three is a family of tests: perception is checked three
+        ways, attention once per target, architecture once per pairing. A
+        person counts as independent at that stage only if <em>every</em> test
+        in the family passes, so one failure anywhere counts as a violation.
+      </p>
+    </div>
+
+    <div class="explainer" id="fig-scorecard"></div>
+
+    <div class="explainer">
+      <h3>They come apart in practice</h3>
+
+      <p>
+        Ninety-seven people answered all three questions in a study of age and
+        valence
+        <!-- [VERIFY: citation form and publication status -- the study is
+             currently under review and its OSF record is private] -->
+        (Bennett, under review). Each ribbon below is one of them, running
+        left to right through the three tests, red wherever the rule above
+        called that stage violated.
+      </p>
+    </div>
+
+    <!-- The figure as published, converted from the manuscript's PDF rather
+         than redrawn: its black text and outlines were switched to
+         currentColor so it follows the page's theme instead of forcing a
+         white card into dark mode. -->
+    <figure class="study-figure">
+      <img src="/assets/images/project-icons/iat-independence-profiles.svg" alt="Alluvial diagram of 97
+        participants across three independence tests. The GRT and mean-RT
+        invariance stages are mostly green, meaning independent. The capacity
+        stage is almost entirely red, meaning violated. Ribbons are coloured
+        by how many of the three tests each participant failed.">
+      <figcaption>
+        Perceptual independence held for 69 of the 97. Selective attention
+        held for 81. Architecture held for 10. Green is independent at that
+        stage, red is violated; the ribbons are coloured by how many of the
+        three a person failed.
+      </figcaption>
+    </figure>
+
+    <div class="explainer">
+      <p>
+        The first two bars are mostly green and the third is almost entirely
+        red. Independence survives perception and attention for most people,
+        and then fails once both features have to be handled at once.
+      </p>
+
+      <p>
+        Most of the ninety-seven are compromised at architecture. The
+        <em>D</em>-score cannot say which stage, and does not try — every
+        ribbon collapses to one number and one phrase.
+      </p>
+
+      <p>
+        Read the three bars against each other with some care, though. They
+        are not like-for-like — a choice among candidate models, a set of
+        null-hypothesis tests, and a curve against a benchmark — and part of
+        the gap is the counting rule, not the people. Architecture has four
+        chances to fail where perception has three, and its four fail most
+        often on their own. Put four roughly even hurdles in a row and
+        clearing all of them becomes uncommon by arithmetic alone. The
+        conclusion that survives is the narrower one: independence is
+        hardest to maintain at the architectural stage, not that nine in ten
+        people are disordered there.
+      </p>
+    </div>
+  </section>
+
+  <section id="run-it">
+    <div class="explainer">
+      <h2>Would you like to try it?</h2>
+      <p>
+        You can run the whole thing yourself and get your own three answers
+        back. The quick version is about two hundred
+        trials and five minutes.
+      </p>
+
+      <p>
+        The long version is roughly twice the length and gives a steadier
+        answer, capacity most of all. Neither is long enough to show that a
+        stage <em>is</em> independent: that needs 150 to 300 trials per
+        condition, and no session you would sit through gets there.
+      </p>
+      <p class="hint">
+        Nothing is uploaded. The analyses run here in your browser, in R, and
+        your responses vanish when you close the tab. (R itself is compiled to
+        WebAssembly and run in the page by webR; the models are base R plus
+        <code>jsonlite</code>, with the recognition fit evaluating GRIN's
+        trained weights. Everything is cited in the
+        <a href="#references">references</a>, and the source is
+        <a href="https://github.com/MurraySBennett/grin">open</a>.)
+      </p>
+    </div>
+
+    <p class="task-controls">
+      <span class="mode-choice" role="radiogroup" aria-label="Session length">
+        <button class="button is-mode is-on" id="mode-quick" type="button"
+                role="radio" aria-checked="true" data-trials="quick">
+          Quick<span class="mode-detail">215 trials, about 5 minutes</span>
+        </button>
+        <button class="button is-mode" id="mode-full" type="button"
+                role="radio" aria-checked="false" data-trials="full">
+          Full<span class="mode-detail">368 trials, about 10 minutes</span>
+        </button>
+      </span>
+      <button class="button" id="start" disabled>Start</button>
+      <span class="task-meta">R: <span id="channel">loading…</span></span>
+    </p>
+    <!-- Only visible while the run has the viewport. There is no resume, so
+         stopping is a reload rather than an abort the session must understand. -->
+    <button class="button is-quit" id="quit" type="button">Stop</button>
+    <div id="task-status">Loading R in the background. Start will enable when it is ready.</div>
+    <progress id="progress" value="0" max="1"></progress>
+
+    <div id="stage">
+      <div class="instructions">
+        <p class="hint">The task will appear here.</p>
+      </div>
+    </div>
+    <!-- Response keys live here for the whole of a phase rather than being
+         redrawn inside every stimulus screen. -->
+    <div id="key-footer" class="key-footer" aria-live="polite" hidden></div>
+  </section>
+
+  <section id="results">
+    <div class="explainer">
+      <h2>Your results</h2>
+      <p id="results-intro" class="hint">
+        These fill in once you have run the task.
+      </p>
+    </div>
+
+    <div class="panel-grid">
+      <div class="panel is-foil">
+        <div class="panel-head">
+          <h4>IAT D-score</h4>
+          <span class="asks">The conventional measure, for comparison</span>
+        </div>
+        <pre id="panel-iat"></pre>
+        <div class="placeholder" id="ph-iat">Not yet run.</div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h4>General Recognition Theory</h4>
+          <span class="asks">Are the features perceived independently?</span>
+        </div>
+        <div class="panel-figure" id="fig-panel-grt"></div>
+        <pre id="panel-grt"></pre>
+        <div class="placeholder" id="ph-grt">Not yet run.</div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h4>Workload capacity</h4>
+          <span class="asks">Is processing them together costly?</span>
+        </div>
+        <div class="panel-figure" id="fig-panel-capacity"></div>
+        <pre id="panel-capacity"></pre>
+        <div class="placeholder" id="ph-capacity">Not yet run.</div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h4>Mean RT invariance</h4>
+          <span class="asks">Can the irrelevant feature be ignored?</span>
+        </div>
+        <pre id="panel-mrti"></pre>
+        <div class="placeholder" id="ph-mrti">Not yet run.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="your-path">
+    <div class="explainer">
+      <h2>Where you landed</h2>
+      <p id="path-intro" class="hint">
+        Filled in after you run the task.
+      </p>
+    </div>
+    <div id="fig-path"></div>
+    <div class="explainer">
+      <p class="hint" id="path-compare">
+        <!-- Stage marginals only, from the manuscript
+             (main_markup_2026-10-22.tex): of 97 participants, independent at
+             GRT for 69, mRTi for 81, capacity for 10. The joint 2x2x2 counts
+             would be needed to light up the reader's own ribbon on the figure
+             further up, and they live in
+             data/processed/outputs/*_categorical.csv in independent_IAT,
+             which is not on this machine. -->
+        In the study, 69 of the 97 were independent at perception, 81 at
+        attention, and 10 at architecture. Yours sits against those three
+        counts one stage at a time — one short session is not enough to place
+        you on a particular thread of the figure above.
+      </p>
+    </div>
+  </section>
+
+  <section id="references">
+    <div class="explainer">
+      <h2>References</h2>
+
+      <ul class="refs">
+        <li>
+          Alaukik, A., Smith, C. T., &amp; Kvam, P. (2025). Understanding
+          attitude associations by modeling decision processes on the Implicit
+          Association Test: A tutorial on the tug-of-war model.
+          <i>Social Cognition, 43</i>(5), 452&ndash;472.
+          <a href="https://doi.org/10.1521/soco.2025.43.5.452">doi:10.1521/soco.2025.43.5.452</a>
+        </li>
+        <li>
+          Ashby, F. G., &amp; Townsend, J. T. (1986). Varieties of perceptual
+          independence. <i>Psychological Review, 93</i>(2), 154&ndash;179.
+          <a href="https://doi.org/10.1037/0033-295X.93.2.154">doi:10.1037/0033-295X.93.2.154</a>
+        </li>
+        <li>
+          Bennett, M. S., Kvam, P. D., &amp; Houpt, J. W. (2026).
+          <i>GRIN: amortised, uncertainty-calibrated inference for General
+          Recognition Theory</i> (version 0.1.1).
+          <a href="https://github.com/MurraySBennett/grin">github.com/MurraySBennett/grin</a>
+        </li>
+        <li>
+          Garner, W. R. (2014). <i>The processing of information and
+          structure</i>. Psychology Press. (Original work published 1974.)
+          <a href="https://doi.org/10.4324/9781315802862">doi:10.4324/9781315802862</a>
+        </li>
+        <li>
+          Greenwald, A. G., &amp; Banaji, M. R. (1995). Implicit social
+          cognition: Attitudes, self-esteem, and stereotypes.
+          <i>Psychological Review, 102</i>(1), 4&ndash;27.
+          <a href="https://doi.org/10.1037/0033-295X.102.1.4">doi:10.1037/0033-295X.102.1.4</a>
+        </li>
+        <li>
+          Greenwald, A. G., McGhee, D. E., &amp; Schwartz, J. L. K. (1998).
+          Measuring individual differences in implicit cognition: The Implicit
+          Association Test. <i>Journal of Personality and Social Psychology,
+          74</i>(6), 1464&ndash;1480.
+          <a href="https://doi.org/10.1037/0022-3514.74.6.1464">doi:10.1037/0022-3514.74.6.1464</a>
+        </li>
+        <li>
+          Greenwald, A. G., Nosek, B. A., &amp; Banaji, M. R. (2003).
+          Understanding and using the Implicit Association Test: I. An improved
+          scoring algorithm. <i>Journal of Personality and Social Psychology,
+          85</i>(2), 197&ndash;216.
+          <a href="https://doi.org/10.1037/0022-3514.85.2.197">doi:10.1037/0022-3514.85.2.197</a>
+        </li>
+        <li>
+          Houpt, J. W., &amp; Blaha, L. M. (2025). <i>sft: Functions for Systems
+          Factorial Technology Analysis of Data</i> (R package version 2.4).
+          The capacity panel's estimator is a port of this package, used under
+          GPL-2+.
+          <a href="https://CRAN.R-project.org/package=sft">CRAN.R-project.org/package=sft</a>
+        </li>
+        <li>
+          Houpt, J. W., Blaha, L. M., McIntire, J. P., Havig, P. R., &amp;
+          Townsend, J. T. (2014). Systems factorial technology with R.
+          <i>Behavior Research Methods, 46</i>(2), 307&ndash;330.
+          <a href="https://doi.org/10.3758/s13428-013-0377-3">doi:10.3758/s13428-013-0377-3</a>
+        </li>
+        <li>
+          Houpt, J. W., &amp; Townsend, J. T. (2012). Statistical measures for
+          workload capacity analysis. <i>Journal of Mathematical Psychology,
+          56</i>(5), 341&ndash;355.
+          <a href="https://doi.org/10.1016/j.jmp.2012.05.004">doi:10.1016/j.jmp.2012.05.004</a>
+        </li>
+        <li>
+          Ooms, J. (2014). The jsonlite package: a practical and consistent
+          mapping between JSON data and R objects.
+          <i>arXiv:1403.2805 [stat.CO]</i>.
+          <a href="https://arxiv.org/abs/1403.2805">arxiv.org/abs/1403.2805</a>
+        </li>
+        <li>
+          R Core Team (2026). <i>R: A Language and Environment for Statistical
+          Computing</i>. R Foundation for Statistical Computing, Vienna,
+          Austria. <a href="https://www.R-project.org/">R-project.org</a>
+        </li>
+        <li>
+          Soto, F. A., Zheng, E., Fonseca, J., &amp; Ashby, F. G. (2017).
+          Testing separability and independence of perceptual dimensions with
+          general recognition theory: A tutorial and new R package (grtools).
+          <i>Frontiers in Psychology, 8</i>, 696.
+          <a href="https://doi.org/10.3389/fpsyg.2017.00696">doi:10.3389/fpsyg.2017.00696</a>
+        </li>
+        <li>
+          Stagg, G., Henry, L., &amp; Posit Software, PBC.
+          <i>webR: R compiled to WebAssembly</i>.
+          <a href="https://github.com/r-wasm/webr">github.com/r-wasm/webr</a>
+        </li>
+        <li>
+          Townsend, J. T., &amp; Nozawa, G. (1995). Spatio-temporal properties
+          of elementary perception: An investigation of parallel, serial, and
+          coactive theories. <i>Journal of Mathematical Psychology, 39</i>(4),
+          321&ndash;359.
+          <a href="https://doi.org/10.1006/jmps.1995.1033">doi:10.1006/jmps.1995.1033</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<div id="footer-placeholder"></div>
+
+<script type="module">
+import { boot, analyse, runR } from '/js/iat/app.js';
+import { runSession, TRIALS_QUICK, TRIALS_FULL } from '/js/iat/task.js';
+import {
+  iatTrialDemo, dscoreMeansFigure, dscoreFigure, sameScoreFigure,
+  labelStabilityFigure, associationFigure, designCard, DESIGNS,
+  grtFigure, verdictPath, piVerdict,
+  violationScorecard, grtSamplingAnim, capacityBuildUp, filteringBuildUp,
+} from '/js/iat/figures.js';
+
+// Figures are independent of R and draw immediately, so the page is readable
+// while the runtime is still downloading.
+iatTrialDemo(document.getElementById('fig-trial'));
+dscoreMeansFigure(document.getElementById('fig-dmeans'));
+dscoreFigure(document.getElementById('fig-dscore'));
+sameScoreFigure(document.getElementById('fig-samescore'));
+// DORMANT: see the parked section above.
+// labelStabilityFigure(document.getElementById('fig-stability'));
+associationFigure(document.getElementById('fig-association'));
+violationScorecard(document.getElementById('fig-scorecard'));
+
+// Each method's explanation is built the first time its tab is opened. A canvas
+// inside a hidden container measures zero, so building all three up front would
+// give two of them a zero-width drawing surface.
+const METHODS = {
+  grt: {
+    lede: `Your error patterns provide insight here. If confusing an old face for a young one `
+      + `depends on whether the word was pleasant, the two features are not `
+      + `being registered apart — and that dependency only exists in the error `
+      + `pattern the D-score discards. Ashby and Townsend built it by extending `
+      + `signal detection theory to two dimensions at once, so it reads the `
+      + `errors where the test reads the times.`,
+    build: (host) => {
+      designCard(host, DESIGNS.identification);
+      grtSamplingAnim(host);
+      const space = document.createElement('div');
+      host.appendChild(space);
+      const h = document.createElement('p');
+      h.className = 'tab-lede';
+      h.innerHTML = `Fitting that pattern recovers where each stimulus sits in `
+        + `perceptual space, and how far from independent it is.`;
+      host.appendChild(h);
+      grtFigure(space);
+    },
+  },
+  capacity: {
+    lede: `One target against two. How fast you find a single feature sets the `
+      + `benchmark. Whether finding both is slower than that benchmark says `
+      + `what the second one cost you. Neither condition alone can answer it.`,
+    build: (host) => {
+      designCard(host, DESIGNS.detection);
+      capacityBuildUp(host);
+      // The standalone capacity figure used to sit here. The build-up's last
+      // stage now shows the same comparison with the gap drawn, so the second
+      // copy was redundant.
+    },
+  },
+  filtering: {
+    lede: `You were asked to attend to one feature and ignore the other. If the `
+      + `one you were told to ignore still moves your response times, you could `
+      + `not keep it out. The comparison is between whole distributions, because `
+      + `it can get in without shifting the average.`,
+    build: (host) => {
+      designCard(host, DESIGNS.filtering);
+      filteringBuildUp(host);
+    },
+  },
+};
+
+const panel = document.getElementById('panel-method');
+const built = {};
+function showMethod(name) {
+  for (const b of document.querySelectorAll('.tab')) {
+    b.setAttribute('aria-selected', String(b.dataset.method === name));
+  }
+  panel.innerHTML = '';
+  if (!built[name]) {
+    const frag = document.createElement('div');
+    const lede = document.createElement('p');
+    lede.className = 'tab-lede';
+    lede.innerHTML = METHODS[name].lede;
+    frag.appendChild(lede);
+    built[name] = frag;
+    panel.appendChild(frag);
+    METHODS[name].build(frag);
+  } else {
+    panel.appendChild(built[name]);
+  }
+}
+for (const b of document.querySelectorAll('.tab')) {
+  b.addEventListener('click', () => showMethod(b.dataset.method));
+}
+showMethod('grt');
+
+const startBtn = document.getElementById('start');
+const bar = document.getElementById('progress');
+const stage = document.getElementById('stage');
+const statusEl = document.getElementById('task-status');
+
+document.getElementById('quit').addEventListener('click', () => location.reload());
+
+document.querySelector('.current-year').textContent = new Date().getFullYear();
+
+// Boot R while the visitor reads. The runtime takes about twenty seconds to
+// fetch on a cold cache, which is the whole reason the explanation comes first.
+boot()
+  .then(() => {
+    startBtn.disabled = false;
+    statusEl.textContent = 'R is ready. Press Start when you are.';
+  })
+  .catch((e) => { statusEl.textContent = `R failed to load: ${e.message}`; });
+
+// Session length. Two buttons acting as a radio group, so the choice and its
+// cost are both visible before Start rather than hidden behind a select.
+const modeBtns = [...document.querySelectorAll('.is-mode')];
+for (const btn of modeBtns) {
+  btn.addEventListener('click', () => {
+    for (const b of modeBtns) {
+      const on = b === btn;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-checked', String(on));
+    }
+  });
+}
+const chosenTrials = () =>
+  document.querySelector('.is-mode.is-on')?.dataset.trials === 'full'
+    ? TRIALS_FULL : TRIALS_QUICK;
+
+startBtn.addEventListener('click', async () => {
+  startBtn.disabled = true;
+  for (const b of modeBtns) b.disabled = true;
+  // Put the stage and its key footer in view before the first trial, so the
+  // participant is not reading instructions that are half off screen.
+  document.getElementById('run-it').scrollIntoView({ block: 'start' });
+  document.getElementById('results-intro').textContent =
+    'Running. Panels fill in as each analysis finishes.';
+  for (const id of ['iat', 'grt', 'capacity', 'mrti']) {
+    document.getElementById(`ph-${id}`).classList.add('hidden');
+  }
+  // A timed task sharing a scrolling page with figures and prose is a task
+  // with distractions in it. For the duration, the run takes the viewport.
+  document.body.classList.add('is-running');
+  try {
+    const data = await runSession(stage, (n, N, task) => {
+      bar.value = n / N;
+      statusEl.textContent =
+        `Task ${task.index} of ${task.count}, ${task.label} — trial ${n} of ${N}`;
+    }, chosenTrials(), document.getElementById('key-footer'));
+    window.__sessionData = data;
+    await analyse(data);
+    stage.innerHTML = '<div class="instructions">'
+      + '<h4>Done</h4><p>Your results are below.</p></div>';
+    // The standing text ("These fill in once you have run the task") is stale
+    // the moment a run finishes, so the line is cleared rather than replaced.
+    const resultsIntro = document.getElementById('results-intro');
+    resultsIntro.textContent = '';
+    resultsIntro.hidden = true;
+
+    // The reader's three verdicts, read back out of R rather than recomputed
+    // here, so the path cannot disagree with the panels above it.
+    const summary = JSON.parse(await runR(`
+      cat(jsonlite::toJSON(list(
+        perceptual = unname(attr(fit, "p_corr")[["pi"]]),
+        attention  = mrti_summary(mrti_test(FILT))$verdict,
+        capacity   = cap$verdict
+      ), auto_unbox = TRUE))
+    `));
+    verdictPath(document.getElementById('fig-path'), {
+      // Same three bands as the GRT panel's own verdict box, from the one
+      // definition in figures.js, so the path cannot contradict the figure
+      // sitting a few centimetres above it.
+      perceptual: piVerdict(summary.perceptual),
+      attention: /rejected/.test(summary.attention)
+        ? { text: 'failed', state: 'failed' }
+        : { text: 'no answer', state: 'unknown' },
+      // `architecture`, not `capacity`. verdictPath keys on the three stages,
+      // and an unrecognised key falls through to its "—"/unknown default, so
+      // the third node silently reported nothing whatever the fit said.
+      architecture: summary.capacity === 'ucip'
+        ? { text: 'independent', state: 'held' }
+        : summary.capacity === 'abstain'
+          ? { text: 'no answer', state: 'unknown' }
+          : { text: summary.capacity, state: 'failed' },
+    });
+    document.getElementById('path-intro').textContent =
+      'Your three results against how common they were among the study\'s 97. '
+      + '"No answer" is a result, not a failure — it means a short session '
+      + 'could not settle that question, and everyone in the study had enough '
+      + 'trials to get one.';
+
+    document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+  } catch (e) {
+    statusEl.textContent = `failed: ${e.message}`;
+    console.error(e);
+  } finally {
+    document.body.classList.remove('is-running');
+    startBtn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

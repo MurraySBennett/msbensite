@@ -63,9 +63,13 @@ test('Research cards and project narratives remain readable without JavaScript',
 });
 test('all published project routes fit desktop and mobile screens', async t => {
   const page = await pageFor(t);
-  // A walkthrough is a separate URL now, so it needs its own entry here. It is
-  // the page most likely to throw: ten ES modules and nine canvas widgets.
-  const routes = publishedIds.map(id => `/projects/${id}.html`).concat(['/walkthroughs/melanoma-features.html']);
+  // A walkthrough is a separate URL now, so each one needs its own entry here.
+  // They are the pages most likely to throw: melanoma loads ten ES modules and
+  // nine canvas widgets, and the IAT boots an R runtime in the browser. The
+  // overflow assertion is the one that matters for the IAT, whose task stage is
+  // a fixed-size 2x2 and has to stay inside 390px.
+  const routes = publishedIds.map(id => `/projects/${id}.html`)
+    .concat(['/walkthroughs/melanoma-features.html', '/walkthroughs/implicit-attitudes.html']);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   for (const width of [1280, 390]) {

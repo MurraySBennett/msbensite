@@ -1,0 +1,65 @@
+# Licences
+
+Copyright (c) 2026 Murray S. Bennett.
+
+This repository carries code under the GPL, prose and figures under CC-BY, and
+third-party assets that are under neither. Each section below says which files
+it governs. It mirrors the split used by the `grt-iat-walkthrough` repository,
+whose walkthrough page is published from here.
+
+## Code — GPL-2.0-or-later
+
+Governs every executable file: `js/`, `scripts/`, `tests/`, `infra/`,
+`version_assets.py`, and the inline `<script>` blocks in the hand-written pages
+at the repository root.
+
+The GNU General Public License, version 2 or (at your option) any later
+version, governs all code in this repository. Its text is at
+<https://www.gnu.org/licenses/old-licenses/gpl-2.0.html>.
+
+GPL rather than a permissive licence because the walkthrough pages this site
+publishes include base-R and JavaScript ports of **sft 2.4** — `estimateNAK`,
+`estimateUCIPand`, `capacity.and` and `ucip.test` — and sft is distributed under
+GPL (>= 2). Those ports are derivative works, so every copy served from here
+carries that obligation.
+
+    Houpt, J. W., & Blaha, L. M. (2025). sft: Functions for Systems Factorial
+    Technology Analysis of Data. R package version 2.4.
+    https://CRAN.R-project.org/package=sft
+
+That credit is a licence obligation, not a claim of endorsement. Neither author
+has reviewed or approved the reimplementation, and any error in it is mine.
+
+## Prose and figures — CC-BY-4.0
+
+Governs the page text of every `.html` file at the repository root, the project
+narratives in `data/projects/*/content.md`, `components/`, `templates/`,
+`css/style.css`, `README.md`, `WORK.md` and `docs/`. Attribution 4.0
+International: <https://creativecommons.org/licenses/by/4.0/>.
+
+Where a file holds both — a page with an inline module — the GPL governs the
+script and CC-BY the prose around it.
+
+Figures original to this site are covered by the same grant, including
+`assets/images/project-icons/iat-independence-profiles.svg`, which is a figure
+from the implicit-attitudes manuscript.
+
+## Third-party assets — not licensed here
+
+These files are excluded from both grants above. Nothing in this file grants any
+right to redistribute them beyond what their own terms allow.
+
+- `assets/images/demos/mel-features/` — 48 dermoscopic images from the ISIC
+  archive, each CC-0 or CC-BY, with per-image provenance and licence recorded in
+  that directory's `manifest.json`. A build test enforces CC-0/CC-BY only. The
+  CC-BY images are credited in the demo.
+- `assets/images/melanoma/` — 10 older ISIC images, all CC-0, unreferenced by
+  any published page.
+- `assets/audio/steal.mp3` — provenance not recorded in this repository.
+- `assets/documents/MurrayBennettCV.pdf` — a personal document, published for
+  download, not offered for reuse.
+- `node_modules/` and `.venv/` — installed dependencies under their own
+  licences.
+
+`dist/` is a generated artifact and is not tracked. Each file in it inherits the
+licence of the source it was built from.
