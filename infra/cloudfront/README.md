@@ -123,3 +123,41 @@ OAC and the distribution's custom error response preserves the status. Link
 checkers and crawlers treat the two differently. Changing the 403 custom error
 response to answer 404 would read correctly to a crawler but would also disguise
 genuine permission failures as missing pages. Left as is, deliberately.
+
+## Response headers: two CSPs, one per path
+
+The distribution carries two content-security policies, because the IAT
+walkthrough runs R in the browser and no strict policy can host it.
+
+| Path | Response headers policy | Id |
+|---|---|---|
+| `/walkthroughs/*` | `msbensite-walkthrough-csp` | `d53be0cb-090c-4259-8e5b-7a544e634d0a` |
+| everything else (default) | `msbensite-csp-policy` | `bc52b07a-e9ad-4d23-b801-0bd2cf198bcf` |
+
+The walkthrough policy is the site policy plus exactly what webR 0.6.1 needs:
+`https://webr.r-wasm.org` in `script-src` and `connect-src`, the package
+repository `https://repo.r-wasm.org` in `connect-src`, `blob:` in `script-src`,
+`worker-src` and `child-src`, and both `'wasm-unsafe-eval'` and `'unsafe-eval'`.
+
+`'unsafe-eval'` is the uncomfortable one and it is not optional: webR's
+Emscripten runtime hangs without it. The failure is silent — `webR.init()`
+never settles, no `securitypolicyviolation` fires on the document because the
+violation happens inside webR's worker, and the page sits on "starting R in
+your browser…" forever. That is why the policy is scoped to `/walkthroughs/*`
+by its own cache behaviour instead of being folded into the site policy.
+
+Check both, which is the regression that matters if either policy is edited:
+
+```bash
+curl -sI https://murraysbennett.com/walkthroughs/implicit-attitudes.html | grep -i content-security
+curl -sI https://murraysbennett.com/research.html | grep -i content-security
+```
+
+The first must name `webr.r-wasm.org`; the second must not.
+
+**A local `python -m http.server` sends no CSP, so it cannot catch any of
+this.** Serve `dist/` with the real header before believing a walkthrough
+works. To revert: point the `/walkthroughs/*` behaviour back at
+`bc52b07a-e9ad-4d23-b801-0bd2cf198bcf`, or drop the behaviour entirely, with
+`aws cloudfront update-distribution --id EEM313Y5S27PB`. The walkthrough pages
+then render but do not run.
