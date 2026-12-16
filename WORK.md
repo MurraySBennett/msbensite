@@ -6,15 +6,15 @@ project: msbensite
 
 ## Now
 
-Reader's approved copy and thumbnail are prepared for the Tools page in its own “Just use it” section.
-This bounded publication starts from deployed `origin/main`; the parked Tools redesign and unrelated walkthrough work are outside this release.
-Next: run build, regression and CI checks, deploy, and verify the public listing and thumbnail.
-The demos-prefix/workshops release and rival MLE tutorials remain parked under their existing holds; citation confirmation remains open.
+Reader is live under “Just use it” at `https://murraysbennett.com/tools.html`, deployed from `c81fb7d` on 2026-12-16.
+Build, 106 local regression checks, CI browser checks and deployment passed; public copy, destination and thumbnail bytes were verified over HTTPS.
+This release contains only the Reader listing, image and page metadata. The parked Tools redesign and unrelated walkthrough work remain separate.
+No Reader publication work remains. The demos-prefix/workshops release and rival MLE tutorials retain their existing holds; citation confirmation remains open.
 
 ## Streams
 
 ### build
-- [ ] now — Publish the existing Reader listing and thumbnail at `/tools.html`, linked to `https://reader.murraysbennett.com`; retain existing research tiles.
+- [x] 2026-12-16 — Published the prepared Reader listing and thumbnail at `/tools.html`, linked to `https://reader.murraysbennett.com`, preserving existing research tiles. Isolated from `feature/demos-prefix`; CI/deploy run `49699528943` passed and both public assets returned HTTP 200.
 - [x] 2026-12-05 — Built the melanoma walkthrough and made it the `melanoma-features` project page. Six sections: hook (guess the ratio between two lesions, checked against the study's own values), three measurement columns side by side (BTL scale animation with Fisher-information error bars; the `pwc/cv` measures drawn live on six generated masks; the CDNN's three SVD components as a clickable scatter), findings (rank agreement with a binned trend, the preprint's AUCs, a kernel-lift diagram), a full-width method band, future directions, and a close with credits. Verified in both colour modes from 330px to 1920px, no horizontal overflow, contrast 5.3:1 and 8.9:1 on controls.
   - **Routing (superseded 2026-12-05 evening).** This originally read `CUSTOM_PROJECT_PAGES`, publishing the hand-written page *at* `/projects/<id>.html` in place of the summary. It is now `WALKTHROUGH_PAGES`, publishing to `/walkthroughs/<id>.html` beside a summary that renders normally. The build still refuses a page missing its metadata marker or component placeholders.
   - **Recovered from S3 Deep Archive** (12h Standard restores, local copies in `~/data/melanoma-recovery/`): `svd_data.csv`, the t-SNE embeddings, `image_splits.csv`, `test_metrics.csv`, `SVD_explained_variance.png`. The CDNN outputs are absent from `melanoma-identification` because `melnet/data` is gitignored. Test accuracy 0.830 / AUC 0.891; first three components carry 23.9% of the 1,280-d variance.
@@ -69,6 +69,7 @@ The demos-prefix/workshops release and rival MLE tutorials remain parked under t
 - [x] 2026-09-27 — Tools and GRIN copy describe implemented count-only inference; RT extension explicitly remains in development.
 
 ### infra
+- [ ] later — Update GitHub Actions versions that still target Node 20. Release run `49699528943` passed with GitHub forcing those actions to Node 24 and emitting deprecation warnings; no workflow changes were needed for Reader publication.
 - [x] 2026-11-17 — Branch cleanup. Deleted `copy/site-review`, `foundation-core`, `copy/kith-model` and `feat/kith-link` (each held zero commits not already on `main`; the latter two were merged PRs #2 and #1 and are gone from the remote too), and `feature/snake-powerups` (26 commits, never pushed, carried 36 fantasy-pilot files from a stale base, and its snake work had already shipped on `main` by another route — tip was `3eae151`, recoverable from the reflog for ~90 days). Removed their worktrees, moved `main` back into the primary checkout `~/projects/msbensite`, and added `.venv/` and `.worktrees/` to `.gitignore`. No open PRs.
 - [ ] now (M) Decide between `feature/mle-lecture` (now 22 commits at `b14127f`, 95 KB page) and `feature/mle-tutorial-prototype` (44 commits, 23 KB page plus 8 plan/spec docs, Oct 28). They are rival builds of the same `tutorials/mle/index.html` and only one can land. Murray ruled on 2026-11-17 that **neither lands yet**; both stay parked. Three of the four blocking questions were closed that day on the lecture branch (section 1 aside cut, Press Start 2P self-hosted, memory task run end to end in headless Firefox — which turned up and fixed a UTC date-stamp bug). The one gap left is section 10, still a placeholder because no dataset was chosen. The demo-unpublishing trap is real but solved: a trial rebase onto `main` reduced it to two additive conflicts (one sitemap line, one test block), after which 9/9 tests passed and all four demos still built. Merging publishes `/tutorials/mle/`, adds it to the sitemap, and adds 1.0 MB of vendored KaTeX, D3, Inter and Press Start 2P. Full packet: `~/.agents/handoffs/HANDOFF-mle-tutorial-branches.md`.
 - [ ] next (S) `feature/demos-prefix` is held until the workshops app is deployed under the `demos/` S3 prefix. The CloudFront rewrite works, but `/demos/workshops/` still 403s because no object exists there, and the `DEMOS_PREFIX` escape hatch in `validate()` means no test will say so. Merging it today ships a Tools tile that leads to a 403. Two conflicts to resolve when it lands: `WORK.md` and `scripts/build_site.py`.
