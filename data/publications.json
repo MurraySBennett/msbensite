@@ -2,6 +2,19 @@
   "_note": "Curated publication data aligned with the application bibliography. Linked preprints use their registered metadata; journal-review status is author-maintained. ORCID may enrich missing links.",
   "journal": [
     {
+      "id": "hedley2026dol",
+      "authors": "Hedley, L. G., Russell, L., Bennett, M. S., Love, J., Brown, S. D., & Eidels, A.",
+      "year": 2026,
+      "title": "Division-of-Labour and Team Performance: Human-Human Teams compared to Hybrid Human-Machine Teams",
+      "journal": "Entropy",
+      "status": "in-press",
+      "doi": "",
+      "osf": "",
+      "related_projects": [
+        "team-spirit-hh"
+      ]
+    },
+    {
       "id": "hedley2026novelBench",
       "authors": "Hedley, L. G., Russell, L., Bennett, M. S., & Eidels, A.",
       "year": 2026,
