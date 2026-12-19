@@ -86,7 +86,7 @@ test('all published project routes fit desktop and mobile screens', async t => {
   }
   assert.deepEqual(errors, []);
 });
-test('KITH is linked from its project page and the tools page, like GRIN', async t => {
+test('KITH and Reader are linked from the tools page', async t => {
   const page = await pageFor(t);
   await loadedProject(page, 'confidnet');
   assert.equal(await page.locator('#project-content').getByRole('link', { name: 'Open KITH' }).getAttribute('href'), 'https://kith.murraysbennett.com');
@@ -96,6 +96,12 @@ test('KITH is linked from its project page and the tools page, like GRIN', async
   assert.equal(await tile.count(), 1);
   assert.match(await tile.innerText(), /KITH/);
   assert.equal(await page.locator('#tools-list a.research-tile').count(), 2);
+  const reader = page.locator('#just-useful a.research-tile');
+  assert.equal(await reader.getAttribute('href'), 'https://reader.murraysbennett.com');
+  assert.match(await reader.innerText(), /Read one paragraph at a time/);
+  await reader.scrollIntoViewIfNeeded();
+  await reader.locator('img').evaluate(img => img.decode());
+  assert.ok(await reader.locator('img').evaluate(img => img.naturalWidth > 0));
 });
 test('legacy project link reaches the static page', async t => {
   const page = await pageFor(t);

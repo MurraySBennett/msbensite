@@ -386,7 +386,8 @@ def build(source: Path, output: Path):
             copy_file(source, output, f'{directory}/{path.name}')
     for name in ('css/style.css', 'css/explainer.css', 'css/decisions.css',
                  'data/publications.json',
-                 'assets/documents/MurrayBennettCV.pdf', 'assets/audio/steal.mp3'):
+                 'assets/documents/MurrayBennettCV.pdf', 'assets/audio/steal.mp3',
+                 'assets/images/project-icons/reader-home.webp'):
         copy_file(source, output, name)
     # The site serves GPL code, and some of it as readable source, so the
     # licence notice has to travel with the artifact.
@@ -402,7 +403,7 @@ def build(source: Path, output: Path):
         'research.html': ('Research — Murray S. Bennett', 'Published and current research in human-AI collaboration, cognitive modelling and decision science, and perception.'),
         'cv.html': ('CV — Murray S. Bennett', 'Curriculum vitae, research experience, publications, teaching, and professional service.'),
         'teaching.html': ('Teaching — Murray S. Bennett', 'Teaching experience and approach in psychology, research methods, and quantitative modelling.'),
-        'tools.html': ('Tools — Murray S. Bennett', 'Free research software built from my work with collaborators: GRIN, the General Recognition Inference Network, for rapid and uncertainty-aware diagnosis of how people perceive complex, interacting stimuli, and KITH, a method that indexes how familiar an AI model is with an input given its training, to help both you and the AI temper trust in its response.'),
+        'tools.html': ('Tools — Murray S. Bennett', 'Free browser tools: GRIN for General Recognition Theory, KITH for AI input familiarity, and Reader for reading your documents a passage at a time with notes kept on your device.'),
         'decision-experiments.html': ('A decision experiment on simulated data — Murray S. Bennett', 'A walkthrough of how I would design and read an experiment on whether a change caused anything, on simulated data, with randomised holdouts, Bayesian uplift estimates, stopping rules and a hierarchical model across groups.'),
         'experiments.html': ('Experiment Demos — Murray S. Bennett', 'Playable versions of the tasks behind the research, each fitting the published model to your own responses.'),
         'experiment-demo-viewer.html': ('Experiment Demo — Murray S. Bennett', 'A playable version of a published experimental task.'),
