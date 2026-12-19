@@ -6,10 +6,11 @@ project: msbensite
 
 ## Now
 
-Reader is live under “Just use it” at `https://murraysbennett.com/tools.html`, deployed from `c81fb7d` on 2026-12-16.
-Build, 106 local regression checks, CI browser checks and deployment passed; public copy, destination and thumbnail bytes were verified over HTTPS.
-This release contains only the Reader listing, image and page metadata. The parked Tools redesign and unrelated walkthrough work remain separate.
-No Reader publication work remains. The demos-prefix/workshops release and rival MLE tutorials retain their existing holds; citation confirmation remains open.
+The decision-experiment walkthrough is merged to `main` and deployed: `/decision-experiments.html`, six scenarios, nine sections, with the counterfactual pass that bounds the strata the uplift cannot separate. Verified at 1280 and 390 in both themes, build 13/13, engine 59/59, infra 5/5, demos 88/88.
+Reader remains live at `/tools.html` from `c81fb7d`; `main` now carries both streams after the `origin/main` integration at `c253e1b`.
+The benchmark walkthrough is **shelved**, parked complete at `df0237d` on `feature/benchmark-walkthrough`. Its generated `analysis/benchmark-irt/data` outputs are untracked on disk; the ten pipeline scripts are committed.
+Uncommitted and not mine: the CV affiliation change in `cv.html` and `index.html`, removing the ended OSU post. That stream is untouched and still open.
+Next: decide whether `/decision-experiments.html` moves into `STANDALONE_WALKTHROUGHS` now that the dict exists on `main`. Holds unchanged on demos-prefix/workshops and the rival MLE tutorials; citation confirmation still open.
 
 ## Streams
 
