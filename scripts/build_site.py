@@ -15,7 +15,8 @@ from markdown_it import MarkdownIt
 
 CORE_PAGES = ('index.html', 'research.html', 'cv.html', 'teaching.html',
               'tools.html', '404.html', 'project-detail.html',
-              'experiments.html', 'experiment-demo-viewer.html')
+              'experiments.html', 'experiment-demo-viewer.html',
+              'decision-experiments.html')
 SCRIPTS = ('components.js', 'dark-mode-toggle.js', 'cv.js', 'orcid-sync.js',
            'dpad.js', 'activate-konami.js',
            'activate-snake.js', 'activate-pong.js', 'burdle-dictionary.js',
@@ -56,6 +57,24 @@ WALKTHROUGH_DATA = ('assets/data/melanoma-agreement.json',
                     'assets/data/iat/R/mrti.R',
                     'assets/data/iat/R/iat.R',
                     'assets/data/iat/inst/weights/grin-cm-1.0.0.json')
+# The decision-experiment walkthrough's modules. It is a core page rather than
+# a /walkthroughs/ one, because that route resolves every entry against
+# data/projects-index.json and this page is a worked example on simulated data
+# rather than a second page for a research project. stats.js and draw.js are
+# imported by the widgets rather than loaded by src, so validate() cannot catch
+# a missing one. tests/decisions-engine.mjs is what holds stats.js honest, and
+# tests/core-pages.cjs fails on the pageerror a missing draw.js would raise.
+DECISION_SCRIPTS = ('decisions/stats.js', 'decisions/draw.js',
+                    'decisions/scenario.js', 'decisions/rail.js',
+                    'decisions/question.js', 'decisions/holdout.js',
+                    'decisions/posterior.js', 'decisions/stopping.js',
+                    'decisions/segments.js', 'decisions/small.js',
+                    'decisions/race.js', 'decisions/process.js',
+                    'decisions/handover.js',
+                    'decisions/strata.js', 'decisions/strata-figure.js')
+# The companion script for that page, served for download so a reader can check
+# every number on it without reading any JavaScript.
+DECISION_CODE = ('assets/code/offer-experiment.R',)
 # The experiment demos. The loader injects a demo script at runtime, so these
 # names never appear in any HTML and validate() cannot catch a missing one —
 # tests/*-demo.cjs is what holds them honest.
@@ -353,6 +372,10 @@ def build(source: Path, output: Path):
         copy_file(source, output, f'js/{name}')
     for name in WALKTHROUGH_SCRIPTS:
         copy_file(source, output, f'js/{name}')
+    for name in DECISION_SCRIPTS:
+        copy_file(source, output, f'js/{name}')
+    for name in DECISION_CODE:
+        copy_file(source, output, name)
     for name in WALKTHROUGH_DATA:
         copy_file(source, output, name)
     for directory in DEMO_IMAGE_DIRS + WALKTHROUGH_IMAGE_DIRS:
@@ -361,7 +384,8 @@ def build(source: Path, output: Path):
             raise FileNotFoundError(f'missing publish input: {directory}/*')
         for path in files:
             copy_file(source, output, f'{directory}/{path.name}')
-    for name in ('css/style.css', 'css/explainer.css', 'data/publications.json',
+    for name in ('css/style.css', 'css/explainer.css', 'css/decisions.css',
+                 'data/publications.json',
                  'assets/documents/MurrayBennettCV.pdf', 'assets/audio/steal.mp3'):
         copy_file(source, output, name)
     # The site serves GPL code, and some of it as readable source, so the
@@ -379,6 +403,7 @@ def build(source: Path, output: Path):
         'cv.html': ('CV — Murray S. Bennett', 'Curriculum vitae, research experience, publications, teaching, and professional service.'),
         'teaching.html': ('Teaching — Murray S. Bennett', 'Teaching experience and approach in psychology, research methods, and quantitative modelling.'),
         'tools.html': ('Tools — Murray S. Bennett', 'Free research software built from my work with collaborators: GRIN, the General Recognition Inference Network, for rapid and uncertainty-aware diagnosis of how people perceive complex, interacting stimuli, and KITH, a method that indexes how familiar an AI model is with an input given its training, to help both you and the AI temper trust in its response.'),
+        'decision-experiments.html': ('A decision experiment on simulated data — Murray S. Bennett', 'A walkthrough of how I would design and read an experiment on whether a change caused anything, on simulated data, with randomised holdouts, Bayesian uplift estimates, stopping rules and a hierarchical model across groups.'),
         'experiments.html': ('Experiment Demos — Murray S. Bennett', 'Playable versions of the tasks behind the research, each fitting the published model to your own responses.'),
         'experiment-demo-viewer.html': ('Experiment Demo — Murray S. Bennett', 'A playable version of a published experimental task.'),
     }
@@ -431,7 +456,7 @@ def build(source: Path, output: Path):
     (output / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         ''.join(f'  <url><loc>{DOMAIN}{path}</loc></url>\n' for path in
                 ['/', '/research.html', '/cv.html', '/teaching.html', '/tools.html',
-                 '/experiments.html'] +
+                 '/experiments.html', '/decision-experiments.html'] +
                 [f'/projects/{item["id"]}.html' for item in index] +
                 [f'/walkthroughs/{pid}.html' for pid in WALKTHROUGH_PAGES]) + '</urlset>\n', encoding='utf-8')
     (output / 'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: ' + DOMAIN + '/sitemap.xml\n', encoding='utf-8')

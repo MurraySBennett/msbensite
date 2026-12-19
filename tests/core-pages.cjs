@@ -69,7 +69,10 @@ test('all published project routes fit desktop and mobile screens', async t => {
   // overflow assertion is the one that matters for the IAT, whose task stage is
   // a fixed-size 2x2 and has to stay inside 390px.
   const routes = publishedIds.map(id => `/projects/${id}.html`)
-    .concat(['/walkthroughs/melanoma-features.html', '/walkthroughs/implicit-attitudes.html']);
+    .concat(['/walkthroughs/melanoma-features.html', '/walkthroughs/implicit-attitudes.html',
+             // A core page rather than a walkthrough, but the same risk profile:
+             // ten ES modules, five canvas widgets and live simulation on timers.
+             '/decision-experiments.html']);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   for (const width of [1280, 390]) {
