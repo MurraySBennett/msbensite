@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A decision experiment on simulated data — Murray S. Bennett</title>
+    <!-- site-metadata -->
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/decisions.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="/js/components.js" defer></script>
+  </head>
+  <body data-page="research">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div id="nav-placeholder"></div>
+
+    <nav class="dx-rail" aria-label="Sections of this page">
+      <ol>
+        <li><a href="#question">The question</a></li>
+        <li><a href="#holdout">The holdout</a></li>
+        <li><a href="#evidence">Evidence as it arrives</a></li>
+        <li><a href="#stopping">Stopping rules</a></li>
+        <li><a href="#segments">Differences between groups</a></li>
+        <li><a href="#small">Small samples</a></li>
+        <li><a href="#process">Response timing</a></li>
+        <li><a href="#handover">The handover</a></li>
+        <li><a href="#counterfactual">Helped and put off</a></li>
+        <li><a href="#close">Code and method</a></li>
+      </ol>
+    </nav>
+
+    <main id="main-content" class="container">
+      <section id="question">
+        <h1>A decision experiment on simulated data</h1>
+
+        <p class="dx-lede">
+          An organisation is about to change something for a lot of people. A
+          letter, a prompt, a confidence score on a screen. Somebody will ask
+          afterwards whether it worked, and the honest answer is harder to get
+          than it looks, because plenty of them would have done the thing
+          anyway. This page walks through one such decision from the first
+          question to the recommendation. Every figure on it is live, so you can
+          push it around and watch what breaks.
+        </p>
+
+        <p>
+          Asking whether showing a reader what a model thinks improves their
+          judgement is the same problem as asking whether a letter improves
+          take-up. Random assignment, a posterior over the difference, an
+          explicit loss and a rule for stopping settle either one. The scenarios
+          below are six versions of that single experiment, and the quantities
+          keep their meaning across all of them even where the field changes the
+          name.
+        </p>
+
+        <p>
+          One word does a lot of work here. The <strong>uplift</strong> is the
+          extra share of people who act <em>because of</em> the change, over and
+          above those who would have acted anyway. It is counted in percentage
+          points, so an uplift of one point means one more person in every
+          hundred. Everything below is about measuring that number honestly and
+          deciding what to do about it.
+        </p>
+
+        <p class="dx-warn">
+          Everything here is simulated. There is no real organisation, no real
+          customer and no real response rate on this page. The numbers come from
+          a model I wrote, and you set its assumptions with the sliders. I have
+          not run an experiment like this for a reading service, a bank, an
+          insurer or an agency, and nothing below should be read as a result. It
+          is how I would approach the problem, using the methods I use in my
+          research.
+        </p>
+
+        <div id="dx-switch-mount" class="dx-switch-mount"></div>
+
+        <div class="dx-card">
+          <h2 class="dx-card-title" data-term="organisation">A dermoscopy reading service</h2>
+          <p class="dx-card-summary" data-term="summary"></p>
+          <dl class="dx-card-facts">
+            <div>
+              <dt>The change being tested</dt>
+              <dd data-term="change"></dd>
+            </div>
+            <div>
+              <dt>What counts as a response</dt>
+              <dd data-term="action"></dd>
+            </div>
+            <div>
+              <dt>What it costs, each</dt>
+              <dd><strong data-term="cost"></strong>, <span data-term="cost-note"></span></dd>
+            </div>
+            <div>
+              <dt>What one response is worth</dt>
+              <dd><strong data-term="value"></strong>, <span data-term="value-note"></span></dd>
+            </div>
+            <div>
+              <dt data-term="unit-label">Readings in the queue</dt>
+              <dd><strong data-term="eligible"></strong></dd>
+            </div>
+            <div>
+              <dt>Assumed baseline</dt>
+              <dd><strong data-term="baseline"></strong>, <span data-term="baseline-note"></span></dd>
+            </div>
+          </dl>
+        </div>
+
+        <h2>Four kinds of case</h2>
+
+        <p>
+          Every <span data-term="person">reading</span> has two possible
+          futures, one with the <span data-term="change-noun">advice</span> and
+          one without. Putting those two futures side by side splits them into
+          four groups, and the whole problem sits in the fact that you only ever
+          get to see one future each.
+        </p>
+
+        <ul class="dx-list">
+          <li>
+            <strong>Already going.</strong> They respond either way. Making the
+            change for them costs money and changes nothing.
+          </li>
+          <li>
+            <strong>Never going.</strong> They respond neither way. Same story.
+          </li>
+          <li>
+            <strong>Persuadable.</strong> They respond only if the change
+            reaches them. These are the only ones it actually helps.
+          </li>
+          <li>
+            <strong>Put off.</strong> They would have responded, and the change
+            stops them. A reminder that arrives at the wrong moment does this,
+            and so does a model that is confidently wrong and talks a reader out
+            of a call they had right. That second one is called over-reliance,
+            and it is why a confidence signal has to be tested rather than
+            assumed.
+          </li>
+        </ul>
+
+        <p>
+          The true uplift is the share who are persuadable minus the share who
+          are put off. Drag the sliders to set those shares and the grid
+          rearranges itself. The two columns on the right are what you would
+          actually observe, and the numbers underneath are what a report would
+          say.
+        </p>
+
+        <div id="dx-question-mount" class="dx-figure"></div>
+
+        <p>
+          Two things show up as soon as you move the targeting control. Aiming
+          the change at the people most likely to respond produces an impressive
+          response rate and tells you nothing, because those people were in the
+          already-going group. Randomising who gets it produces a worse-looking
+          response rate and an honest number, because the two groups then differ
+          only in whether the change reached them.
+        </p>
+
+        <p>
+          Holding people back is what buys the comparison. Without a group
+          chosen the same way and treated differently, no quantity in the data
+          answers the question that was asked, however much data there is.
+        </p>
+      </section>
+
+      <section id="holdout">
+        <h2>The holdout</h2>
+
+        <p class="dx-lede">
+          A holdout is a group picked at random and deliberately left alone.
+          They are the comparison. Deciding how big it should be is a trade
+          between two things that both cost money, and it is worth being plain
+          about both.
+        </p>
+
+        <p>
+          Learning costs revenue. Every <span data-term="person">reading</span>
+          you hold back would have had the
+          <span data-term="change-noun">advice</span> and may well have
+          responded to it. If the change works, the holdout is a group you chose
+          to let miss out, and that is a real cost to them as well as to the
+          organisation.
+        </p>
+
+        <p>
+          Not learning also costs revenue, and usually more. A small holdout
+          gives a vague answer, and a vague answer gets settled by whoever is
+          most confident in the room, not by the data. The next decision
+          then rests on nothing, and so does the one after that.
+        </p>
+
+        <p class="dx-formula">
+          <span>power&nbsp;=&nbsp;&Phi;</span>
+          <span class="dx-frac">
+            <span>|&tau;| &minus; z<sub>1&minus;&alpha;/2</sub> &middot; se<sub>0</sub></span>
+            <span>se<sub>1</sub></span>
+          </span>
+        </p>
+        <p class="dx-formula-read">
+          Plain reading: how far the true uplift sits past the wobble you would
+          expect from splitting people at random, measured in units of that
+          wobble.
+        </p>
+
+        <p>
+          The standard errors are the ordinary ones for a difference in two
+          proportions. Both of them carry a <span class="dx-mono">1/n<sub>0</sub> + 1/n<sub>1</sub></span>,
+          which is why the shape below is what it is. For a fixed number of
+          people in total, the test is sharpest when the two groups are the same
+          size, and the penalty for an uneven split is mild down to about a third
+          and then bites hard.
+        </p>
+
+        <div id="dx-holdout-mount" class="dx-figure"></div>
+
+        <p class="dx-source">
+          The line is the formula above. The dots are simulated experiments at
+          the design you have set, each one drawn from the true rates and tested
+          at the 5% level. They agree because they are two descriptions of the
+          same thing, and a disagreement would mean one of them is wrong.
+        </p>
+
+        <p>
+          The practical reading is that a holdout of a third or so buys nearly
+          all the precision a half would, at two thirds of the forgone revenue.
+          Below about a tenth the experiment stops being able to answer the
+          question, and the money saved has bought nothing.
+        </p>
+      </section>
+
+      <section id="evidence">
+        <h2>Evidence as it arrives</h2>
+
+        <p class="dx-lede">
+          Results do not land all at once. They trickle in over weeks, and
+          somebody will want to know where things stand before they stop. A
+          Bayesian treatment suits that. It keeps a full description of what is
+          still possible at every point, where a significance test gives one
+          verdict that is only valid once.
+        </p>
+
+        <p>
+          Both groups are counts out of a total, so each one gets a Beta
+          posterior and the arithmetic is exact.
+        </p>
+
+        <p class="dx-formula">
+          <span>p&nbsp;|&nbsp;data&nbsp;~&nbsp;Beta(1&nbsp;+&nbsp;s,&nbsp;1&nbsp;+&nbsp;n&nbsp;&minus;&nbsp;s)</span>
+        </p>
+        <p class="dx-formula-read">
+          Plain reading: start from knowing nothing, then add the responses and
+          the non-responses you actually saw.
+        </p>
+
+        <p>
+          The thing being decided is not either rate on its own. It is the
+          difference between them, and the difference of two Beta distributions
+          is their convolution. The curve below is that convolution computed
+          exactly rather than sampled, which is why it moves smoothly as results
+          arrive instead of shimmering.
+        </p>
+
+        <h3>The break-even uplift</h3>
+
+        <p>
+          Whether the change beats doing nothing is the wrong question,
+          because making the change is not free. It has to lift the response rate
+          by enough to cover what it costs across everybody, including everybody
+          who was going to respond anyway.
+        </p>
+
+        <p class="dx-formula">
+          <span>t*&nbsp;=</span>
+          <span class="dx-frac">
+            <span>cost of one message</span>
+            <span>value of one response</span>
+          </span>
+          <span>&nbsp;=&nbsp;<span data-term="break-even">0.19 points</span></span>
+        </p>
+        <p class="dx-formula-read">
+          Plain reading: divide what it costs to send by what a response is
+          worth, and that is the extra response rate the change has to buy
+          before it pays for itself.
+        </p>
+
+        <p>
+          Switch between the six scenarios and watch that number move. The
+          agency's letter is cheap against what a rebate is worth, so almost any
+          real uplift pays for it. The supplement at the producer group has to
+          clear two and a half points before it is worth giving, because a lamb
+          is worth far less than a rebate and every ewe has to be handled.
+        </p>
+
+        <p>
+          The reading service lands between them at about one and two thirds of
+          a point. Its advice costs reader seconds on every image and saves a
+          second read only on the images it turns around, which is where that
+          number comes from.
+        </p>
+
+        <p>
+          The survey is the one worth sitting with, because nothing is paid out
+          per respondent there at all and because it is the scenario that
+          cannot pay. The volunteers are unpaid and the panel is weekly, so a
+          longer question does not cost money and does not cost one response.
+          It costs the people it drives off, and a volunteer who stops
+          answering takes every report they would have given for the rest of
+          the year with them. Priced that way, break-even lands near eighteen
+          points against a baseline of 74%, which would mean lifting usable
+          reports to 92%. No rewording does that, and the honest recommendation
+          is to leave the question alone.
+        </p>
+
+        <p>
+          That is worth more than the four scenarios where the answer is yes.
+          A break-even that returns a clear no is the number doing its job, and
+          it only returns one once the cost is the one the organisation
+          actually bears.
+        </p>
+
+        <div id="dx-posterior-mount" class="dx-figure"></div>
+
+        <h3>Expected loss</h3>
+
+        <p>
+          A probability is not yet a recommendation. Two decisions can both sit
+          at a 90% chance of being right and be nothing alike, because what it
+          costs to be wrong differs. Expected loss puts both on the same scale.
+        </p>
+
+        <p class="dx-formula">
+          <span>loss(roll out)&nbsp;=&nbsp;V&nbsp;&middot;&nbsp;E[max(0,&nbsp;t*&nbsp;&minus;&nbsp;&delta;)]</span>
+        </p>
+        <p class="dx-formula-read">
+          Plain reading: if you make the change everywhere and the uplift turns
+          out not to cover what it costs, this is how far short it falls,
+          averaged over every uplift the data still allows, priced at what a
+          response is worth.
+        </p>
+
+        <p>
+          Holding is the mirror image, averaging over the uplifts that would have
+          paid. The two figures are what I would put in front of somebody who has
+          to sign, because they are in dollars and they answer the question that
+          was actually asked, which is what happens if we get this wrong.
+        </p>
+      </section>
+
+      <section id="stopping">
+        <h2>Stopping rules</h2>
+
+        <p class="dx-lede">
+          The most common way to ruin an experiment is to keep looking at it.
+          Every look is another chance to cross the line by luck, and a test
+          built for one look does not survive twenty of them.
+        </p>
+
+        <p>
+          The figure below runs experiments where the true uplift is exactly
+          zero. Nothing is there to find. The only thing varying is how many
+          times the analyst checks the results along the way. The test is
+          one-sided at the 5% level, because the decision is one-sided and
+          nobody rolls an offer out on the strength of it having done
+          significantly worse than nothing.
+        </p>
+
+        <div id="dx-stopping-mount" class="dx-figure"></div>
+
+        <p class="dx-source">
+          Both rules are simulated live under a true uplift of zero, at the
+          scenario's own baseline and prices, and both see the same arriving
+          results. The loss rule stops when the loss from rolling out falls
+          under the threshold you set.
+        </p>
+
+        <p>
+          Checked once, the test holds the 5% it advertises. Checked five times
+          it calls a change that does nothing a winner about 14% of the time,
+          and by twenty looks about 19%. The level on the box was never a
+          property of the test on its own. It was a property of the test run
+          once, and the schedule is part of the method.
+        </p>
+
+        <h3>The loss rule’s own error rate</h3>
+
+        <p>
+          Stopping when the expected loss falls under a threshold is a rule with
+          its own error rate, and that rate climbs with every look as well.
+          Where it sits depends on where you put the threshold. At the ten
+          thousand dollar default it runs a little under the p-value rule at
+          every schedule, and dragging the threshold up sends it over.
+        </p>
+
+        <p>
+          What the loss rule does buy is different and still worth having. It
+          stops on a quantity a decision-maker can read, measured in dollars
+          where a p-value is measured in tail probabilities, and it will stop
+          early when the
+          answer is obvious and keep going when it is not. A fixed sample cannot
+          do either. The way to use it is to fix the threshold and the look
+          schedule before any data arrives, then simulate the rule's error rate
+          at that schedule and write the number down. The figure above is that
+          simulation, and it is only informative about a schedule fixed in
+          advance.
+        </p>
+      </section>
+
+      <section id="segments">
+        <h2>Differences between groups</h2>
+
+        <p class="dx-lede">
+          One average uplift is rarely the end of it. The next question is always
+          whether it worked better for some people than others, and the usual way
+          of answering produces confident nonsense.
+        </p>
+
+        <p>
+          Split the list by one feature, fit each group on its own, and the
+          groups with the fewest people will show the largest effects in both
+          directions. That is not a finding about those people. It is what
+          happens when you take the maximum of a set of noisy numbers, and the
+          smallest groups are the noisiest.
+        </p>
+
+        <p>
+          A hierarchical model fixes it by letting the groups inform each other.
+          Each group's true uplift is treated as a draw from a common
+          distribution, and the spread of that distribution is estimated from the
+          data instead of assumed.
+        </p>
+
+        <p class="dx-formula">
+          <span>d<sub>j</sub>&nbsp;~&nbsp;Normal(&mu;,&nbsp;&tau;<sup>2</sup>&nbsp;+&nbsp;s<sub>j</sub><sup>2</sup>)</span>
+        </p>
+        <p class="dx-formula-read">
+          Plain reading: groups are allowed to differ, but a group with little
+          data is told to look like the others until it has earned the right not
+          to.
+        </p>
+
+        <p>
+          The amount each group borrows is not a judgement call. It falls out of
+          how much data that group has against how different the groups turn out
+          to be.
+        </p>
+
+        <p class="dx-formula">
+          <span>weight on a group's own number&nbsp;=</span>
+          <span class="dx-frac">
+            <span>1&nbsp;/&nbsp;s<sub>j</sub><sup>2</sup></span>
+            <span>1&nbsp;/&nbsp;s<sub>j</sub><sup>2</sup>&nbsp;+&nbsp;1&nbsp;/&nbsp;&tau;<sup>2</sup></span>
+          </span>
+        </p>
+        <p class="dx-formula-read">
+          Plain reading: a group with plenty of data keeps its own answer, and a
+          group with little borrows most of its answer from the others.
+        </p>
+
+        <p>
+          What the groups are depends on the scenario. For the bank they are
+          customer segments. For the reading service they are bands of how
+          familiar an image is to the model, which is a quantity the model can
+          report alongside its call, and which sorts the queue into groups that
+          really do differ in how well the model performs. That makes it the
+          obvious place to look for a difference in how much its advice is
+          worth.
+        </p>
+
+        <div id="dx-segments-mount" class="dx-figure"></div>
+
+        <p class="dx-source">
+          Six groups, simulated from a common distribution whose spread you set.
+          The hollow markers fit each group alone. The solid markers share
+          strength across them. The crosses are the truth each group was
+          generated from, which is the thing neither method gets to see.
+        </p>
+
+        <p>
+          Turn the spread down and the two methods separate sharply, because
+          there is nothing real to find and only one of them says so. Turn it up
+          and they converge, because the groups genuinely differ and the data can
+          see it. The model does not need to be told which of those worlds it is
+          in, which is the reason to use it instead of choosing between pooling
+          everything and pooling nothing.
+        </p>
+
+        <p>
+          This is the same model I fit to participants. A reader who judged
+          forty images and a customer segment that received four hundred letters
+          are one object to it, which is a random effect with a variance of its
+          own, and the reason to fit it is the same in both.
+        </p>
+
+        <p>
+          The spread between groups is estimated from the data here. When there
+          are only a few groups that spread is itself poorly known, and the
+          script linked below carries the version that accounts for it.
+        </p>
+      </section>
+
+      <section id="small">
+        <h2>Small samples</h2>
+
+        <p class="dx-lede">
+          Everything so far has assumed tens of thousands of people. Plenty of
+          organisations do not have that, and neither does one farm or a study
+          with twenty-four readers in it. A small test leaves a small effect
+          unresolved, which never was what the decision rested on.
+        </p>
+
+        <p>
+          The figure below draws the smallest uplift a design could reliably
+          catch against how many units it covers, with the break-even line across it. Anywhere the curve sits
+          above that line there is a band of uplifts that would pay for
+          themselves and that the test would miss.
+        </p>
+
+        <div id="dx-small-mount" class="dx-figure"></div>
+
+        <p class="dx-source">
+          Reliably means four times in five, at the usual 5% level. Groups are
+          taken to be about 400 units with a correlation of 0.01 between members
+          of the same one, which is the ordinary range for a mob, a branch or a
+          postcode. Pooling sites and running more rounds are both treated as
+          adding independent units, which flatters them a little: in practice
+          sites differ, and the hierarchical model above is how you handle that.
+        </p>
+
+        <h3>Four things that move the line</h3>
+
+        <p>
+          Each of these lowers the smallest effect the design can catch, and the
+          first is worth more than the other three together.
+        </p>
+
+        <ul class="dx-list">
+          <li>
+            <strong>Split inside each group, not between them.</strong> Treating
+            one mob and leaving another compares two mobs, not two thousand
+            animals, and the comparison carries every way those mobs already
+            differed. Splitting within each one is the single largest gain on
+            this page, and it costs nothing but organisation. Experimental
+            psychology has done this for more than a century and calls it
+            within-subject design. Twenty-four readers judging forty images each
+            gives nine hundred and sixty readings, and whether that behaves like
+            nine hundred and sixty or like twenty-four turns on whether every
+            reader saw both conditions.
+          </li>
+          <li>
+            <strong>Run it again.</strong> Evidence accumulates across rounds.
+            This is where a stopping rule earns its keep, since you are
+            explicitly deciding whether another round is worth its cost.
+          </li>
+          <li>
+            <strong>Pool with others.</strong> Eleven farms asking the same
+            question have eleven times the data, and a hierarchical model is
+            exactly the tool for combining them without pretending they are
+            identical.
+          </li>
+          <li>
+            <strong>A bigger question.</strong> A small test leaves "does
+            this just pay" unresolved, and still shows you a clear winner. Those are different questions and only one of them is
+            answerable at your size, so it is worth knowing which you are asking
+            before you start.
+          </li>
+        </ul>
+
+        <p>
+          A richer measure is the obvious next idea and it needs care. Counting
+          foetuses, instead of recording pregnant or not, is more information
+          about the ewe, and for a question about conception it is worse:
+          litter size varies for reasons that have nothing to do with the
+          supplement, and that variation lands in the comparison as noise. A
+          richer measure earns its place when the effect you care about shows
+          up in it, and costs you precision when it does not.
+        </p>
+
+        <h3>Decisions without significance</h3>
+
+        <p>
+          A test that cannot reach significance has still produced a decision,
+          because the decision was never significance.
+          It was whether the expected loss of going ahead is smaller than the
+          expected loss of holding, and that comparison works at any sample size
+          because it uses the whole posterior instead of testing whether it
+          clears a line.
+        </p>
+
+        <p>
+          The panel under the figure runs one trial at the design you have set
+          and reads it both ways. The significance test usually says nothing. The
+          loss figures usually still say something, and they are honest about
+          how little is known.
+        </p>
+
+        <p>
+          The interval stays wide, the chance of being wrong stays high, and the
+          recommendation says both. It avoids the failure that costs
+          organisations real money, which is reading "not significant" as "no
+          effect" and quietly defaulting to whatever was happening before.
+        </p>
+      </section>
+
+      <section id="process">
+        <h2>Response timing</h2>
+
+        <p class="dx-lede">
+          Every section so far has treated a response as a coin landing one way
+          or the other. That throws away when it landed, and when turns out to
+          hold the answer to a question the rest of the page cannot touch.
+        </p>
+
+        <p>
+          You ran the offer, watched for eight weeks, and about 13% responded. Somebody wants to know what leaving it open another
+          month would be worth. Nothing measured so far bears on it, and the
+          reason is not that the sample was too small.
+        </p>
+
+        <p>
+          Picture two groups of people, both of which give you about 13% at
+          eight weeks. In the first, people decide quickly and the ones who were
+          never going to respond have already stopped thinking about it. In the
+          second, people are slow, and when you stopped watching a good number
+          were still making up their minds. Leaving the offer open buys nothing
+          in the first and a great deal in the second. The response rate is
+          identical in both, so no amount of extra sample separates them.
+        </p>
+
+        <p>
+          What separates them is the shape of the arrivals. Treat each person as
+          doing two things at once: moving towards responding, at some rate, and
+          drifting out of consideration, at another. Whichever happens first is
+          what you see, and only if it happens before you stop watching.
+        </p>
+
+        <p class="dx-formula">
+          <span>P(responds by&nbsp;T)&nbsp;=</span>
+          <span class="dx-frac">
+            <span>&lambda;</span>
+            <span>&lambda;&nbsp;+&nbsp;&mu;</span>
+          </span>
+          <span>&nbsp;&times;&nbsp;(1&nbsp;&minus;&nbsp;e<sup>&minus;(&lambda;+&mu;)T</sup>)</span>
+        </p>
+        <p class="dx-formula-read">
+          Plain reading: of everyone who ever stops sitting on the fence, a share
+          comes down on your side and the rest wander off. The remainder of the
+          formula is how many have got off the fence at all by the time you stop
+          watching.
+        </p>
+
+        <p>
+          Those two rates are what the clock tells you and the coin flip does
+          not. Drag the wait below and watch the response rate at the window stay
+          exactly where it is while the answer about a longer window moves by
+          several points.
+        </p>
+
+        <div id="dx-process-mount" class="dx-figure"></div>
+
+        <p class="dx-source">
+          Simulated from the rates you set, then fitted back from the simulated
+          arrivals alone. The fit never sees the truth and never sees past the
+          week you stopped watching. The reminder is an arbitrary lift in the
+          rate of responding, there to be a change the model could not have
+          known about.
+        </p>
+
+        <h3>A saved experiment</h3>
+
+        <p>
+          The other way to learn whether a longer window pays is to run one and
+          find out, which costs a season and a campaign. This answers it from
+          data you already have, which is worth more to an operation that cannot
+          afford many experiments, for the reasons the last section gave.
+        </p>
+
+        <p>
+          It also says something a single uplift number cannot. Two offers can
+          lift the response rate by the same amount, one by being more
+          appealing and one by holding attention longer. Those are different
+          mechanisms and they extrapolate differently to the next thing you try.
+        </p>
+
+        <h3>Limits of the extrapolation</h3>
+
+        <p>
+          Tick the reminder box. The model predicts the longer window on the
+          assumption that nothing else changes, so a reminder that lifts the rate
+          of responding is invisible to it, and the prediction falls short while
+          looking exactly as confident as before. Extrapolation is always
+          extrapolation inside a model's assumptions. The useful discipline is
+          to be explicit about which assumption each prediction rests on, then
+          check the ones that would cost you most to have wrong.
+        </p>
+      </section>
+
+      <section id="handover">
+        <h2>The handover</h2>
+
+        <p class="dx-lede">
+          This is the part that gets read. Most of the work above never reaches
+          the person who has to sign, and it should not have to. What they need
+          is the recommendation, how sure it is, and what it costs if it is
+          wrong.
+        </p>
+
+        <div id="dx-handover-mount" class="dx-figure"></div>
+
+        <p>
+          The panel reports the interval and what being wrong in each direction
+          costs, because that is what the decision turns on, and the two
+          directions differ by a lot.
+        </p>
+
+        <p>
+          The recommendation moves as you change the experiment. A
+          decision-maker who can watch it move when the assumptions move is in a
+          better position than one handed a conclusion.
+        </p>
+      </section>
+
+      <section id="counterfactual">
+        <h2>Helped and put off</h2>
+
+        <p class="dx-lede">
+          Everything above answers one question: does the change pay, on
+          average, across everybody. The same data answer a second question
+          badly, and it is worth knowing how badly, because it is the question
+          somebody asks the moment the first one is settled. Who did it help,
+          and who did it hurt?
+        </p>
+
+        <p>
+          Section 1 split the <span data-term="people">readings</span> into four
+          kinds and let you set the shares. The experiment cannot do that. It
+          sees one future per case, so it recovers the share helped minus the
+          share put off, and neither of those two numbers on its own. An uplift
+          of two points is what you get from helping two in a hundred and
+          hurting none. It is also what you get from helping twenty and hurting
+          eighteen.
+        </p>
+
+        <h3>The range the data allow</h3>
+
+        <p>
+          Those two readings are not equally likely, but they are equally
+          consistent, and the experiment has nothing to say between them. What
+          it does pin is a range. The share helped can be no smaller than the
+          uplift, because the share put off cannot be negative, and no larger
+          than the share who would not have responded anyway, because there is
+          nobody else left to persuade.
+        </p>
+
+        <p class="dx-formula">
+          <span>max(0,&nbsp;&delta;)&nbsp;&le;&nbsp;helped&nbsp;&le;&nbsp;min(p<sub>1</sub>,&nbsp;1&nbsp;&minus;&nbsp;p<sub>0</sub>)</span>
+        </p>
+        <p class="dx-formula-read">
+          Plain reading: the change helped at least as many as the uplift says,
+          and at most everybody who had room to be helped.
+        </p>
+
+        <div id="dx-strata-mount" class="dx-figure"></div>
+
+        <p class="dx-source">
+          Both bars are drawn from the scenario's own baseline and the uplift
+          you set. The shaded band is the range the two rates allow. The middle
+          slider moves within that band and nothing else on the figure objects.
+          The gap between the bars is fixed by the data. Their height is not.
+        </p>
+
+        <h3>Where the prior stays</h3>
+
+        <p>
+          Running the experiment longer sharpens both ends of that range and
+          never closes the distance between them. The two response rates are
+          learnable and the quantity inside is not, so the posterior converges
+          to a region rather than to a number. That is the part worth sitting
+          with. In every other section on this page, more data eventually
+          settles the question and the prior stops mattering. Here it never
+          does, however long you run.
+        </p>
+
+        <p>
+          The slider is therefore not a convenience. It is an assumption, and
+          setting it to zero is the strongest one available: that the change
+          never put anybody off at all. That single assumption pins the strata
+          to a point, which is why it is so often made quietly. In this
+          scenario it says an AI suggestion never talks a reader out of a call
+          they had right, and the whole literature on over-reliance exists
+          because it does.
+        </p>
+
+        <h3>What it costs to not know</h3>
+
+        <p>
+          None of this would matter if being put off and being helped were worth
+          the same. They cancel, the uplift is sufficient, and the page's
+          existing rule is correct. The third slider prices them apart.
+        </p>
+
+        <p class="dx-formula">
+          <span>value per <span data-term="person">reading</span>&nbsp;=&nbsp;V&nbsp;&middot;&nbsp;(helped&nbsp;&minus;&nbsp;&kappa;&nbsp;&middot;&nbsp;put&nbsp;off)&nbsp;&minus;&nbsp;c</span>
+        </p>
+        <p class="dx-formula-read">
+          Plain reading: count what you gained, subtract what you broke at
+          whatever rate breaking something costs you, then take off what the
+          change cost to make.
+        </p>
+
+        <p>
+          Set that rate to one and the arithmetic collapses into
+          <span class="dx-mono">&delta;&nbsp;&gt;&nbsp;t*</span>, which is the
+          rule sections 3 to 6 have been using all along. The figure says so
+          when you get there. Push it above one and the two shares stop
+          cancelling, and because the share put off rises in step with the share
+          helped, a change that reached more people can be worth less.
+        </p>
+
+        <p>
+          At the reading service's prices, with a case put off costing twice a
+          case helped, the recommendation turns over at a helped share of
+          2.4%, and the range the data allow runs to 20%. Almost every
+          position the experiment permits says hold, a sliver says roll out, and
+          the experiment does not choose. No sample size changes that, because
+          the thing the sample would have to resolve is not a thing the sample
+          sees.
+        </p>
+
+        <h3>What narrows it</h3>
+
+        <p>
+          Three things do, and the third is the one this site is mostly about.
+        </p>
+
+        <ul class="dx-list">
+          <li>
+            <strong>Split by something you measured.</strong> The bounds apply
+            within each group as well as overall, and groups where the change
+            could only have helped are narrower. This buys less than it looks
+            like, because the groups that matter are the ones you did not think
+            to record.
+          </li>
+          <li>
+            <strong>Measure more than whether they acted.</strong> A confidence
+            rating or a response time is another constraint on the same joint
+            distribution, which is why section 7's clock does work the coin flip
+            cannot.
+          </li>
+          <li>
+            <strong>Observe both futures in the same case.</strong> Ask for a
+            judgement, then show the advice, then ask again. You have the same
+            reader on the same image with and without, so the strata are counted
+            rather than bounded. It is not free, because a reader who has
+            committed to an answer is not quite the reader who never did, but
+            that is a much smaller assumption than the one the slider is
+            holding. This is the within-subject design from the small-samples
+            section, and it is the reason a study of twenty-four readers can
+            answer a question a trial of twenty-six thousand
+            <span data-term="people">readings</span> cannot.
+          </li>
+        </ul>
+      </section>
+
+      <section id="close">
+        <h2>Code and method</h2>
+
+        <div class="dx-close-links">
+          <a class="button" href="/assets/code/offer-experiment.R" download>
+            Download the R script
+          </a>
+          <a class="button" href="/research.html">Back to research</a>
+        </div>
+
+        <p>
+          The script reproduces every number on this page. Parts one to five use
+          base R and need nothing installed. Part six fits the hierarchical
+          model in Stan through brms. The two implementations agree to ten
+          decimal places on the posterior, the credible interval, both expected
+          losses and the shrunk group estimates.
+        </p>
+
+        <div class="dx-close-grid">
+          <div class="dx-close-card">
+            <h3>Methods</h3>
+            <p>
+              Randomised assignment with a holdout. Simulation-based power
+              analysis. Conjugate Beta posteriors with the uplift density by
+              numerical convolution. Decisions by expected loss against a
+              break-even threshold. A normal-normal hierarchical model fitted by
+              maximum marginal likelihood on this page, and a Bayesian hierarchical
+              logistic model in Stan in the script.
+            </p>
+          </div>
+          <div class="dx-close-card">
+            <h3>Background</h3>
+            <p>
+              Randomised experiments and Bayesian hierarchical models are what I
+              use in my research on perception and decision-making, where the
+              same problems turn up with different names. Participants vary the
+              way customer groups vary. Deciding when a study has run long enough
+              is the same problem as deciding when a test has. Fitting each
+              condition alone and getting nonsense from the small ones is a thing
+              I have done and had to fix.
+            </p>
+          </div>
+          <div class="dx-close-card">
+            <h3>Tools</h3>
+            <p>
+              The page is plain HTML, CSS and JavaScript with no framework and no
+              charting library. The companion script is R, with brms and Stan for
+              the hierarchical fit.
+              The maths has its own test suite, because a page that asks somebody
+              to act on a number should be able to show its working.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script type="module" src="/js/decisions/scenario.js"></script>
+    <script type="module" src="/js/decisions/rail.js"></script>
+    <script type="module" src="/js/decisions/question.js"></script>
+    <script type="module" src="/js/decisions/holdout.js"></script>
+    <script type="module" src="/js/decisions/posterior.js"></script>
+    <script type="module" src="/js/decisions/stopping.js"></script>
+    <script type="module" src="/js/decisions/segments.js"></script>
+    <script type="module" src="/js/decisions/small.js"></script>
+    <script type="module" src="/js/decisions/process.js"></script>
+    <script type="module" src="/js/decisions/handover.js"></script>
+    <script type="module" src="/js/decisions/strata-figure.js"></script>
+  </body>
+</html>

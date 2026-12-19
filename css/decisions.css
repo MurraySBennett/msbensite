@@ -1,0 +1,652 @@
+/* ============================================================
+   DECISION EXPERIMENT WALKTHROUGH — decision-experiments.html
+   Scoped to .dx-* so nothing here reaches other pages.
+
+   Colours come from custom properties declared three times: once for
+   light, once for the site's manual dark toggle (body.dark-mode), and
+   once for the OS preference with body:not(.light-mode). The site fires
+   dark from both, so a widget missing the third copy keeps its light
+   palette on a dark page. Canvas cannot read a CSS variable it does not
+   use, so each figure reads these off getComputedStyle(document.body)
+   at draw time and carries a literal fallback.
+   ============================================================ */
+
+body {
+  --dx-ink: #2b2b3a;
+  --dx-ink-soft: #5c5c70;
+  --dx-rule: #d8d4ee;
+  --dx-panel: #f7f6fd;
+  --dx-panel-deep: #efedfa;
+  --dx-treated: #6a5acd;
+  --dx-treated-soft: #b9b0ec;
+  --dx-control: #1f7a6e;
+  --dx-control-soft: #8fc9c1;
+  --dx-truth: #6b6878;
+  --dx-good: #2f7d32;
+  --dx-warn: #c05621;
+  --dx-grid: #e4e1f4;
+  --dx-on-accent: #fff;
+}
+
+body.dark-mode {
+  --dx-ink: #e6e1ff;
+  --dx-ink-soft: #b3abdc;
+  --dx-rule: #3d3470;
+  --dx-panel: #211a3d;
+  --dx-panel-deep: #191331;
+  --dx-treated: #b9aaff;
+  --dx-treated-soft: #6a5acd;
+  --dx-control: #5ecfbf;
+  --dx-control-soft: #2f7d72;
+  --dx-truth: #9d96c8;
+  --dx-good: #7cc47f;
+  --dx-warn: #f0a265;
+  --dx-grid: #322a5c;
+  --dx-on-accent: #16112b;
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.light-mode) {
+    --dx-ink: #e6e1ff;
+    --dx-ink-soft: #b3abdc;
+    --dx-rule: #3d3470;
+    --dx-panel: #211a3d;
+    --dx-panel-deep: #191331;
+    --dx-treated: #b9aaff;
+    --dx-treated-soft: #6a5acd;
+    --dx-control: #5ecfbf;
+    --dx-control-soft: #2f7d72;
+    --dx-truth: #9d96c8;
+    --dx-good: #7cc47f;
+    --dx-warn: #f0a265;
+    --dx-grid: #322a5c;
+    --dx-on-accent: #16112b;
+  }
+}
+
+/* ─── Page furniture ──────────────────────────────────────────────────────── */
+
+.dx-rail {
+  position: sticky;
+  top: 72px;
+  z-index: 900;
+  background-color: var(--dx-panel);
+  border-bottom: 1px solid var(--dx-rule);
+  box-shadow: 0 0.15rem 0.4rem rgba(0, 0, 0, 0.07);
+}
+
+.dx-rail ol {
+  display: flex;
+  justify-content: center;
+  gap: 0.15rem;
+  list-style: none;
+  margin: 0 auto;
+  padding: 0.25rem 0.75rem;
+  max-width: 75rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.dx-rail ol::-webkit-scrollbar {
+  display: none;
+}
+
+.dx-rail a {
+  display: block;
+  font-family: "Inter", sans-serif;
+  font-size: 0.72rem;
+  line-height: 1.5;
+  padding: 0.35rem 0.6rem;
+  border-bottom: 2px solid transparent;
+  color: var(--dx-ink-soft);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.dx-rail a:hover {
+  color: var(--dx-treated);
+}
+
+.dx-rail a.is-here {
+  border-bottom-color: var(--dx-treated);
+  color: var(--dx-treated);
+  font-weight: 700;
+}
+
+.dx-rail a:focus-visible {
+  outline: 2px solid var(--dx-treated);
+  outline-offset: -2px;
+}
+
+#main-content section {
+  margin-bottom: 2.6rem;
+}
+
+/*
+ * The site styles h1 and h2 but leaves h3 at the browser default inside a
+ * section, which rendered the sub-headings here at body size and made them read
+ * as stray sentences rather than headings.
+ */
+#main-content section h3 {
+  font-size: 1.08rem;
+  line-height: 1.4;
+  margin: 1.8rem 0 0.5rem 0;
+  color: var(--dx-ink);
+}
+
+#main-content .dx-close-card h3,
+#main-content .dx-handover h3 {
+  margin-top: 0;
+}
+
+.dx-lede {
+  font-size: 1.04rem;
+  line-height: 1.7;
+  color: var(--dx-ink);
+}
+
+.dx-mono {
+  font-family: ui-monospace, "SFMono-Regular", "Consolas", monospace;
+  font-size: 0.92em;
+}
+
+/* The simulated-data notice. Deliberately not subtle. */
+.dx-warn {
+  border-left: 0.25rem solid var(--dx-warn);
+  background-color: var(--dx-panel);
+  padding: 0.85rem 1rem;
+  margin: 1.2rem 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  border-radius: 0 0.35rem 0.35rem 0;
+}
+
+.dx-list {
+  margin: 0.8rem 0 1.1rem 0;
+  padding-left: 1.1rem;
+  line-height: 1.7;
+}
+
+.dx-list li {
+  margin-bottom: 0.45rem;
+}
+
+.dx-source {
+  font-size: 0.74rem;
+  line-height: 1.6;
+  color: var(--dx-ink-soft);
+  margin: 0.4rem 0 1.2rem 0;
+}
+
+/* ─── The scenario switcher and card ──────────────────────────────────────── */
+
+.dx-switch-mount {
+  margin: 1.4rem 0 0.8rem 0;
+}
+
+.dx-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.dx-switch button {
+  font-family: "Inter", sans-serif;
+  font-size: 0.8rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--dx-rule);
+  border-radius: 1.2rem;
+  background-color: transparent;
+  color: var(--dx-ink-soft);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.dx-switch button:hover {
+  border-color: var(--dx-treated);
+  color: var(--dx-treated);
+}
+
+.dx-switch button[aria-pressed="true"] {
+  background-color: var(--dx-treated);
+  border-color: var(--dx-treated);
+  color: var(--dx-on-accent);
+  font-weight: 700;
+}
+
+.dx-switch-note {
+  font-size: 0.74rem;
+  color: var(--dx-ink-soft);
+  margin: 0.5rem 0 0 0;
+  line-height: 1.6;
+}
+
+.dx-card {
+  border: 1px solid var(--dx-rule);
+  border-radius: 0.6rem;
+  background-color: var(--dx-panel);
+  padding: 1.1rem 1.2rem;
+  margin: 1rem 0 1.6rem 0;
+}
+
+.dx-card-title {
+  font-size: 1.05rem;
+  margin: 0 0 0.35rem 0;
+  color: var(--dx-treated);
+}
+
+.dx-card-summary {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin: 0 0 0.9rem 0;
+}
+
+.dx-card-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 0.7rem 1.4rem;
+  margin: 0;
+}
+
+.dx-card-facts dt {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--dx-ink-soft);
+  margin-bottom: 0.15rem;
+}
+
+.dx-card-facts dd {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+/* ─── Formulas ────────────────────────────────────────────────────────────── */
+
+/*
+ * One formula per block, with its plain reading directly underneath. A formula
+ * without the reading is a formula most readers will skip, and the readings are
+ * the part a decision-maker actually needs.
+ */
+.dx-formula {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  font-family: ui-monospace, "SFMono-Regular", "Consolas", monospace;
+  font-size: 0.95rem;
+  background-color: var(--dx-panel);
+  border: 1px solid var(--dx-rule);
+  border-radius: 0.4rem;
+  padding: 0.8rem 1rem;
+  margin: 1.1rem 0 0.4rem 0;
+  overflow-x: auto;
+}
+
+.dx-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  text-align: center;
+}
+
+.dx-frac > span:first-child {
+  border-bottom: 1px solid currentColor;
+  padding: 0 0.4rem 0.1rem 0.4rem;
+}
+
+.dx-frac > span:last-child {
+  padding: 0.1rem 0.4rem 0 0.4rem;
+}
+
+.dx-formula-read {
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--dx-ink-soft);
+  margin: 0 0 1.3rem 0;
+  padding-left: 0.2rem;
+  border-left: 0.15rem solid var(--dx-treated-soft);
+  padding: 0.1rem 0 0.1rem 0.7rem;
+}
+
+/* ─── Figures ─────────────────────────────────────────────────────────────── */
+
+.dx-figure {
+  margin: 1.3rem 0 0.5rem 0;
+}
+
+.dx-plot {
+  border: 1px solid var(--dx-rule);
+  border-radius: 0.5rem;
+  background-color: var(--dx-panel);
+  padding: 0.9rem;
+}
+
+.dx-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dx-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 0.6rem 1.3rem;
+  margin-top: 0.9rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--dx-rule);
+}
+
+.dx-control {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--dx-ink-soft);
+  line-height: 1.5;
+}
+
+.dx-control > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.2rem;
+}
+
+.dx-control output {
+  font-family: ui-monospace, "SFMono-Regular", "Consolas", monospace;
+  font-weight: 700;
+  color: var(--dx-ink);
+  white-space: nowrap;
+}
+
+.dx-control input[type="range"] {
+  width: 100%;
+  accent-color: var(--dx-treated);
+  margin: 0;
+}
+
+.dx-control.is-hidden output {
+  color: var(--dx-ink-soft);
+  letter-spacing: 0.1em;
+}
+
+.dx-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  color: var(--dx-ink-soft);
+  line-height: 1.5;
+}
+
+.dx-toggle input {
+  accent-color: var(--dx-treated);
+  flex: none;
+}
+
+.dx-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.dx-button {
+  font-family: "Inter", sans-serif;
+  font-size: 0.76rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--dx-treated);
+  border-radius: 0.3rem;
+  background-color: transparent;
+  color: var(--dx-treated);
+  cursor: pointer;
+}
+
+.dx-button:hover {
+  background-color: var(--dx-treated);
+  color: var(--dx-on-accent);
+}
+
+.dx-button[disabled] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.dx-button[disabled]:hover {
+  background-color: transparent;
+  color: var(--dx-treated);
+}
+
+/* ─── Readouts ────────────────────────────────────────────────────────────── */
+
+.dx-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+}
+
+.dx-stat {
+  background-color: var(--dx-panel-deep);
+  border-radius: 0.35rem;
+  padding: 0.5rem 0.65rem;
+}
+
+.dx-stat dt {
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--dx-ink-soft);
+  margin-bottom: 0.1rem;
+}
+
+.dx-stat dd {
+  margin: 0;
+  font-family: ui-monospace, "SFMono-Regular", "Consolas", monospace;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--dx-ink);
+}
+
+.dx-stat.is-good dd {
+  color: var(--dx-good);
+}
+
+.dx-stat.is-warn dd {
+  color: var(--dx-warn);
+}
+
+.dx-stat.is-treated dd {
+  color: var(--dx-treated);
+}
+
+.dx-stat.is-control dd {
+  color: var(--dx-control);
+}
+
+.dx-note {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--dx-ink-soft);
+  margin: 0.7rem 0 0 0;
+}
+
+.dx-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  font-size: 0.72rem;
+  color: var(--dx-ink-soft);
+  margin-top: 0.6rem;
+}
+
+.dx-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/*
+ * Legend swatches take their colour from a class rather than from JavaScript.
+ * An earlier version read the palette with getComputedStyle at mount time and
+ * assigned a background, which raced the stylesheet and left every swatch on
+ * the page wearing a light-mode colour on a dark page while the canvas beside
+ * it, which reads its palette at draw time, wore the right one. The DOM can
+ * read a custom property on its own, so it should.
+ */
+.dx-swatch {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 0.15rem;
+  flex: none;
+  display: inline-block;
+  background-color: var(--dx-ink-soft);
+}
+
+.dx-swatch.is-treated { background-color: var(--dx-treated); }
+.dx-swatch.is-control { background-color: var(--dx-control); }
+.dx-swatch.is-control-soft { background-color: var(--dx-control-soft); }
+.dx-swatch.is-warn { background-color: var(--dx-warn); }
+.dx-swatch.is-good { background-color: var(--dx-good); }
+.dx-swatch.is-truth { background-color: var(--dx-truth); }
+.dx-swatch.is-ink { background-color: var(--dx-ink); }
+.dx-swatch.is-none { background-color: var(--dx-grid); }
+.dx-swatch.is-alone { background-color: var(--dx-ink-soft); }
+
+/* ─── The handover panel ──────────────────────────────────────────────────── */
+
+.dx-handover {
+  border: 1px solid var(--dx-rule);
+  border-left: 0.3rem solid var(--dx-treated);
+  border-radius: 0.3rem 0.6rem 0.6rem 0.3rem;
+  background-color: var(--dx-panel);
+  padding: 1.1rem 1.25rem;
+}
+
+.dx-handover h3 {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--dx-ink-soft);
+  margin: 0 0 0.3rem 0;
+}
+
+.dx-verdict {
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 0.9rem 0;
+  color: var(--dx-ink);
+}
+
+.dx-verdict.is-good {
+  color: var(--dx-good);
+}
+
+.dx-verdict.is-warn {
+  color: var(--dx-warn);
+}
+
+.dx-handover-body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem 1.6rem;
+}
+
+.dx-handover-body p {
+  font-size: 0.86rem;
+  line-height: 1.65;
+  margin: 0 0 0.6rem 0;
+}
+
+.dx-handover-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* ─── Close ───────────────────────────────────────────────────────────────── */
+
+.dx-close-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1rem 0 1.4rem 0;
+}
+
+.dx-close-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.1rem;
+  margin-top: 1.4rem;
+}
+
+.dx-close-card {
+  border: 1px solid var(--dx-rule);
+  border-radius: 0.5rem;
+  padding: 0.9rem 1rem;
+  background-color: var(--dx-panel);
+}
+
+.dx-close-card h3 {
+  font-size: 0.92rem;
+  margin: 0 0 0.4rem 0;
+  color: var(--dx-treated);
+}
+
+.dx-close-card p {
+  font-size: 0.82rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ─── Narrow screens ──────────────────────────────────────────────────────── */
+
+@media (max-width: 40rem) {
+  .dx-rail {
+    top: 56px;
+  }
+
+  .dx-rail ol {
+    justify-content: flex-start;
+  }
+
+  .dx-plot {
+    padding: 0.6rem;
+  }
+
+  .dx-controls {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .dx-stats {
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  }
+
+  .dx-formula {
+    font-size: 0.82rem;
+    padding: 0.7rem 0.6rem;
+  }
+
+  .dx-card {
+    padding: 0.9rem;
+  }
+
+  .dx-verdict {
+    font-size: 1.05rem;
+  }
+}
+
+/*
+ * Anyone who has asked for less motion gets the streaming figures drawn to
+ * their finished state instead of animated. The JavaScript checks the same
+ * query and does not start its timers, so the reader can still step the
+ * simulation by hand and see every number.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .dx-switch button,
+  .dx-button {
+    transition: none;
+  }
+}
